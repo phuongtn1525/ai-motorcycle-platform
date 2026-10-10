@@ -1,0 +1,117 @@
+"""Offline tests of the RAG layer — no Gemini, no Supabase, no quota.
+
+    venv/Scripts/python -m unittest discover -s backend/tests -t .
+"""
+import unittest
+from unittest import mock
+
+from backend.models.schemas import LlmAnswer, LlmPick, RecommendRequest, UserNeeds
+from backend.rag import pipeline
+from backend.rag.catalog import Catalog, normalize
+from backend.rag.retrieval import retrieve
+
+M = 1_000_000
+
+
+def bike(key, brand, model, segment, price_m, hp, kg=200, seat=800, cc=650, nm=60,
+         tier="mid", flag="fair", status="continued", category=None):
+    brand_label = {"harley_davidson": "Harley-Davidson", "bmw": "BMW"}.get(brand, brand.title())
+    return {
+        "model_key": key, "brand": brand, "brand_label": brand_label, "model_name": model,
+        "segment": segment, "category": category or segment,
+        "price_vnd": None if price_m is None else int(price_m * M),
+        "price_status": "on_request" if price_m is None else "official_listed",
+        "price_vnd_url": None, "source_url_crawl": None,
+        "displacement_cc": cc, "horsepower_hp": hp, "torque_nm": nm, "weight_kg": kg,
+        "seat_height_mm": seat, "tank_liter": 14.0, "price_tier": tier,
+        "price_value_flag": flag, "price_residual_pct": 0.0, "model_status": status,
+        "search_name": normalize(f"{brand_label} {model}"),
+    }
+
+
+BIKES = [
+    bike("honda--cb500--na", "honda", "CB500 Hornet", "naked", 185, 47, kg=190, seat=785, tier="entry"),
+    bike("yamaha--mt-03--na", "yamaha", "MT-03", "naked", 132, 41, kg=168, seat=780, tier="entry", flag="underpriced"),
+    bike("kawasaki--z900--na", "kawasaki", "Z900", "naked", 299, 125, kg=213, seat=820),
+    bike("bmw--s-1000-rr--na", "bmw", "S 1000 RR", "sport", 949, 207, kg=197, seat=832, tier="premium"),
+    bike("harley-davidson--street-bob--na", "harley_davidson", "Street Bob", "cruiser", 750, 92, kg=297,
+         seat=680, tier="flagship", flag="underpriced"),
+    bike("ducati--scrambler--na", "ducati", "Scrambler Icon", "retro", None, 73, category="scrambler"),
+    bike("triumph--tiger-900--na", "triumph", "Tiger 900 GT", "adventure", 474, 106, kg=219, seat=840),
+]
+
+
+class RetrievalTests(unittest.TestCase):
+    def keys(self, needs, k=10):
+        return [c.bike["model_key"] for c in retrieve(BIKES, needs, k)]
+
+    def test_budget_is_a_hard_filter_with_5pct_stretch(self):
+        keys = self.keys(UserNeeds(intent="recommend", budget_max_vnd=290 * M))
+        self.assertIn("kawasaki--z900--na", keys)            # 299 M ≤ 290 M × 1.05
+        self.assertNotIn("triumph--tiger-900--na", keys)     # 474 M
+        z900 = next(c for c in retrieve(BIKES, UserNeeds(intent="recommend", budget_max_vnd=290 * M), 10)
+                    if c.bike["model_key"] == "kawasaki--z900--na")
+        self.assertIn("over_budget", z900.flags)
+
+    def test_on_request_dropped_only_when_a_budget_is_set(self):
+        self.assertNotIn("ducati--scrambler--na", self.keys(UserNeeds(intent="recommend", budget_max_vnd=900 * M)))
+        self.assertIn("ducati--scrambler--na", self.keys(UserNeeds(intent="recommend")))
+
+    def test_short_brand_name_excludes_full_brand(self):
+        keys = self.keys(UserNeeds(intent="recommend", excluded_brands=["Harley"]))
+        self.assertNotIn("harley-davidson--street-bob--na", keys)
+
+    def test_beginner_ranks_low_power_first(self):
+        keys = self.keys(UserNeeds(intent="recommend", experience="beginner", purposes=["city_commute"]))
+        self.assertLess(keys.index("yamaha--mt-03--na"), keys.index("kawasaki--z900--na"))
+        self.assertEqual(keys[-1], "bmw--s-1000-rr--na")
+
+    def test_named_model_is_forced_in_even_over_budget(self):
+        keys = self.keys(UserNeeds(intent="compare", budget_max_vnd=200 * M, mentioned_models=["S1000RR"]), k=3)
+        self.assertEqual(keys[0], "bmw--s-1000-rr--na")
+
+    def test_preferred_segment_wins(self):
+        keys = self.keys(UserNeeds(intent="recommend", preferred_segments=["cruiser"]), k=1)
+        self.assertEqual(keys, ["harley-davidson--street-bob--na"])
+
+    def test_short_rider_penalises_tall_seats(self):
+        cands = {c.bike["model_key"]: c for c in retrieve(BIKES, UserNeeds(intent="recommend", rider_height_cm=160), 10)}
+        self.assertGreater(cands["harley-davidson--street-bob--na"].parts["seat"],
+                           cands["triumph--tiger-900--na"].parts["seat"])
+
+    def test_k_limits_the_candidate_count(self):
+        self.assertEqual(len(self.keys(UserNeeds(intent="recommend"), k=3)), 3)
+
+
+class PipelineGuardrailTests(unittest.TestCase):
+    def run_pipeline(self, picks):
+        needs = UserNeeds(intent="recommend", budget_max_vnd=300 * M)
+        answer = LlmAnswer(reply="ok", picks=picks)
+        calls = iter([(needs, "extract-model"), (answer, "rank-model")])
+        with mock.patch.object(pipeline, "get_catalog", return_value=Catalog(BIKES, "", 0.0)), \
+             mock.patch.object(pipeline, "_generate_any", side_effect=lambda *a, **k: next(calls)):
+            return pipeline.recommend(RecommendRequest(messages=[{"role": "user", "content": "300 triệu"}]))
+
+    def test_picks_outside_the_candidates_are_dropped(self):
+        r = self.run_pipeline([
+            LlmPick(model_key="yamaha--mt-03--na", match_score=90, headline="h", reasons=["r"], caveats=[]),
+            LlmPick(model_key="made-up--bike--na", match_score=99, headline="h", reasons=["r"], caveats=[]),
+            LlmPick(model_key="bmw--s-1000-rr--na", match_score=80, headline="h", reasons=["r"], caveats=[]),  # over budget
+            LlmPick(model_key="yamaha--mt-03--na", match_score=90, headline="h", reasons=["r"], caveats=[]),  # duplicate
+        ])
+        self.assertEqual([x.bike.model_key for x in r.recommendations], ["yamaha--mt-03--na"])
+        self.assertEqual(r.dropped_picks, ["made-up--bike--na", "bmw--s-1000-rr--na", "yamaha--mt-03--na"])
+        self.assertEqual(r.model, "rank-model")
+
+    def test_card_facts_come_from_the_db(self):
+        r = self.run_pipeline([LlmPick(model_key="honda--cb500--na", match_score=150, headline="h",
+                                       reasons=["a", "b", "c", "d", "e"], caveats=["x", "y", "z"])])
+        rec = r.recommendations[0]
+        self.assertEqual(rec.bike.price_vnd, 185 * M)
+        self.assertEqual(rec.bike.horsepower_hp, 47)
+        self.assertEqual(rec.match_score, 100)                     # clamped
+        self.assertEqual((len(rec.reasons), len(rec.caveats)), (4, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()

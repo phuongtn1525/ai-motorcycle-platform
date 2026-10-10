@@ -1,0 +1,2 @@
+# The project uses ONE shared venv; the pinned list lives at the repo root.
+-r ../requirements.txt

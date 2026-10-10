@@ -1,0 +1,27 @@
+/* @import phải đứng trước mọi rule khác, nếu không trình duyệt bỏ qua -> font không load. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #0F172A;
+  --color-accent: #0EA5E9;
+  --color-background: #FFFFFF;
+  --color-surface: #F7F9FB;
+  --color-surface-dim: #D8DADC;
+  --color-surface-border: #E2E8F0;
+  --color-ai-glow: #BAE6FD;
+  --color-success-track: #10B981;
+  --color-danger-zone: #EF4444;
+
+  --spacing-section-gap: 80px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-primary font-sans antialiased;
+  }
+}
+
