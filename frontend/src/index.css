@@ -1,27 +1,50 @@
-/* @import phải đứng trước mọi rule khác, nếu không trình duyệt bỏ qua -> font không load. */
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Every @import must come before any other rule, or the browser ignores it (fonts would not load). */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
 @import "tailwindcss";
 
+/* Design direction: a printed price guide. Warm paper, ink text, one brick accent,
+   hairline rules instead of shadows, serif only for titles and the wordmark. */
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-primary: #0F172A;
-  --color-accent: #0EA5E9;
-  --color-background: #FFFFFF;
-  --color-surface: #F7F9FB;
-  --color-surface-dim: #D8DADC;
-  --color-surface-border: #E2E8F0;
-  --color-ai-glow: #BAE6FD;
-  --color-success-track: #10B981;
-  --color-danger-zone: #EF4444;
+  --color-primary: #1C1B19;            /* ink */
+  --color-accent: #A63A1F;             /* brick: links, active nav, key figures */
+  --color-background: #FBFAF7;         /* paper */
+  --color-surface: #F3F1EC;            /* table headers, zebra rows, inputs */
+  --color-surface-dim: #D9D5CC;
+  --color-surface-border: #E2DED5;     /* hairline rules */
+  --color-on-surface-variant: #6B675E; /* secondary text */
+  --color-surface-container-high: #ECE9E2;
+  --color-surface-container-highest: #F3F1EC;
+  --color-success-track: #2F6B4F;      /* good value, best-in-row, price decrease */
+  --color-danger-zone: #A63A1F;        /* price increase, errors */
+  --color-warn: #9A6200;               /* brand premium / overpriced */
 
   --spacing-section-gap: 80px;
+}
+
+/* small grey caption above a value or a group of controls */
+@utility label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* aligned digits in tables and figures */
+@utility num {
+  font-variant-numeric: tabular-nums;
 }
 
 @layer base {
   body {
     @apply bg-background text-primary font-sans antialiased;
   }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: #EAD9D2;
+  }
 }
-

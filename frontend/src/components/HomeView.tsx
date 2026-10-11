@@ -1,26 +1,48 @@
 import React from "react";
-import { motion } from "motion/react";
-import { Rocket, GitCompareArrows, BarChart3, Database, Sparkles, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { fetchAll, supabase } from "@/lib/supabase";
-import { normalizeRow, fullName, formatPriceTrieu, formatNumber, segmentLabel } from "@/lib/motoData";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Search } from "lucide-react";
+import { fetchCached, supabase } from "@/lib/supabase";
+import { normalizeRow, fullName, formatDate, formatNumber, formatPct, formatPrice, median, segmentLabel, SEGMENTS } from "@/lib/motoData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 type Bike = ReturnType<typeof normalizeRow> & Record<string, any>;
 type AiStatus = "checking" | "online" | "offline";
 
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("vi-VN");
+const price = (vnd: number | null) => formatPrice(vnd, { short: true, digits: 0, status: "" });
+
+const th = "py-2.5 px-3 text-xs font-medium text-on-surface-variant";
+const td = "py-3 px-3";
+
+function SectionHead({ title, note, link }: { title: string; note?: string; link?: { to: string; label: string } }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5">
+      <div>
+        <h2 className="font-serif text-2xl font-semibold text-primary">{title}</h2>
+        {note && <p className="text-sm text-on-surface-variant mt-1 max-w-2xl">{note}</p>}
+      </div>
+      {link && (
+        <Link to={link.to} className="text-sm text-accent hover:underline underline-offset-4 inline-flex items-center gap-1">
+          {link.label} <ArrowRight size={14} />
+        </Link>
+      )}
+    </div>
+  );
+}
 
 export default function HomeView() {
+  usePageTitle(null);
+  const navigate = useNavigate();
   const [bikes, setBikes] = React.useState<Bike[]>([]);
   const [lastCrawl, setLastCrawl] = React.useState<string | null>(null);
   const [ai, setAi] = React.useState<AiStatus>("checking");
+  const [query, setQuery] = React.useState("");
 
   React.useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const [rows, last] = await Promise.all([
-          fetchAll("v_models_market"),
+          fetchCached("v_models_market"),
           supabase.from("price_history").select("observed_at").order("observed_at", { ascending: false }).limit(1),
         ]);
         if (cancelled) return;
@@ -41,225 +63,197 @@ export default function HomeView() {
 
   const priced = bikes.filter((b) => b.price_vnd !== null);
   const brands = new Set(bikes.map((b) => b.brand)).size;
+
+  const facts = [
+    { label: "Mẫu xe ≥200cc", value: bikes.length ? formatNumber(bikes.length, 0) : "—" },
+    { label: "Thương hiệu", value: brands ? formatNumber(brands, 0) : "—" },
+    { label: "Có giá niêm yết", value: priced.length ? formatNumber(priced.length, 0) : "—" },
+    { label: "Giá trung vị", value: priced.length ? price(median(priced.map((b) => b.price_vnd))) : "—" },
+    { label: "Cập nhật giá", value: lastCrawl ? formatDate(lastCrawl) : "—" },
+  ];
+
+  const segRows = SEGMENTS.map((s) => {
+    const ps = priced.filter((b) => b.segment === s.value).map((b) => b.price_vnd as number);
+    return { ...s, n: ps.length, min: ps.length ? Math.min(...ps) : null, med: median(ps), max: ps.length ? Math.max(...ps) : null };
+  })
+    .filter((r) => r.n > 0)
+    .sort((a, b) => (a.med ?? 0) - (b.med ?? 0));
+
   // models the valuation model (notebook 03) prices more than 20% above their actual price
   const underpriced = bikes
     .filter((b) => b.price_value_flag === "underpriced" && b.model_status === "continued" && b.price_residual_pct !== null)
     .sort((a, b) => (a.price_residual_pct as number) - (b.price_residual_pct as number))
-    .slice(0, 3);
+    .slice(0, 5);
 
-  const stats = [
-    { label: "Mẫu xe ≥200cc", value: bikes.length ? formatNumber(bikes.length, 0) : "—" },
-    { label: "Thương hiệu", value: brands ? formatNumber(brands, 0) : "—" },
-    { label: "Có giá niêm yết", value: priced.length ? formatNumber(priced.length, 0) : "—" },
-    { label: "Cập nhật giá", value: lastCrawl ? formatDate(lastCrawl) : "—" },
-  ];
-
-  const aiBadge = {
-    checking: { dot: "bg-slate-400", text: "ĐANG KIỂM TRA AI" },
-    online: { dot: "bg-emerald-500 animate-pulse", text: "AI TƯ VẤN SẴN SÀNG" },
-    offline: { dot: "bg-amber-500", text: "AI TƯ VẤN CHƯA KẾT NỐI" },
-  }[ai];
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/catalog?q=${encodeURIComponent(q)}` : "/catalog");
+  };
 
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 px-6 md:px-16 max-w-[1440px] mx-auto min-h-[80vh] flex items-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6 flex flex-col items-start gap-8"
-          >
-            <div className="inline-flex items-center px-4 py-1.5 bg-surface-container-high rounded-full text-[10px] font-bold font-mono text-on-surface tracking-widest">
-              <span className={`w-2 h-2 rounded-full mr-2 ${aiBadge.dot}`}></span> {aiBadge.text}
-            </div>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary leading-[1.1]">
-              Chọn mô tô phân khối lớn<br />
-              <span className="text-accent italic">dựa trên dữ liệu thật.</span>
-            </h1>
-            <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
-              Elarus tổng hợp giá niêm yết chính hãng và thông số kỹ thuật của các mẫu xe ≥200cc đang
-              bán tại Việt Nam, phân tích thị trường và gợi ý mẫu xe phù hợp với ngân sách, mục đích
-              và kinh nghiệm của bạn.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Link
-                to="/consultant"
-                className="bg-accent text-white px-8 py-4 rounded text-xs font-bold font-mono tracking-widest uppercase hover:bg-accent/90 transition-all flex items-center gap-2 shadow-lg shadow-accent/20"
-              >
-                <Rocket size={18} />
-                Nhờ AI tư vấn
-              </Link>
-              <Link
-                to="/catalog"
-                className="bg-white border border-primary text-primary px-8 py-4 rounded text-xs font-bold font-mono tracking-widest uppercase hover:bg-surface transition-colors"
-              >
-                Xem danh mục xe
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-6 relative h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=1200"
-              alt="Mô tô phân khối lớn"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur-md rounded-xl border border-white/20 shadow-xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <p className="text-2xl font-bold text-primary">{s.value}</p>
-                  <p className="text-[10px] font-bold font-mono text-on-surface-variant tracking-widest uppercase">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-24 px-6 md:px-16 bg-surface max-w-[1440px] mx-auto w-full">
-        <div className="mb-16">
-          <h2 className="text-4xl font-bold text-primary tracking-tight">Công cụ</h2>
-          <p className="text-lg text-on-surface-variant mt-2 max-w-2xl">
-            Mọi con số trên trang đều lấy từ cơ sở dữ liệu, không nhập tay.
+    <div className="max-w-[1280px] mx-auto px-4 md:px-8 w-full">
+      {/* Intro */}
+      <section className="pt-14 md:pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-surface-border">
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-[1.1] text-primary">
+            Giá niêm yết mô tô phân khối lớn chính hãng tại Việt Nam
+          </h1>
+          <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+            Thông số kỹ thuật và giá từ website các nhà phân phối, cập nhật định kỳ. Tra cứu, so sánh từng mẫu
+            hoặc xem giá theo phân khúc.
           </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <FeatureCard
-            className="md:col-span-8"
-            icon={<Sparkles size={28} />}
-            title="AI tư vấn"
-            to="/consultant"
-            cta="Bắt đầu tư vấn"
-          >
-            Mô tả nhu cầu bằng tiếng Việt: ngân sách, mục đích sử dụng, kinh nghiệm, chiều cao. Hệ thống lọc
-            {bikes.length ? ` ${bikes.length}` : ""} mẫu xe theo tiêu chí của bạn, rồi giải thích từng lựa chọn. Thông số
-            và giá trên thẻ gợi ý luôn lấy từ cơ sở dữ liệu.
-          </FeatureCard>
-
-          <FeatureCard
-            className="md:col-span-4"
-            icon={<GitCompareArrows size={28} />}
-            title="So sánh"
-            to="/compare"
-            cta="So sánh xe"
-          >
-            Đặt tối đa 3 mẫu xe cạnh nhau; giá trị tốt nhất ở mỗi dòng được tô sáng. Đường dẫn so sánh có thể chia sẻ.
-          </FeatureCard>
-
-          <FeatureCard
-            className="md:col-span-4"
-            icon={<BarChart3 size={28} />}
-            title="Thị trường"
-            to="/market"
-            cta="Xem phân tích"
-          >
-            Giá theo phân khúc, phân tầng giá (K-Means), định giá theo thông số và lịch sử thay đổi giá niêm yết.
-          </FeatureCard>
-
-          <div className="md:col-span-8 bg-primary rounded-2xl border border-primary p-10 flex flex-col justify-between text-white">
-            <div>
-              <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-6">
-                <Database size={28} />
-              </div>
-              <h3 className="text-2xl font-bold mb-4">Nguồn dữ liệu</h3>
-              <p className="text-white/70 max-w-xl leading-relaxed">
-                Giá niêm yết (đã gồm VAT, chưa gồm phí trước bạ và khuyến mãi) được thu thập từ website của các nhà
-                phân phối chính hãng tại Việt Nam. Xe có giá "Liên hệ" được giữ nguyên, không ước lượng.
-              </p>
+          <form onSubmit={submit} role="search" className="flex max-w-xl">
+            <div className="flex-1 flex items-center gap-2 bg-white border border-surface-border border-r-0 rounded-l px-3 h-12 focus-within:border-primary">
+              <Search size={18} className="text-on-surface-variant shrink-0" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Tên xe hoặc hãng, ví dụ: Rebel 500, Ducati"
+                aria-label="Tìm mẫu xe"
+                className="w-full bg-transparent outline-none text-base"
+              />
             </div>
-            <p className="mt-10 text-white/50 text-[10px] font-mono tracking-[0.2em] uppercase">
-              {lastCrawl ? `Lần thu thập gần nhất: ${formatDate(lastCrawl)}` : "Đang tải dữ liệu…"}
-            </p>
+            <button type="submit" className="bg-primary text-white px-6 h-12 rounded-r text-sm font-medium hover:bg-primary/85 transition-colors">
+              Tìm xe
+            </button>
+          </form>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link to="/catalog" className="text-accent hover:underline underline-offset-4">Xem toàn bộ danh mục</Link>
+            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">Chưa biết chọn xe nào? Nhờ tư vấn</Link>
           </div>
         </div>
+
+        <dl className="lg:col-span-5 lg:pl-12 lg:border-l border-surface-border self-start w-full">
+          {facts.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between py-3 border-b border-surface-border last:border-b-0">
+              <dt className="text-sm text-on-surface-variant">{f.label}</dt>
+              <dd className="text-xl font-semibold num text-primary">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Data-driven highlight: models priced well below their spec-based valuation */}
-      {underpriced.length > 0 && (
-        <section className="pb-24 px-6 md:px-16 max-w-[1440px] mx-auto w-full">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-3xl font-bold text-primary tracking-tight">Giá tốt so với thông số</h2>
-              <p className="text-on-surface-variant mt-2 max-w-2xl">
-                Các mẫu đang bán có giá niêm yết thấp nhất so với mức mô hình định giá (Random Forest) dự đoán từ
-                thông số kỹ thuật.
-              </p>
-            </div>
-            <Link
-              to={`/compare?bikes=${underpriced.map((b) => b.model_key).join(",")}`}
-              className="text-accent font-bold font-mono text-xs tracking-widest uppercase flex items-center gap-2 hover:gap-3 transition-all"
-            >
-              So sánh 3 mẫu này <ArrowRight size={14} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {underpriced.map((b) => (
-              <div key={b.model_key} className="bg-white rounded-2xl border border-surface-border p-6 flex flex-col gap-4">
-                <div>
-                  <p className="text-[10px] font-bold font-mono text-on-surface-variant tracking-widest uppercase">
-                    {segmentLabel(b.segment)}
-                  </p>
-                  <p className="text-xl font-bold text-primary">{fullName(b.brand_label, b.model_name)}</p>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <p className="text-2xl font-bold text-primary">
-                    {formatPriceTrieu(b.price_vnd, 0)} <span className="text-sm font-medium text-on-surface-variant">triệu</span>
-                  </p>
-                  <p className="text-sm font-bold text-emerald-600">
-                    {formatNumber(b.price_residual_pct, 0)}% so với dự đoán
-                  </p>
-                </div>
-                <p className="text-xs text-on-surface-variant font-mono">
-                  {formatNumber(b.displacement_cc, 0)} cc · {formatNumber(b.horsepower_hp, 0)} HP · {formatNumber(b.torque_nm, 0)} Nm
-                </p>
-              </div>
-            ))}
+      {/* Segment price table */}
+      {segRows.length > 0 && (
+        <section className="pt-14">
+          <SectionHead
+            title="Giá theo phân khúc"
+            note="Tính trên các mẫu có giá niêm yết. Khoảng giá trong cùng phân khúc rộng hơn nhiều so với chênh lệch giữa các phân khúc."
+            link={{ to: "/market", label: "Phân tích thị trường" }}
+          />
+          <div className="overflow-x-auto border-y border-surface-border">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead className="bg-surface text-left">
+                <tr>
+                  <th className={th}>Phân khúc</th>
+                  <th className={`${th} text-right`}>Số mẫu</th>
+                  <th className={`${th} text-right`}>Thấp nhất</th>
+                  <th className={`${th} text-right`}>Trung vị</th>
+                  <th className={`${th} text-right`}>Cao nhất</th>
+                </tr>
+              </thead>
+              <tbody className="num">
+                {segRows.map((r) => (
+                  <tr key={r.value} className="border-t border-surface-border">
+                    <td className={`${td} font-medium`}>{r.label}</td>
+                    <td className={`${td} text-right text-on-surface-variant`}>{r.n}</td>
+                    <td className={`${td} text-right`}>{price(r.min)}</td>
+                    <td className={`${td} text-right font-semibold`}>{price(r.med)}</td>
+                    <td className={`${td} text-right`}>{price(r.max)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       )}
-    </div>
-  );
-}
 
-function FeatureCard({
-  className,
-  icon,
-  title,
-  to,
-  cta,
-  children,
-}: {
-  className: string;
-  icon: React.ReactNode;
-  title: string;
-  to: string;
-  cta: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`${className} bg-white rounded-2xl border border-surface-border p-10 flex flex-col justify-between hover:border-accent hover:shadow-xl transition-all group`}
-    >
-      <div>
-        <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center text-accent mb-6">{icon}</div>
-        <h3 className="text-2xl font-bold text-primary mb-4">{title}</h3>
-        <p className="text-on-surface-variant leading-relaxed max-w-xl">{children}</p>
-      </div>
-      <Link
-        to={to}
-        className="mt-10 text-accent font-bold font-mono text-xs tracking-widest uppercase flex items-center gap-2 group-hover:gap-3 transition-all"
-      >
-        {cta} <ArrowRight size={14} />
-      </Link>
+      {/* Data-driven highlight: models priced well below their spec-based valuation */}
+      {underpriced.length > 0 && (
+        <section className="pt-14">
+          <SectionHead
+            title="Giá thấp so với thông số"
+            note="Các mẫu đang bán có giá niêm yết thấp nhất so với mức mô hình định giá (Random Forest) ước tính từ thông số kỹ thuật."
+            link={{ to: `/compare?bikes=${underpriced.slice(0, 3).map((b) => b.model_key).join(",")}`, label: "So sánh 3 mẫu đầu" }}
+          />
+          <div className="overflow-x-auto border-y border-surface-border">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead className="bg-surface text-left">
+                <tr>
+                  <th className={th}>Mẫu xe</th>
+                  <th className={th}>Phân khúc</th>
+                  <th className={`${th} text-right`}>Dung tích · công suất</th>
+                  <th className={`${th} text-right`}>Giá niêm yết</th>
+                  <th className={`${th} text-right`}>So với định giá</th>
+                </tr>
+              </thead>
+              <tbody className="num">
+                {underpriced.map((b) => (
+                  <tr key={b.model_key} className="border-t border-surface-border">
+                    <td className={td}>
+                      <Link to={`/bike/${b.model_key}`} className="font-medium text-primary hover:text-accent hover:underline underline-offset-4">
+                        {fullName(b.brand_label, b.model_name)}
+                      </Link>
+                    </td>
+                    <td className={`${td} text-on-surface-variant`}>{segmentLabel(b.segment)}</td>
+                    <td className={`${td} text-right text-on-surface-variant`}>
+                      {formatNumber(b.displacement_cc, 0)} cc · {formatNumber(b.horsepower_hp, 0)} HP
+                    </td>
+                    <td className={`${td} text-right font-semibold`}>{price(b.price_vnd)}</td>
+                    <td className={`${td} text-right text-success-track font-medium`}>{formatPct(b.price_residual_pct)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-on-surface-variant mt-3">
+            Mô hình chỉ dùng thông số, nên không tính thương hiệu, trang bị hay độ hoàn thiện. Dùng để xếp hạng, không phải để định giá một chiếc xe.
+          </p>
+        </section>
+      )}
+
+      {/* Tools */}
+      <section className="pt-14">
+        <SectionHead title="Công cụ" />
+        <div className="grid grid-cols-1 md:grid-cols-3 border-y border-surface-border md:divide-x divide-surface-border">
+          {[
+            {
+              to: "/compare",
+              title: "So sánh",
+              text: "Đặt tối đa 3 mẫu cạnh nhau. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác.",
+            },
+            {
+              to: "/market",
+              title: "Thị trường",
+              text: "Giá theo phân khúc, 4 tầng giá–hiệu năng (K-Means), định giá theo thông số và các lần thay đổi giá niêm yết.",
+            },
+            {
+              to: "/consultant",
+              title: "Tư vấn chọn xe",
+              text: "Mô tả ngân sách, mục đích và kinh nghiệm. Hệ thống lọc danh mục theo tiêu chí rồi giải thích từng gợi ý; giá và thông số lấy từ cơ sở dữ liệu.",
+            },
+          ].map((t) => (
+            <Link key={t.to} to={t.to} className="group py-6 md:px-6 first:md:pl-0 border-t md:border-t-0 border-surface-border first:border-t-0 flex flex-col gap-2">
+              <span className="font-semibold text-primary inline-flex items-center gap-1.5 group-hover:text-accent transition-colors">
+                {t.title} <ArrowRight size={15} />
+              </span>
+              <span className="text-sm text-on-surface-variant leading-relaxed">{t.text}</span>
+              {t.to === "/consultant" && (
+                <span className="text-xs text-on-surface-variant inline-flex items-center gap-1.5 mt-1">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      ai === "online" ? "bg-success-track" : ai === "offline" ? "bg-warn" : "bg-surface-dim"
+                    }`}
+                  />
+                  {ai === "online" ? "Đang hoạt động" : ai === "offline" ? "Tạm thời không kết nối" : "Đang kiểm tra"}
+                </span>
+              )}
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

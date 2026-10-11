@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Layers, Loader2, Scale, TrendingUp, Wallet } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { fetchAll, supabase } from "@/lib/supabase";
-import { formatNumber, formatPriceTrieu, fullName, median, normalizeRow, SEGMENTS } from "@/lib/motoData";
+import { fetchAll, fetchCached, supabase } from "@/lib/supabase";
+import { formatDate, formatNumber, formatPct, formatPrice, fullName, median, normalizeRow, PRICE_NOTE, SEGMENTS, TIERS, VALUE_FLAGS } from "@/lib/motoData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 type Bike = Record<string, any>;
 interface PriceChange {
@@ -14,30 +15,23 @@ interface PriceChange {
   delta_vnd: number;
 }
 
-const TIERS = [
-  { value: "entry", label: "Nhập môn", note: "xe đầu tiên lên PKL" },
-  { value: "mid", label: "Phổ thông", note: "xương sống thị trường" },
-  { value: "premium", label: "Hiệu năng", note: "bán công suất" },
-  { value: "flagship", label: "Hạng nặng", note: "bán dung tích & khối lượng" },
-];
-const FLAGS = [
-  { value: "underpriced", label: "Hời so với thông số", className: "bg-emerald-500" },
-  { value: "fair", label: "Giá hợp lý", className: "bg-slate-400" },
-  { value: "overpriced", label: "Giá thương hiệu", className: "bg-amber-500" },
-];
+const price = (vnd: number | null, digits = 0) => formatPrice(vnd, { short: true, digits, status: "" });
 
-const price = (vnd: number | null, digits = 0) =>
-  vnd === null || vnd === undefined ? "—" : vnd >= 1e9 ? `${formatNumber(vnd / 1e9, 2)} tỷ` : `${formatPriceTrieu(vnd, digits)} tr`;
+function BikeLink({ b, fallback }: { b?: Bike; fallback?: string }) {
+  if (!b) return <>{fallback}</>;
+  return (
+    <Link to={`/bike/${b.model_key}`} className="hover:text-accent hover:underline underline-offset-4">
+      {fullName(b.brand_label, b.model_name)}
+    </Link>
+  );
+}
 
-function Section({ icon, title, subtitle, children }: { icon: React.ReactNode; title: string; subtitle?: string; children: React.ReactNode }) {
+function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <section className="space-y-4">
-      <div className="flex items-start gap-3 pb-3 border-b border-surface-border">
-        <div className="text-accent mt-1">{icon}</div>
-        <div>
-          <h2 className="text-2xl font-bold text-primary">{title}</h2>
-          {subtitle && <p className="text-sm text-on-surface-variant mt-1">{subtitle}</p>}
-        </div>
+      <div>
+        <h2 className="font-serif text-2xl font-semibold text-primary">{title}</h2>
+        {subtitle && <p className="text-sm text-on-surface-variant mt-1 max-w-3xl">{subtitle}</p>}
       </div>
       {children}
     </section>
@@ -45,6 +39,7 @@ function Section({ icon, title, subtitle, children }: { icon: React.ReactNode; t
 }
 
 export default function MarketView() {
+  usePageTitle("Thị trường");
   const [bikes, setBikes] = React.useState<Bike[]>([]);
   const [changes, setChanges] = React.useState<PriceChange[]>([]);
   const [span, setSpan] = React.useState<{ from: string; to: string; snapshots: number } | null>(null);
@@ -57,7 +52,7 @@ export default function MarketView() {
       try {
         const [rows, chg, dates] = await Promise.all([
           // market population: on sale + discontinued models that nothing replaces
-          fetchAll("v_models_market"),
+          fetchCached("v_models_market"),
           // neq also drops rows whose delta is null (the first observation of each model)
           supabase.from("v_price_changes").select("*").neq("delta_vnd", 0).order("observed_at", { ascending: false }),
           fetchAll("price_history", { select: "observed_at", order: "id" }),
@@ -110,7 +105,7 @@ export default function MarketView() {
   });
 
   const flagged = bikes.filter((b) => b.price_value_flag);
-  const flagRows = FLAGS.map((f) => ({ ...f, n: flagged.filter((b) => b.price_value_flag === f.value).length }));
+  const flagRows = VALUE_FLAGS.map((f) => ({ ...f, n: flagged.filter((b) => b.price_value_flag === f.value).length }));
   const extremes = (flag: string, dir: 1 | -1) =>
     flagged
       .filter((b) => b.price_value_flag === flag)
@@ -118,10 +113,10 @@ export default function MarketView() {
       .slice(0, 5);
 
   return (
-    <div className="pt-28 pb-20 px-6 md:px-16 max-w-[1440px] mx-auto min-h-screen flex flex-col gap-14">
+    <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col gap-14">
       <div>
-        <h1 className="text-5xl font-bold tracking-tight text-primary mb-4">Thị Trường</h1>
-        <p className="text-lg text-on-surface-variant max-w-3xl">
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">Thị trường</h1>
+        <p className="text-on-surface-variant max-w-3xl">
           Bức tranh giá xe phân khối lớn (≥200cc) phân phối chính hãng tại Việt Nam, tính trực tiếp từ dữ liệu giá niêm yết và
           lịch sử giá đang theo dõi.
         </p>
@@ -133,7 +128,7 @@ export default function MarketView() {
         </div>
       )}
       {status === "error" && (
-        <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-xl p-5">
+        <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-md p-5">
           <AlertTriangle size={20} /> Không tải được dữ liệu: {error}
         </div>
       )}
@@ -141,7 +136,7 @@ export default function MarketView() {
       {status === "ready" && (
         <>
           {/* KPIs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-surface-border">
             {[
               { label: "Mẫu xe theo dõi", value: formatNumber(bikes.length, 0), note: `${new Set(bikes.map((b) => b.brand)).size} hãng` },
               { label: "Có giá niêm yết", value: formatNumber(priced.length, 0), note: `${bikes.length - priced.length} mẫu "Liên hệ"` },
@@ -149,44 +144,44 @@ export default function MarketView() {
               {
                 label: "Lịch sử giá",
                 value: span ? `${span.snapshots} mốc` : "—",
-                note: span ? `${span.from} → ${span.to}` : "",
+                note: span ? `${formatDate(span.from)} → ${formatDate(span.to)}` : "",
               },
             ].map((k) => (
-              <div key={k.label} className="bg-white border border-surface-border rounded-2xl p-5 shadow-sm">
-                <div className="text-[10px] font-mono font-bold tracking-widest uppercase text-on-surface-variant">{k.label}</div>
-                <div className="text-3xl font-bold text-primary mt-2">{k.value}</div>
+              <div key={k.label} className="py-5 pr-4 lg:pl-5 lg:first:pl-0 lg:border-l lg:first:border-l-0 border-surface-border [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0">
+                <div className="label">{k.label}</div>
+                <div className="text-2xl font-semibold num text-primary mt-1">{k.value}</div>
                 <div className="text-xs text-on-surface-variant mt-1">{k.note}</div>
               </div>
             ))}
           </div>
 
           {/* Segments */}
-          <Section icon={<Wallet size={20} />} title="Giá theo phân khúc" subtitle="Thanh = khoảng giá thấp nhất → cao nhất, chấm = trung vị. Sắp theo trung vị giảm dần.">
-            <div className="border border-surface-border rounded-xl overflow-hidden">
+          <Section title="Giá theo phân khúc" subtitle="Thanh = khoảng giá thấp nhất → cao nhất, chấm = trung vị. Sắp theo trung vị giảm dần.">
+            <div className="border-y border-surface-border">
               {segRows.map((r, i) => (
-                <div key={r.value} className={cn("grid grid-cols-12 items-center gap-4 px-5 py-4", i % 2 ? "bg-surface/50" : "bg-white")}>
-                  <div className="col-span-12 md:col-span-2 font-bold text-primary">
+                <div key={r.value} className={cn("grid grid-cols-12 items-center gap-4 px-3 py-3 border-t border-surface-border first:border-t-0", i % 2 ? "bg-surface/50" : "bg-white")}>
+                  <div className="col-span-12 md:col-span-2 font-medium text-primary">
                     {r.label} <span className="text-xs font-normal text-on-surface-variant">({r.n})</span>
                   </div>
                   <div className="col-span-12 md:col-span-6 relative h-3">
                     <div className="absolute inset-y-1 left-0 right-0 bg-surface rounded-full" />
                     <div
-                      className="absolute inset-y-0 rounded-full opacity-40"
+                      className="absolute inset-y-0 rounded-sm opacity-35"
                       style={{ left: `${((r.min ?? 0) / maxSegPrice) * 100}%`, right: `${100 - ((r.max ?? 0) / maxSegPrice) * 100}%`, background: r.color }}
                     />
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white shadow"
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full border-2 border-white"
                       style={{ left: `${((r.med ?? 0) / maxSegPrice) * 100}%`, background: r.color }}
                     />
                   </div>
-                  <div className="col-span-12 md:col-span-4 grid grid-cols-3 text-sm font-mono text-right">
+                  <div className="col-span-12 md:col-span-4 grid grid-cols-3 text-sm num text-right">
                     <span className="text-on-surface-variant">{price(r.min)}</span>
-                    <span className="font-bold text-primary">{price(r.med)}</span>
+                    <span className="font-semibold text-primary">{price(r.med)}</span>
                     <span className="text-on-surface-variant">{price(r.max)}</span>
                   </div>
                 </div>
               ))}
-              <div className="grid grid-cols-12 gap-4 px-5 py-2 bg-surface text-[10px] font-mono uppercase tracking-widest text-on-surface-variant">
+              <div className="grid grid-cols-12 gap-4 px-3 py-2 bg-surface text-xs text-on-surface-variant border-t border-surface-border">
                 <div className="col-span-8 hidden md:block" />
                 <div className="col-span-12 md:col-span-4 grid grid-cols-3 text-right">
                   <span>Thấp nhất</span>
@@ -199,27 +194,26 @@ export default function MarketView() {
 
           {/* Tiers */}
           <Section
-            icon={<Layers size={20} />}
             title="4 tầng giá–hiệu năng"
-            subtitle="Phân cụm K-Means trên giá, dung tích, công suất, mô-men và khối lượng. Tầng Hạng nặng đắt hơn Hiệu năng nhưng công suất thấp hơn — tiền mua khối lượng và dung tích, không mua mã lực."
+            subtitle="Phân cụm K-Means trên giá, dung tích, công suất, mô-men và khối lượng. Tầng Hạng nặng có giá trung vị cao hơn tầng Hiệu năng nhưng công suất thấp hơn: khác biệt nằm ở dung tích và khối lượng."
           >
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
               {tierRows.map((t) => (
-                <div key={t.value} className="bg-white border border-surface-border rounded-2xl p-5 shadow-sm">
+                <div key={t.value} className="bg-white border border-surface-border rounded-md p-5">
                   <div className="flex items-baseline justify-between">
-                    <div className="text-lg font-bold text-primary">{t.label}</div>
-                    <div className="text-xs font-mono text-on-surface-variant">{t.n} mẫu</div>
+                    <div className="font-semibold text-primary">{t.label}</div>
+                    <div className="text-xs num text-on-surface-variant">{t.n} mẫu</div>
                   </div>
                   <div className="text-xs text-on-surface-variant mb-3">{t.note}</div>
-                  <dl className="grid grid-cols-2 gap-y-1 text-sm">
+                  <dl className="grid grid-cols-2 gap-y-1 text-sm num">
                     <dt className="text-on-surface-variant">Giá trung vị</dt>
-                    <dd className="text-right font-bold">{price(t.price)}</dd>
+                    <dd className="text-right font-semibold">{price(t.price)}</dd>
                     <dt className="text-on-surface-variant">Dung tích</dt>
-                    <dd className="text-right font-mono">{t.cc === null ? "—" : `${formatNumber(t.cc, 0)} cc`}</dd>
+                    <dd className="text-right">{t.cc === null ? "—" : `${formatNumber(t.cc, 0)} cc`}</dd>
                     <dt className="text-on-surface-variant">Công suất</dt>
-                    <dd className="text-right font-mono">{t.hp === null ? "—" : `${formatNumber(t.hp, 0)} HP`}</dd>
+                    <dd className="text-right">{t.hp === null ? "—" : `${formatNumber(t.hp, 0)} HP`}</dd>
                     <dt className="text-on-surface-variant">Khối lượng</dt>
-                    <dd className="text-right font-mono">{t.kg === null ? "—" : `${formatNumber(t.kg, 0)} kg`}</dd>
+                    <dd className="text-right">{t.kg === null ? "—" : `${formatNumber(t.kg, 0)} kg`}</dd>
                   </dl>
                 </div>
               ))}
@@ -228,38 +222,36 @@ export default function MarketView() {
 
           {/* Valuation */}
           <Section
-            icon={<Scale size={20} />}
             title="Định giá theo thông số"
-            subtitle="Mô hình Random Forest dự báo giá chỉ từ thông số kỹ thuật. Lệch quá ±20% so với dự báo: “hời” hoặc “giá thương hiệu” (trả thêm cho thương hiệu, thiết kế, độ hiếm — không có nghĩa là xe dở)."
+            subtitle="Mô hình Random Forest ước tính giá chỉ từ thông số kỹ thuật. Giá niêm yết lệch quá ±20% so với ước tính được đánh dấu thấp hoặc cao so với thông số; giá cao thường là phần trả cho thương hiệu, thiết kế, trang bị hay độ hiếm — không có nghĩa là xe dở."
           >
-            <div className="flex h-4 rounded-full overflow-hidden border border-surface-border">
+            <div className="flex h-3 rounded-sm overflow-hidden">
               {flagRows.map((f) => (
-                <div key={f.value} className={f.className} style={{ width: `${(f.n / Math.max(flagged.length, 1)) * 100}%` }} title={`${f.label}: ${f.n}`} />
+                <div key={f.value} className={f.bg} style={{ width: `${(f.n / Math.max(flagged.length, 1)) * 100}%` }} title={`${f.label}: ${f.n}`} />
               ))}
             </div>
             <div className="flex flex-wrap gap-6 text-sm">
               {flagRows.map((f) => (
                 <span key={f.value} className="flex items-center gap-2">
-                  <span className={cn("w-3 h-3 rounded-sm", f.className)} /> {f.label}: <b>{f.n}</b>
+                  <span className={cn("w-3 h-3 rounded-sm", f.bg)} /> {f.label}: <b>{f.n}</b>
                 </span>
               ))}
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {[
-                { title: "Hời nhất so với thông số", rows: extremes("underpriced", -1) },
-                { title: "Giá thương hiệu cao nhất", rows: extremes("overpriced", 1) },
+                { title: "Thấp nhất so với thông số", rows: extremes("underpriced", -1) },
+                { title: "Cao nhất so với thông số", rows: extremes("overpriced", 1) },
               ].map((col) => (
-                <div key={col.title} className="bg-white border border-surface-border rounded-2xl p-5 shadow-sm">
-                  <div className="font-bold text-primary mb-3">{col.title}</div>
+                <div key={col.title} className="bg-white border border-surface-border rounded-md p-5">
+                  <div className="font-semibold text-primary mb-3">{col.title}</div>
                   <ul className="space-y-2 text-sm">
                     {col.rows.map((b) => (
                       <li key={b.model_key} className="flex justify-between gap-3">
-                        <span className="truncate">{fullName(b.brand_label, b.model_name)}</span>
-                        <span className="font-mono flex-shrink-0">
+                        <span className="truncate"><BikeLink b={b} /></span>
+                        <span className="num flex-shrink-0">
                           {price(b.price_vnd)}{" "}
-                          <span className={b.price_residual_pct > 0 ? "text-amber-600" : "text-emerald-600"}>
-                            ({b.price_residual_pct > 0 ? "+" : ""}
-                            {formatNumber(b.price_residual_pct, 0)}%)
+                          <span className={b.price_residual_pct > 0 ? "text-warn" : "text-success-track"}>
+                            ({formatPct(b.price_residual_pct)})
                           </span>
                         </span>
                       </li>
@@ -272,7 +264,6 @@ export default function MarketView() {
 
           {/* Price changes */}
           <Section
-            icon={<TrendingUp size={20} />}
             title="Biến động giá"
             subtitle={
               span
@@ -283,20 +274,19 @@ export default function MarketView() {
             {changes.length === 0 ? (
               <p className="text-on-surface-variant">Không có mẫu xe nào đổi giá trong kỳ quan sát.</p>
             ) : (
-              <div className="border border-surface-border rounded-xl overflow-hidden">
+              <div className="border-y border-surface-border">
                 {changes.map((c, i) => {
                   const b = byKey.get(c.model_key);
                   const pct = (c.delta_vnd / c.prev_price_vnd) * 100;
                   return (
-                    <div key={`${c.model_key}-${c.observed_at}`} className={cn("grid grid-cols-12 gap-4 px-5 py-3 text-sm items-center", i % 2 ? "bg-surface/50" : "bg-white")}>
-                      <div className="col-span-3 md:col-span-2 font-mono text-on-surface-variant">{String(c.observed_at).slice(0, 10)}</div>
-                      <div className="col-span-9 md:col-span-5 truncate">{b ? fullName(b.brand_label, b.model_name) : c.model_key}</div>
-                      <div className="col-span-8 md:col-span-3 font-mono text-right">
+                    <div key={`${c.model_key}-${c.observed_at}`} className={cn("grid grid-cols-12 gap-4 px-3 py-3 text-sm items-center num border-t border-surface-border first:border-t-0", i % 2 ? "bg-surface/50" : "bg-white")}>
+                      <div className="col-span-3 md:col-span-2 text-on-surface-variant">{formatDate(c.observed_at)}</div>
+                      <div className="col-span-9 md:col-span-5 truncate"><BikeLink b={b} fallback={c.model_key} /></div>
+                      <div className="col-span-8 md:col-span-3 text-right">
                         {price(c.prev_price_vnd, 1)} → <b>{price(c.price_vnd, 1)}</b>
                       </div>
-                      <div className={cn("col-span-4 md:col-span-2 font-mono text-right font-bold", c.delta_vnd > 0 ? "text-danger-zone" : "text-success-track")}>
-                        {c.delta_vnd > 0 ? "+" : ""}
-                        {formatNumber(pct, 1)}%
+                      <div className={cn("col-span-4 md:col-span-2 text-right font-semibold", c.delta_vnd > 0 ? "text-warn" : "text-success-track")}>
+                        {formatPct(pct, 1)}
                       </div>
                     </div>
                   );
@@ -306,13 +296,13 @@ export default function MarketView() {
           </Section>
 
           <p className="text-xs text-on-surface-variant">
-            Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi. Xem từng mẫu xe ở{" "}
-            <Link to="/catalog" className="text-accent hover:underline">
-              Khám phá
+            {PRICE_NOTE} Xem từng mẫu xe ở{" "}
+            <Link to="/catalog" className="text-accent hover:underline underline-offset-4">
+              Danh mục
             </Link>{" "}
             hoặc hỏi{" "}
-            <Link to="/consultant" className="text-accent hover:underline">
-              AI Consultant
+            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">
+              Tư vấn chọn xe
             </Link>
             .
           </p>

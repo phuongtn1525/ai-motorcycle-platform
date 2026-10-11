@@ -1,9 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { Send, Bot, User, Sparkles, MessageSquare, Search, Check, AlertTriangle, ExternalLink, GitCompareArrows } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowUp, Check, AlertTriangle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "motion/react";
-import { formatNumber, formatPriceTrieu } from "@/lib/motoData";
+import { formatNumber, formatPrice, fullName, PRICE_NOTE, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // ---- API types (mirror backend/models/schemas.py) ----
 interface BikeCard {
@@ -41,29 +41,39 @@ interface Message {
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Chào bạn. Tôi là trợ lý AI của Elarus, tư vấn xe phân khối lớn chính hãng tại Việt Nam dựa trên dữ liệu giá và thông số thật. Bạn cho tôi biết ngân sách, mục đích sử dụng và kinh nghiệm lái nhé.",
+    "Cho tôi biết ngân sách, mục đích sử dụng (đi phố, đi tour, đường trường…), kinh nghiệm lái và chiều cao của bạn. Tôi sẽ lọc danh mục xe chính hãng theo các tiêu chí đó và giải thích từng gợi ý.",
 };
 
-const TIER_LABEL: Record<string, string> = {
-  entry: "Nhập môn",
-  mid: "Phổ thông",
-  premium: "Hiệu năng",
-  flagship: "Hạng nặng",
-};
+const SUGGESTIONS = [
+  "Xe đi phố cho người mới, dưới 200 triệu, mình cao 1m65",
+  "Xe mạnh nhất tầm 1 tỷ",
+  "So sánh Kawasaki Z900 và Yamaha MT-09",
+];
 
-const VALUE_BADGE: Record<string, { label: string; className: string }> = {
-  underpriced: { label: "Hời so với thông số", className: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  fair: { label: "Giá hợp lý", className: "bg-slate-50 text-slate-600 border-slate-200" },
-  overpriced: { label: "Giá thương hiệu", className: "bg-amber-50 text-amber-700 border-amber-200" },
-};
+// The conversation survives navigation (e.g. to /compare and back) for the browser tab's
+// lifetime. Storage can be unavailable (private mode, blocked site data), so failures are ignored.
+const STORAGE_KEY = "elarus.consultant.messages";
 
-function formatPrice(vnd: number | null): string {
-  if (vnd === null) return "Liên hệ";
-  if (vnd >= 1e9) return `${formatNumber(vnd / 1e9, 2)} tỷ`;
-  return `${formatPriceTrieu(vnd)} triệu`;
+function loadMessages(): Message[] {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(saved) && saved.length ? [GREETING, ...saved] : [GREETING];
+  } catch {
+    return [GREETING];
+  }
 }
 
-function RecommendationCard({ rec, rank }: { rec: Recommendation; rank: number }) {
+function saveMessages(messages: Message[]) {
+  try {
+    const rest = messages.filter((m) => m !== GREETING);
+    if (rest.length) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
+    else sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // not persisted; the chat still works for this page view
+  }
+}
+
+function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number }) {
   const b = rec.bike;
   const specs = [
     b.displacement_cc && `${formatNumber(b.displacement_cc, 0)} cc`,
@@ -72,81 +82,113 @@ function RecommendationCard({ rec, rank }: { rec: Recommendation; rank: number }
     b.weight_kg && `${formatNumber(b.weight_kg, 0)} kg`,
     b.seat_height_mm && `yên ${formatNumber(b.seat_height_mm, 0)} mm`,
   ].filter(Boolean) as string[];
-  const value = b.price_value_flag ? VALUE_BADGE[b.price_value_flag] : null;
+  const meta = [
+    b.segment && segmentLabel(b.segment),
+    b.price_tier && `tầng ${tierLabel(b.price_tier)}`,
+    b.model_status === "discontinued" && "đã ngừng sản xuất",
+  ].filter(Boolean) as string[];
+  const value = valueFlag(b.price_value_flag);
 
   return (
-    <div className="bg-white border border-surface-border rounded-2xl p-5 shadow-sm text-left space-y-3">
+    <div className="py-5 border-t border-surface-border first:border-t-0 space-y-3">
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <div className="text-[10px] font-mono font-bold tracking-widest text-on-surface-variant uppercase">
-            #{rank} · {b.brand_label}
-            {b.segment ? ` · ${b.segment}` : ""}
+        <div className="flex gap-3">
+          <span className="num text-sm text-on-surface-variant pt-0.5">{rank}.</span>
+          <div>
+            <Link to={`/bike/${b.model_key}`} className="font-semibold text-primary leading-snug hover:text-accent hover:underline underline-offset-4">
+              {fullName(b.brand_label, b.model_name)}
+            </Link>
+            <div className="text-sm text-on-surface-variant">{rec.headline}</div>
+            {meta.length > 0 && <div className="text-xs text-on-surface-variant mt-1">{meta.join(" · ")}</div>}
           </div>
-          <div className="text-lg font-bold text-primary leading-tight">{b.model_name}</div>
-          <div className="text-sm text-on-surface-variant">{rec.headline}</div>
         </div>
         <div className="text-right flex-shrink-0">
-          <div className="text-lg font-bold text-primary">{formatPrice(b.price_vnd)}</div>
-          <div className="text-[11px] font-mono text-accent font-bold">Phù hợp {rec.match_score}%</div>
+          <div className="font-semibold num text-primary">{formatPrice(b.price_vnd)}</div>
+          <div className="text-xs num text-on-surface-variant">mức phù hợp {rec.match_score}%</div>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
-        {specs.map((s) => (
-          <span key={s} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-surface border border-surface-border">
-            {s}
-          </span>
-        ))}
-        {b.price_tier && (
-          <span className="text-[11px] px-2 py-0.5 rounded-md bg-accent/10 text-accent border border-accent/20">
-            Tầng {TIER_LABEL[b.price_tier] ?? b.price_tier}
-          </span>
-        )}
-        {value && <span className={cn("text-[11px] px-2 py-0.5 rounded-md border", value.className)}>{value.label}</span>}
-        {b.model_status === "discontinued" && (
-          <span className="text-[11px] px-2 py-0.5 rounded-md border bg-rose-50 text-rose-700 border-rose-200">
-            Đã ngừng sản xuất
-          </span>
+      <div className="pl-6 space-y-3">
+        <p className="text-xs num text-on-surface-variant">
+          {specs.join(" · ")}
+          {value && (
+            <>
+              {" · "}
+              <span className={value.text}>{value.label}</span>
+            </>
+          )}
+        </p>
+
+        <ul className="space-y-1.5 text-sm text-primary">
+          {rec.reasons.map((r, i) => (
+            <li key={i} className="flex gap-2">
+              <Check size={15} className="text-success-track flex-shrink-0 mt-0.5" />
+              <span>{r}</span>
+            </li>
+          ))}
+          {rec.caveats.map((c, i) => (
+            <li key={`c${i}`} className="flex gap-2 text-on-surface-variant">
+              <AlertTriangle size={15} className="text-warn flex-shrink-0 mt-0.5" />
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
+
+        {b.source_url && (
+          <a
+            href={b.source_url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent"
+          >
+            Nguồn giá <ExternalLink size={11} />
+          </a>
         )}
       </div>
-
-      <ul className="space-y-1.5 text-sm text-primary">
-        {rec.reasons.map((r, i) => (
-          <li key={i} className="flex gap-2">
-            <Check size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
-            <span>{r}</span>
-          </li>
-        ))}
-        {rec.caveats.map((c, i) => (
-          <li key={`c${i}`} className="flex gap-2 text-on-surface-variant">
-            <AlertTriangle size={16} className="text-amber-500 flex-shrink-0 mt-0.5" />
-            <span>{c}</span>
-          </li>
-        ))}
-      </ul>
-
-      {b.source_url && (
-        <a
-          href={b.source_url}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-mono text-on-surface-variant hover:text-accent"
-        >
-          Nguồn giá <ExternalLink size={12} />
-        </a>
-      )}
     </div>
   );
 }
 
 export default function ConsultantView() {
-  const [messages, setMessages] = React.useState<Message[]>([GREETING]);
+  usePageTitle("Tư vấn chọn xe");
+  const [messages, setMessages] = React.useState<Message[]>(loadMessages);
   const [input, setInput] = React.useState("");
-  const [isTyping, setIsTyping] = React.useState(false);
-  const bottomRef = React.useRef<HTMLDivElement>(null);
+  const [params, setParams] = useSearchParams();
 
   React.useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    saveMessages(messages);
+  }, [messages]);
+
+  // ?q= (e.g. "ask about this bike" on a bike page) pre-fills the box; it is not sent
+  // automatically, so the user can edit it and no Gemini request is spent by just visiting.
+  React.useEffect(() => {
+    const q = params.get("q");
+    if (q) {
+      setInput(q);
+      setParams({}, { replace: true });
+    }
+  }, [params, setParams]);
+
+  const resetChat = () => {
+    setMessages([GREETING]);
+    setInput("");
+  };
+  const [isTyping, setIsTyping] = React.useState(false);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  // Scroll inside the conversation box only (never the page). When an answer arrives, the
+  // question that prompted it is put at the top so the long answer is read from its start
+  // with its context; while sending or waiting, go to the bottom.
+  React.useEffect(() => {
+    const box = scrollRef.current;
+    if (!box || messages.length <= 1) return;
+    const last = messages[messages.length - 1];
+    const anchor =
+      last.role === "assistant" && !isTyping
+        ? box.querySelector<HTMLElement>(`[data-msg="${messages.length - 2}"]`)
+        : null;
+    // box is the offsetParent (relative), so offsetTop is measured from its top edge
+    box.scrollTo({ top: anchor ? anchor.offsetTop - 16 : box.scrollHeight, behavior: "smooth" });
   }, [messages, isTyping]);
 
   const handleSend = async (text?: string) => {
@@ -158,7 +200,7 @@ export default function ConsultantView() {
     setMessages(next);
     setIsTyping(true);
 
-    // the greeting and error bubbles are UI only — they are not part of the conversation
+    // the greeting and error messages are UI only — they are not part of the conversation
     const history = next
       .filter((m) => m !== GREETING && !m.isError)
       .slice(-20)
@@ -186,7 +228,7 @@ export default function ConsultantView() {
         {
           role: "assistant",
           isError: true,
-          content: `Xin lỗi, hiện tại tôi không thể kết nối được với hệ thống AI. ${detail}`.trim(),
+          content: `Không kết nối được với dịch vụ tư vấn. ${detail}`.trim(),
         },
       ]);
     } finally {
@@ -194,139 +236,127 @@ export default function ConsultantView() {
     }
   };
 
-  const suggestions = [
-    { text: "Xe đi phố cho người mới, dưới 200 triệu, mình cao 1m65", icon: <Search size={14} /> },
-    { text: "Xe mạnh nhất tầm 1 tỷ", icon: <Sparkles size={14} /> },
-    { text: "So sánh Kawasaki Z900 và Yamaha MT-09", icon: <MessageSquare size={14} /> },
-  ];
-
   return (
-    <div className="pt-28 pb-12 px-6 md:px-16 max-w-[1440px] mx-auto min-h-[90vh] flex flex-col gap-8 w-full">
-      <div className="flex flex-col gap-2 border-b border-surface-border pb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-primary flex items-center gap-4">
-          <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center text-accent shadow-lg shadow-accent/10">
-            <Bot size={32} />
-          </div>
-          AI Consultant
-        </h1>
-        <p className="text-lg text-on-surface-variant max-w-2xl">
-          Powered by Gemini 2.5 Flash. Gợi ý dựa trên giá niêm yết và thông số thật của xe phân khối lớn chính hãng.
+    <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full">
+      <div className="mb-8">
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">Tư vấn chọn xe</h1>
+        <p className="text-on-surface-variant max-w-2xl">
+          Gợi ý chỉ chọn trong danh mục xe phân khối lớn chính hãng; giá và thông số hiển thị lấy trực tiếp từ cơ sở dữ liệu.
         </p>
       </div>
 
-      <div className="flex-grow flex flex-col bg-white border border-surface-border rounded-2xl shadow-2xl overflow-hidden relative min-h-[600px]">
-        {/* Messages */}
-        <div className="flex-grow p-8 overflow-y-auto space-y-8 bg-surface-bright/30">
-          <AnimatePresence>
-            {messages.map((msg, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={cn("flex gap-5 max-w-4xl", msg.role === "user" ? "ml-auto flex-row-reverse text-right" : "self-start")}
-              >
-                <div
-                  className={cn(
-                    "w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm",
-                    msg.role === "assistant" ? "bg-accent/10 text-accent" : "bg-primary text-white"
-                  )}
-                >
-                  {msg.role === "assistant" ? <Bot size={20} /> : <User size={20} />}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Conversation */}
+        <div className="lg:col-span-8 border border-surface-border rounded-md bg-white flex flex-col h-[75dvh] min-h-[480px] max-h-[860px] lg:h-[calc(100dvh-17rem)]">
+          <div ref={scrollRef} className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 md:px-8 py-6 space-y-8">
+            {messages.map((msg, idx) =>
+              msg.role === "user" ? (
+                <div key={idx} data-msg={idx} className="flex justify-end">
+                  <div className="max-w-[85%] bg-surface border border-surface-border rounded-md px-4 py-3 text-sm whitespace-pre-wrap">
+                    {msg.content}
+                  </div>
                 </div>
-
-                <div className="space-y-4 max-w-[85%]">
-                  <div
-                    className={cn(
-                      "p-5 rounded-2xl shadow-sm text-sm leading-relaxed whitespace-pre-wrap",
-                      msg.role === "assistant"
-                        ? "bg-white border border-surface-border text-primary rounded-tl-none"
-                        : "bg-primary text-white rounded-tr-none",
-                      msg.isError && "border-rose-200 text-rose-700"
-                    )}
-                  >
+              ) : (
+                <div key={idx} data-msg={idx} className="space-y-3">
+                  <div className="label">Elarus</div>
+                  <div className={cn("text-sm leading-relaxed whitespace-pre-wrap max-w-3xl", msg.isError ? "text-danger-zone" : "text-primary")}>
                     {msg.content}
                   </div>
 
                   {msg.recommendations && msg.recommendations.length > 0 && (
-                    <div className="grid gap-4">
+                    <div className="border-y border-surface-border">
                       {msg.recommendations.map((rec, i) => (
-                        <RecommendationCard key={rec.bike.model_key} rec={rec} rank={i + 1} />
+                        <RecommendationRow key={rec.bike.model_key} rec={rec} rank={i + 1} />
                       ))}
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-[11px] text-on-surface-variant">
-                          Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi.
-                        </p>
-                        {msg.recommendations.length >= 2 && (
-                          <Link
-                            to={`/compare?bikes=${msg.recommendations.slice(0, 3).map((r) => r.bike.model_key).join(",")}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
-                          >
-                            <GitCompareArrows size={14} /> So sánh {Math.min(msg.recommendations.length, 3)} xe đầu
-                          </Link>
-                        )}
-                      </div>
                     </div>
                   )}
+                  {msg.recommendations && msg.recommendations.length >= 2 && (
+                    <Link
+                      to={`/compare?bikes=${msg.recommendations.slice(0, 3).map((r) => r.bike.model_key).join(",")}`}
+                      className="inline-block text-sm text-accent hover:underline underline-offset-4"
+                    >
+                      So sánh {Math.min(msg.recommendations.length, 3)} xe đầu
+                    </Link>
+                  )}
 
-                  {idx === 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {suggestions.map((s, i) => (
+                  {idx === 0 && messages.length === 1 && (
+                    <div className="flex flex-col items-start gap-2 pt-2">
+                      <span className="label">Ví dụ câu hỏi</span>
+                      {SUGGESTIONS.map((s) => (
                         <button
-                          key={i}
-                          onClick={() => handleSend(s.text)}
+                          key={s}
+                          onClick={() => handleSend(s)}
                           disabled={isTyping}
-                          className="bg-white border border-surface-border px-4 py-2 rounded-full text-[10px] font-bold font-mono tracking-widest text-on-surface-variant hover:border-accent hover:text-accent transition-all flex items-center gap-2 shadow-sm disabled:opacity-50"
+                          className="text-left text-sm border border-surface-border rounded px-3 py-2 hover:border-primary transition-colors disabled:opacity-50"
                         >
-                          {s.icon}
-                          {s.text}
+                          {s}
                         </button>
                       ))}
                     </div>
                   )}
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-          {isTyping && (
-            <div className="flex gap-4 items-center">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-                <Bot size={20} />
+              )
+            )}
+            {isTyping && <p className="text-sm text-on-surface-variant">Đang lọc danh mục và soạn câu trả lời…</p>}
+          </div>
+
+          <div className="border-t border-surface-border p-3 md:p-4">
+            {messages.length > 1 && (
+              <div className="flex justify-end mb-2">
+                <button
+                  onClick={resetChat}
+                  disabled={isTyping}
+                  className="text-xs text-on-surface-variant hover:text-accent disabled:opacity-40"
+                >
+                  Cuộc trò chuyện mới
+                </button>
               </div>
-              <div className="bg-white border border-surface-border p-4 rounded-2xl rounded-tl-none shadow-sm flex gap-1">
-                <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce"></div>
-                <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce [animation-delay:0.2s]"></div>
-                <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce [animation-delay:0.4s]"></div>
-              </div>
-              <span className="text-xs text-on-surface-variant">Đang phân tích dữ liệu xe…</span>
+            )}
+            <div className="flex items-end gap-2 border border-surface-border rounded-md bg-background focus-within:border-primary">
+              <textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), handleSend())}
+                placeholder="Ví dụ: ngân sách 300 triệu, đi phố và thỉnh thoảng đi tour, mới chạy xe phân khối lớn"
+                aria-label="Nhu cầu của bạn"
+                className="w-full bg-transparent resize-none text-sm py-3 px-3 min-h-[48px] outline-none"
+                rows={2}
+                maxLength={2000}
+              />
+              <button
+                onClick={() => handleSend()}
+                disabled={isTyping || !input.trim()}
+                aria-label="Gửi"
+                className="m-2 bg-primary text-white w-9 h-9 rounded flex items-center justify-center flex-shrink-0 hover:bg-primary/85 transition-colors disabled:opacity-40"
+              >
+                <ArrowUp size={18} />
+              </button>
             </div>
-          )}
-          <div ref={bottomRef} />
+          </div>
         </div>
 
-        {/* Input */}
-        <div className="p-6 bg-white border-t border-surface-border">
-          <div className="max-w-4xl mx-auto flex items-end gap-3 bg-surface border border-surface-border rounded-2xl p-2 focus-within:border-accent transition-all shadow-sm">
-            <textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), handleSend())}
-              placeholder="Ví dụ: ngân sách 300 triệu, đi phố và thỉnh thoảng đi phượt, mới chơi PKL..."
-              className="w-full bg-transparent border-none focus:ring-0 resize-none text-sm py-4 px-4 min-h-[50px] outline-none"
-              rows={1}
-              maxLength={2000}
-            />
-            <button
-              onClick={() => handleSend()}
-              disabled={isTyping || !input.trim()}
-              className="bg-accent text-white p-4 rounded-xl hover:bg-accent/90 transition-all flex-shrink-0 disabled:opacity-50"
-            >
-              <Send size={20} />
-            </button>
+        {/* How it works */}
+        <aside className="lg:col-span-4 text-sm text-on-surface-variant space-y-6">
+          <div>
+            <h2 className="text-sm font-semibold text-primary mb-3">Cách hoạt động</h2>
+            <ol className="space-y-3">
+              {[
+                "Mô hình ngôn ngữ (Gemini) đọc câu hỏi và trích ra ngân sách, mục đích, kinh nghiệm, chiều cao.",
+                "Danh mục xe được lọc và chấm điểm theo các tiêu chí đó bằng quy tắc cố định, không dùng mô hình.",
+                "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ.",
+              ].map((t, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="num text-primary">{i + 1}.</span>
+                  <span className="leading-relaxed">{t}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <p className="text-center mt-3 text-[10px] font-mono font-bold text-on-surface-variant tracking-[0.2em] uppercase opacity-50">
-            Gemini may provide inaccurate info. Verify technical specs.
-          </p>
-        </div>
+          <div className="border-t border-surface-border pt-6 space-y-2 leading-relaxed">
+            <p>{PRICE_NOTE}</p>
+            <p>Phần giải thích do mô hình viết và có thể sai; hãy kiểm tra thông số trước khi quyết định.</p>
+          </div>
+        </aside>
       </div>
     </div>
   );

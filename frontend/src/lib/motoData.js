@@ -31,17 +31,17 @@ export function fullName(brandLbl, model) {
 
 /** 6 phân khúc của v_models_analysis */
 export const SEGMENTS = [
-  { value: 'sport', label: 'Sport', color: '#0EA5E9' },
-  { value: 'naked', label: 'Naked', color: '#8B5CF6' },
-  { value: 'adventure', label: 'Adventure', color: '#10B981' },
-  { value: 'cruiser', label: 'Cruiser', color: '#F59E0B' },
-  { value: 'touring', label: 'Touring', color: '#EF4444' },
-  { value: 'retro', label: 'Retro — cổ điển', color: '#64748B' },
+  { value: 'sport', label: 'Sport', color: '#3B6E8F' },
+  { value: 'naked', label: 'Naked', color: '#6E5A8C' },
+  { value: 'adventure', label: 'Adventure', color: '#4E7A4A' },
+  { value: 'cruiser', label: 'Cruiser', color: '#B07A2A' },
+  { value: 'touring', label: 'Touring', color: '#A63A1F' },
+  { value: 'retro', label: 'Retro — cổ điển', color: '#7D776B' },
 ];
 
 const SEG_MAP = Object.fromEntries(SEGMENTS.map((s) => [s.value, s]));
 export const segmentLabel = (s) => SEG_MAP[s]?.label ?? s ?? '—';
-export const segmentColor = (s) => SEG_MAP[s]?.color ?? '#94A3B8';
+export const segmentColor = (s) => SEG_MAP[s]?.color ?? '#A39E92';
 
 /** price_band lấy đúng chuỗi DB đang lưu — đừng tự chế lại chuỗi khác */
 export const PRICE_BANDS = [
@@ -114,3 +114,45 @@ export function median(values) {
   const mid = Math.floor(xs.length / 2);
   return xs.length % 2 ? xs[mid] : (xs[mid - 1] + xs[mid]) / 2;
 }
+
+// ------------------------------------------------ shared labels (one wording on every page)
+
+/** K-Means price tiers (notebook 02); labels are ordered by ascending median price */
+export const TIERS = [
+  { value: 'entry', label: 'Nhập môn', note: 'xe đầu tiên lên PKL' },
+  { value: 'mid', label: 'Phổ thông', note: 'xương sống thị trường' },
+  { value: 'premium', label: 'Hiệu năng', note: 'bán công suất' },
+  { value: 'flagship', label: 'Hạng nặng', note: 'bán dung tích & khối lượng' },
+];
+const TIER_MAP = Object.fromEntries(TIERS.map((t) => [t.value, t]));
+export const tierLabel = (t) => (t ? TIER_MAP[t]?.label ?? t : null);
+
+/** spec-based valuation flag (notebook 03, ±20% threshold). `bg` for bars, `text` for values. */
+export const VALUE_FLAGS = [
+  { value: 'underpriced', label: 'Giá thấp so với thông số', text: 'text-success-track', bg: 'bg-success-track' },
+  { value: 'fair', label: 'Giá sát mức thông số', text: 'text-on-surface-variant', bg: 'bg-surface-dim' },
+  { value: 'overpriced', label: 'Giá cao so với thông số', text: 'text-warn', bg: 'bg-warn' },
+];
+const FLAG_MAP = Object.fromEntries(VALUE_FLAGS.map((f) => [f.value, f]));
+export const valueFlag = (f) => (f ? FLAG_MAP[f] ?? null : null);
+
+/** "+12%" / "−8%" for price_residual_pct */
+export const formatPct = (v, digits = 0) =>
+  v === null || v === undefined ? '—' : `${v > 0 ? '+' : ''}${formatNumber(v, digits)}%`;
+
+/**
+ * Listed price for display. `short` uses "tr" (tables, dense lists); the long form says "triệu".
+ * null -> "Liên hệ" only when the distributor answered "on request"; otherwise "—".
+ */
+export function formatPrice(vnd, { short = false, digits = 1, status = 'on_request' } = {}) {
+  if (vnd === null || vnd === undefined) return status === 'on_request' ? 'Liên hệ' : '—';
+  if (vnd >= 1e9) return `${formatNumber(vnd / 1e9, 2)} tỷ`;
+  return `${formatPriceTrieu(vnd, digits)} ${short ? 'tr' : 'triệu'}`;
+}
+
+/** ISO date/timestamp -> "11/06/2026" */
+export const formatDate = (iso) =>
+  iso ? new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+
+/** the price note shown under every price table */
+export const PRICE_NOTE = 'Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi.';

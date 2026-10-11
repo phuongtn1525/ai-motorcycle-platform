@@ -7,10 +7,10 @@ function Chip({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       className={
-        'px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ' +
+        'px-3 py-1.5 rounded text-sm border transition-colors ' +
         (active
-          ? 'bg-accent text-white border-accent'
-          : 'bg-white text-slate-700 border-slate-300 hover:border-accent hover:text-accent')
+          ? 'bg-primary text-white border-primary'
+          : 'bg-white text-primary border-surface-border hover:border-primary')
       }
     >
       {children}
@@ -21,7 +21,7 @@ function Chip({ active, onClick, children }) {
 function Group({ label, children }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">{label}</span>
+      <span className="label">{label}</span>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
@@ -47,7 +47,7 @@ export default function FilterBar({
     filters.search.trim() !== '';
 
   return (
-    <div className="bg-surface border border-surface-border rounded-xl p-5 flex flex-col gap-5">
+    <div className="border-y border-surface-border py-5 flex flex-col gap-5">
       <Group label="Phân khúc">
         {SEGMENTS.map((s) => (
           <Chip key={s.value} active={filters.segments.includes(s.value)} onClick={() => toggle('segments', s.value)}>
@@ -66,11 +66,11 @@ export default function FilterBar({
 
       <div className="flex flex-col md:flex-row md:items-end gap-4">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Hãng</span>
+          <span className="label">Hãng</span>
           <select
             value={filters.brand}
             onChange={(e) => onChange({ ...filters, brand: e.target.value })}
-            className="h-10 px-3 pr-8 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 outline-none focus:border-accent min-w-52"
+            className="h-10 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary outline-none focus:border-primary min-w-52"
           >
             <option value="all">Tất cả hãng ({brands.length})</option>
             {brands.map((b) => (
@@ -82,9 +82,9 @@ export default function FilterBar({
         </div>
 
         <div className="flex flex-col gap-2 flex-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Tìm theo tên xe</span>
-          <div className="flex items-center h-10 px-3 rounded-lg border border-slate-300 bg-white focus-within:border-accent">
-            <Search size={16} className="text-slate-400 shrink-0" />
+          <span className="label">Tìm theo tên xe</span>
+          <div className="flex items-center h-10 px-3 rounded border border-surface-border bg-white focus-within:border-primary">
+            <Search size={16} className="text-on-surface-variant shrink-0" />
             <input
               type="text"
               value={filters.search}
@@ -93,7 +93,7 @@ export default function FilterBar({
               className="flex-1 px-2 bg-transparent text-sm outline-none"
             />
             {filters.search && (
-              <button type="button" onClick={() => onChange({ ...filters, search: '' })} className="text-slate-400 hover:text-slate-700">
+              <button type="button" onClick={() => onChange({ ...filters, search: '' })} className="text-on-surface-variant hover:text-primary">
                 <X size={16} />
               </button>
             )}
@@ -102,12 +102,12 @@ export default function FilterBar({
       </div>
 
       <div className="flex items-center justify-between border-t border-surface-border pt-4">
-        <p className="text-sm text-slate-600">
-          Hiển thị <span className="font-bold text-primary">{shown}</span>
-          <span className="text-slate-400">/{total}</span> xe
+        <p className="text-sm text-on-surface-variant">
+          Hiển thị <span className="font-semibold text-primary num">{shown}</span>
+          <span className="text-on-surface-variant">/{total}</span> xe
         </p>
         {hasFilter && (
-          <button type="button" onClick={onReset} className="text-sm font-semibold text-accent hover:underline">
+          <button type="button" onClick={onReset} className="text-sm text-accent hover:underline underline-offset-4">
             Xoá bộ lọc
           </button>
         )}

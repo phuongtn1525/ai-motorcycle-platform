@@ -1,32 +1,17 @@
 import React from "react";
-import { useSearchParams } from "react-router-dom";
-import { AlertTriangle, BarChart3, ExternalLink, Loader2, Plus, Ruler, Search, Wallet, X, Zap } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { AlertTriangle, ExternalLink, Loader2, Plus, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { fetchAll } from "@/lib/supabase";
-import { formatNumber, formatPriceTrieu, fullName, normalizeRow, segmentLabel } from "@/lib/motoData";
+import { fetchCached } from "@/lib/supabase";
+import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, normalizeRow, PRICE_NOTE, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // One row of v_models_analysis after normalizeRow (numbers already coerced).
 type Bike = Record<string, any>;
 
 const MAX_BIKES = 3;
 
-const TIER_LABEL: Record<string, string> = {
-  entry: "Nhập môn",
-  mid: "Phổ thông",
-  premium: "Hiệu năng",
-  flagship: "Hạng nặng",
-};
-const VALUE_LABEL: Record<string, string> = {
-  underpriced: "Hời so với thông số",
-  fair: "Giá hợp lý",
-  overpriced: "Giá thương hiệu",
-};
-
-function formatPrice(vnd: number | null): string {
-  if (vnd === null || vnd === undefined) return "Liên hệ";
-  if (vnd >= 1e9) return `${formatNumber(vnd / 1e9, 2)} tỷ`;
-  return `${formatPriceTrieu(vnd)} triệu`;
-}
+const formatPrice = (vnd: number | null) => fmtPrice(vnd);
 
 interface Row {
   label: string;
@@ -38,20 +23,19 @@ interface Row {
 const num = (unit: string, digits = 0) => (v: number | null) =>
   v === null || v === undefined ? "—" : `${formatNumber(v, digits)} ${unit}`.trim();
 
-const SECTIONS: { title: string; icon: React.ReactNode; rows: Row[] }[] = [
+const SECTIONS: { title: string; rows: Row[] }[] = [
   {
     title: "Giá & định vị",
-    icon: <Wallet size={20} />,
     rows: [
       { label: "Giá niêm yết", value: (b) => b.price_vnd, format: (v) => formatPrice(v), best: "min" },
       { label: "Phân khúc", value: (b) => segmentLabel(b.segment) },
-      { label: "Tầng giá–hiệu năng", value: (b) => (b.price_tier ? TIER_LABEL[b.price_tier] ?? b.price_tier : null) },
+      { label: "Tầng giá–hiệu năng", value: (b) => tierLabel(b.price_tier) },
       {
         label: "Định giá theo thông số",
         value: (b) => b.price_value_flag,
         format: (v, b) =>
           v
-            ? `${VALUE_LABEL[v] ?? v}${b.price_residual_pct !== null ? ` (${b.price_residual_pct > 0 ? "+" : ""}${formatNumber(b.price_residual_pct, 0)}%)` : ""}`
+            ? `${valueFlag(v)?.label ?? v}${b.price_residual_pct !== null ? ` (${formatPct(b.price_residual_pct)})` : ""}`
             : "—",
       },
       { label: "Trạng thái", value: (b) => (b.model_status === "discontinued" ? "Ngừng sản xuất" : b.model_status ? "Đang bán" : null) },
@@ -59,7 +43,6 @@ const SECTIONS: { title: string; icon: React.ReactNode; rows: Row[] }[] = [
   },
   {
     title: "Động cơ",
-    icon: <Zap size={20} />,
     rows: [
       { label: "Dung tích", value: (b) => b.displacement_cc, format: num("cc"), best: "max" },
       { label: "Số xi-lanh", value: (b) => b.cylinders, format: num("") },
@@ -69,7 +52,6 @@ const SECTIONS: { title: string; icon: React.ReactNode; rows: Row[] }[] = [
   },
   {
     title: "Kích thước & khối lượng",
-    icon: <Ruler size={20} />,
     rows: [
       { label: "Khối lượng", value: (b) => b.weight_kg, format: num("kg"), best: "min" },
       { label: "Chiều cao yên", value: (b) => b.seat_height_mm, format: num("mm"), best: "min" },
@@ -78,7 +60,6 @@ const SECTIONS: { title: string; icon: React.ReactNode; rows: Row[] }[] = [
   },
   {
     title: "Chỉ số",
-    icon: <BarChart3 size={20} />,
     rows: [
       { label: "Công suất / khối lượng", value: (b) => b.power_to_weight, format: num("HP/kg", 2), best: "max" },
       {
@@ -106,18 +87,15 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
     return (
       <button
         onClick={() => setOpen(true)}
-        className="w-full border-2 border-dashed border-surface-border rounded-xl p-6 flex flex-col items-center justify-center min-h-[140px] hover:bg-surface transition-all group"
+        className="w-full border border-dashed border-surface-dim rounded-md p-6 flex items-center justify-center gap-2 min-h-[120px] text-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors"
       >
-        <div className="w-12 h-12 rounded-full bg-surface flex items-center justify-center text-accent mb-3 group-hover:scale-110 transition-transform shadow-sm">
-          <Plus size={24} />
-        </div>
-        <span className="text-sm font-bold text-on-surface-variant">Thêm xe</span>
+        <Plus size={16} /> Thêm xe
       </button>
     );
   }
   return (
-    <div className="w-full border border-surface-border rounded-xl p-3 bg-white shadow-lg text-left">
-      <div className="flex items-center gap-2 border border-surface-border rounded-lg px-3 py-2 focus-within:border-accent">
+    <div className="w-full border border-surface-border rounded-md p-3 bg-white text-left">
+      <div className="flex items-center gap-2 border border-surface-border rounded px-3 py-2 focus-within:border-primary">
         <Search size={14} className="text-on-surface-variant" />
         <input
           autoFocus
@@ -139,10 +117,13 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
                 setOpen(false);
                 setQ("");
               }}
-              className="w-full flex justify-between gap-3 px-3 py-2 rounded-lg hover:bg-surface text-sm"
+              className="w-full flex justify-between gap-3 px-3 py-2 rounded hover:bg-surface text-sm"
             >
-              <span className="truncate">{fullName(b.brand_label, b.model_name)}</span>
-              <span className="font-mono text-xs text-on-surface-variant flex-shrink-0">{formatPrice(b.price_vnd)}</span>
+              <span className="truncate">
+                {fullName(b.brand_label, b.model_name)}
+                {b.model_status === "discontinued" && <span className="ml-2 text-xs text-on-surface-variant">ngừng SX</span>}
+              </span>
+              <span className="num text-xs text-on-surface-variant flex-shrink-0">{formatPrice(b.price_vnd)}</span>
             </button>
           </li>
         ))}
@@ -153,6 +134,7 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
 }
 
 export default function ComparisonView() {
+  usePageTitle("So sánh");
   const [bikes, setBikes] = React.useState<Bike[]>([]);
   const [status, setStatus] = React.useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = React.useState<string | null>(null);
@@ -160,7 +142,7 @@ export default function ComparisonView() {
 
   React.useEffect(() => {
     let cancelled = false;
-    fetchAll("v_models_analysis")
+    fetchCached("v_models_analysis")
       .then((rows: Bike[]) => {
         if (cancelled) return;
         setBikes(rows.map(normalizeRow).sort((a, b) => `${a.brand_label} ${a.model_name}`.localeCompare(`${b.brand_label} ${b.model_name}`, "vi")));
@@ -195,10 +177,10 @@ export default function ComparisonView() {
   };
 
   return (
-    <div className="pt-28 pb-20 px-6 md:px-16 max-w-[1440px] mx-auto min-h-screen flex flex-col">
+    <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col">
       <div className="mb-10">
-        <h1 className="text-5xl font-bold tracking-tight text-primary mb-4">So Sánh Xe</h1>
-        <p className="text-lg text-on-surface-variant max-w-2xl">
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">So sánh</h1>
+        <p className="text-on-surface-variant max-w-2xl">
           Đặt tối đa {MAX_BIKES} mẫu xe cạnh nhau: giá niêm yết, định vị thị trường và thông số kỹ thuật từ dữ liệu chính hãng.
         </p>
       </div>
@@ -209,7 +191,7 @@ export default function ComparisonView() {
         </div>
       )}
       {status === "error" && (
-        <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-xl p-5">
+        <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-md p-5">
           <AlertTriangle size={20} /> Không tải được dữ liệu: {error}
         </div>
       )}
@@ -218,10 +200,10 @@ export default function ComparisonView() {
         <div className="overflow-x-auto">
           <div className="min-w-[720px]">
             {/* Bike headers */}
-            <div className="grid gap-4 mb-8 sticky top-16 z-20 bg-white/95 backdrop-blur-md py-4 border-b border-surface-border" style={gridStyle}>
+            <div className="grid gap-4 mb-8 sticky top-16 z-20 bg-background/95 backdrop-blur py-4 border-b border-surface-border" style={gridStyle}>
               <div />
               {selected.map((b) => (
-                <div key={b.model_key} className="bg-white border border-surface-border rounded-xl p-5 relative text-center shadow-lg">
+                <div key={b.model_key} className="bg-white border border-surface-border rounded-md p-4 relative">
                   <button
                     onClick={() => setSelected(selectedKeys.filter((k) => k !== b.model_key))}
                     className="absolute top-3 right-3 text-on-surface-variant hover:text-danger-zone transition-colors"
@@ -229,17 +211,21 @@ export default function ComparisonView() {
                   >
                     <X size={16} />
                   </button>
-                  <span className="text-[10px] font-bold font-mono text-on-surface-variant tracking-[0.2em] uppercase block mb-1">
+                  <span className="label block mb-1">
                     {b.brand_label}
                   </span>
-                  <h3 className="text-lg font-bold text-primary leading-tight">{b.model_name}</h3>
-                  <p className="text-accent font-bold mt-2">{formatPrice(b.price_vnd)}</p>
+                  <h3 className="text-base font-semibold text-primary leading-snug pr-5">
+                    <Link to={`/bike/${b.model_key}`} className="hover:text-accent hover:underline underline-offset-4">
+                      {b.model_name}
+                    </Link>
+                  </h3>
+                  <p className="text-lg font-semibold num mt-2">{formatPrice(b.price_vnd)}</p>
                   {(b.price_vnd_url || b.source_url_crawl) && (
                     <a
                       href={b.price_vnd_url || b.source_url_crawl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-on-surface-variant hover:text-accent mt-1"
+                      className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent mt-1"
                     >
                       Nguồn giá <ExternalLink size={11} />
                     </a>
@@ -256,23 +242,20 @@ export default function ComparisonView() {
                 Chọn “Thêm xe” để bắt đầu so sánh trong {bikes.length} mẫu xe phân khối lớn đang được theo dõi.
               </p>
             ) : (
-              <div className="space-y-12">
+              <div className="space-y-10">
                 {SECTIONS.map((section) => (
                   <div key={section.title}>
-                    <div className="flex items-center gap-3 mb-4 pb-3 border-b border-surface-border">
-                      <div className="text-accent">{section.icon}</div>
-                      <h2 className="text-2xl font-bold text-primary">{section.title}</h2>
-                    </div>
-                    <div className="border border-surface-border rounded-xl overflow-hidden shadow-sm">
+                    <h2 className="font-serif text-xl font-semibold text-primary mb-3">{section.title}</h2>
+                    <div className="border-y border-surface-border">
                       {section.rows.map((row, rIdx) => {
                         const best = bestIndex(row);
                         return (
                           <div
                             key={row.label}
-                            className={cn("grid gap-4 hover:bg-surface transition-colors", rIdx % 2 === 1 ? "bg-surface/50" : "bg-white")}
+                            className={cn("grid gap-4 border-t border-surface-border first:border-t-0 hover:bg-surface transition-colors", rIdx % 2 === 1 ? "bg-surface/50" : "bg-white")}
                             style={gridStyle}
                           >
-                            <div className="p-4 font-mono text-[10px] font-bold text-on-surface-variant uppercase tracking-widest flex items-center">
+                            <div className="px-4 py-3 text-sm text-on-surface-variant flex items-center">
                               {row.label}
                             </div>
                             {selected.map((b, i) => {
@@ -282,8 +265,8 @@ export default function ComparisonView() {
                                 <div
                                   key={b.model_key}
                                   className={cn(
-                                    "p-4 text-center text-sm border-l border-surface-border",
-                                    best.has(i) ? "font-bold text-success-track" : "font-medium text-primary"
+                                    "px-4 py-3 text-sm num border-l border-surface-border",
+                                    best.has(i) ? "font-semibold text-success-track" : "text-primary"
                                   )}
                                 >
                                   {text}
@@ -297,9 +280,9 @@ export default function ComparisonView() {
                     </div>
                   </div>
                 ))}
-                <p className="text-[11px] text-on-surface-variant">
-                  Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi. “—” = chưa có dữ liệu chính thức. Giá trị
-                  nổi bật màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng).
+                <p className="text-xs text-on-surface-variant">
+                  {PRICE_NOTE} “—” = chưa có dữ liệu chính thức. Giá trị
+                  màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng).
                 </p>
               </div>
             )}

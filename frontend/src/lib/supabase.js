@@ -42,3 +42,21 @@ export async function fetchAll(table, { pageSize = 1000, select = '*', order = n
   }
   return rows;
 }
+
+// Session cache for the catalogue views: every page reads the same ~180 rows, so they are
+// fetched once and shared between pages instead of re-downloaded on each navigation.
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const cache = new Map();
+
+/** fetchAll with a 10-minute in-memory cache; a failed request is not cached. */
+export function fetchCached(table, opts = {}) {
+  const key = `${table}|${JSON.stringify(opts)}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.promise;
+  const promise = fetchAll(table, opts).catch((e) => {
+    cache.delete(key);
+    throw e;
+  });
+  cache.set(key, { at: Date.now(), promise });
+  return promise;
+}

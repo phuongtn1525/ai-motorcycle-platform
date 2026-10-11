@@ -1,26 +1,53 @@
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomeView from "./components/HomeView";
-import CatalogView from "./components/CatalogView";
-import ComparisonView from "./components/ComparisonView";
-import ConsultantView from "./components/ConsultantView";
-import MarketView from "./components/MarketView";
+import { usePageTitle } from "./lib/usePageTitle";
+
+// the data pages pull in recharts and are split into their own chunks
+const CatalogView = React.lazy(() => import("./components/CatalogView"));
+const BikeDetailView = React.lazy(() => import("./components/BikeDetailView"));
+const ComparisonView = React.lazy(() => import("./components/ComparisonView"));
+const ConsultantView = React.lazy(() => import("./components/ConsultantView"));
+const MarketView = React.lazy(() => import("./components/MarketView"));
+
+function PageLoading() {
+  return (
+    <div className="pt-24 pb-16 flex items-center justify-center gap-3 text-on-surface-variant">
+      <Loader2 size={20} className="animate-spin" />
+    </div>
+  );
+}
+
+/** a new page starts at the top (the router keeps the old scroll position otherwise) */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<HomeView />} />
-            <Route path="/catalog" element={<CatalogView />} />
-            <Route path="/compare" element={<ComparisonView />} />
-            <Route path="/consultant" element={<ConsultantView />} />
-            <Route path="/market" element={<MarketView />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <React.Suspense fallback={<PageLoading />}>
+            <Routes>
+              <Route path="/" element={<HomeView />} />
+              <Route path="/catalog" element={<CatalogView />} />
+              <Route path="/bike/:modelKey" element={<BikeDetailView />} />
+              <Route path="/compare" element={<ComparisonView />} />
+              <Route path="/consultant" element={<ConsultantView />} />
+              <Route path="/market" element={<MarketView />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </React.Suspense>
         </main>
         <Footer />
       </div>
@@ -29,11 +56,12 @@ export default function App() {
 }
 
 function NotFound() {
+  usePageTitle("Không tìm thấy trang");
   return (
-    <div className="pt-40 pb-32 px-6 text-center flex flex-col items-center gap-6">
-      <p className="text-xs font-bold font-mono tracking-widest text-on-surface-variant">404</p>
-      <h1 className="text-4xl font-bold text-primary">Không tìm thấy trang</h1>
-      <Link to="/" className="text-accent font-bold font-mono text-xs tracking-widest uppercase">Về trang chủ</Link>
+    <div className="pt-24 pb-16 px-4 text-center flex flex-col items-center gap-4">
+      <p className="label num">Lỗi 404</p>
+      <h1 className="font-serif text-4xl font-semibold text-primary">Không tìm thấy trang</h1>
+      <Link to="/" className="text-sm text-accent hover:underline underline-offset-4">Về trang chủ</Link>
     </div>
   );
 }

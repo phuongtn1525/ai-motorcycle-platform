@@ -34,11 +34,11 @@ function pearson(pairs) {
 
 function Card({ title, caption, legend, children }) {
   return (
-    <div className="bg-white border border-surface-border rounded-xl p-5 flex flex-col">
-      <h3 className="font-bold text-primary">{title}</h3>
+    <div className="bg-white border border-surface-border rounded-md p-5 flex flex-col">
+      <h3 className="font-semibold text-primary">{title}</h3>
       {legend && <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">{legend}</div>}
       <div className="mt-4 h-64">{children}</div>
-      <p className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">{caption}</p>
+      <p className="mt-3 text-sm text-on-surface-variant leading-relaxed border-t border-surface-border pt-3">{caption}</p>
     </div>
   );
 }
@@ -46,7 +46,7 @@ function Card({ title, caption, legend, children }) {
 /** legend tự vẽ bằng HTML — <Legend> của recharts với payload tuỳ biến hay ra chấm đen vô nghĩa */
 function SegmentLegend({ segments }) {
   return segments.map((s) => (
-    <span key={s.value} className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+    <span key={s.value} className="inline-flex items-center gap-1.5 text-xs text-on-surface-variant">
       <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
       {s.label}
     </span>
@@ -54,8 +54,8 @@ function SegmentLegend({ segments }) {
 }
 
 const tooltipStyle = {
-  contentStyle: { borderRadius: 8, border: '1px solid #E2E8F0', fontSize: 13 },
-  labelStyle: { fontWeight: 700, color: '#0F172A' },
+  contentStyle: { borderRadius: 8, border: '1px solid #E2DED5', fontSize: 13 },
+  labelStyle: { fontWeight: 700, color: '#1C1B19' },
 };
 
 export default function InsightPanel({ rows }) {
@@ -89,7 +89,7 @@ export default function InsightPanel({ rows }) {
 
   if (rows.length === 0) {
     return (
-      <div className="bg-white border border-surface-border rounded-xl p-10 text-center text-slate-500">
+      <div className="bg-white border border-surface-border rounded-md p-10 text-center text-on-surface-variant">
         Không có dữ liệu để vẽ biểu đồ — hãy nới bộ lọc.
       </div>
     );
@@ -101,24 +101,21 @@ export default function InsightPanel({ rows }) {
         title="Giá trung vị theo phân khúc"
         caption={
           topSeg.length >= 2
-            ? `${topSeg[0].label} đắt nhất (trung vị ${formatNumber(topSeg[0].medianPrice, 0)} triệu), ${
+            ? `Trung vị cao nhất: ${topSeg[0].label} (${formatNumber(topSeg[0].medianPrice, 0)} triệu); thấp nhất: ${
                 topSeg[topSeg.length - 1].label
-              } mềm nhất (${formatNumber(topSeg[topSeg.length - 1].medianPrice, 0)} triệu) — chênh ${formatNumber(
-                topSeg[0].medianPrice / topSeg[topSeg.length - 1].medianPrice,
-                1
-              )} lần.`
+              } (${formatNumber(topSeg[topSeg.length - 1].medianPrice, 0)} triệu). Giá trong cùng một phân khúc chênh nhau rất nhiều, nên thứ tự này chỉ mang tính mô tả.`
             : 'Cần ít nhất 2 phân khúc có giá để so sánh.'
         }
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={topSeg} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} angle={-15} textAnchor="end" height={50} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} height={30} />
             <YAxis tick={{ fontSize: 11 }} width={45} />
             <Tooltip
               {...tooltipStyle}
               formatter={(v) => [`${formatNumber(v, 0)} triệu`, 'Giá trung vị']}
-              cursor={{ fill: '#F1F5F9' }}
+              cursor={{ fill: '#F3F1EC' }}
             />
             <Bar dataKey="medianPrice" radius={[4, 4, 0, 0]}>
               {topSeg.map((d) => (
@@ -133,16 +130,16 @@ export default function InsightPanel({ rows }) {
         title="Số xe theo phân khúc"
         caption={
           biggest
-            ? `${biggest.label} đông xe nhất (${biggest.count} mẫu trong ${rows.length} xe đang xem) — phân khúc cạnh tranh nhất.`
+            ? `${biggest.label} có nhiều mẫu nhất: ${biggest.count} trong ${rows.length} xe đang xem.`
             : ''
         }
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={bySegment} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} angle={-15} textAnchor="end" height={50} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} height={30} />
             <YAxis tick={{ fontSize: 11 }} width={45} allowDecimals={false} />
-            <Tooltip {...tooltipStyle} formatter={(v) => [`${v} xe`, 'Số lượng']} cursor={{ fill: '#F1F5F9' }} />
+            <Tooltip {...tooltipStyle} formatter={(v) => [`${v} xe`, 'Số lượng']} cursor={{ fill: '#F3F1EC' }} />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
               {bySegment.map((d) => (
                 <Cell key={d.segment} fill={d.color} />
@@ -154,17 +151,17 @@ export default function InsightPanel({ rows }) {
 
       <div className="lg:col-span-2">
         <Card
-          title="Giá ↔ mô-men xoắn"
+          title="Giá theo mô-men xoắn"
           legend={<SegmentLegend segments={SEGMENTS.filter((s) => scatter.some((p) => p.segment === s.value))} />}
           caption={
             r === null
               ? 'Chưa đủ dữ liệu để tính tương quan.'
-              : `Hệ số tương quan r = ${r >= 0 ? '+' : ''}${r.toFixed(2)} trên ${scatter.length} xe đang xem — mô-men là thông số dự báo giá mạnh nhất, hơn cả công suất. Phân khối lớn bán cảm giác mô-men, không bán mã lực. Trục giá dùng thang log vì vài xe tới 2.700 triệu.`
+              : `Hệ số tương quan Pearson r = ${r >= 0 ? '+' : ''}${r.toFixed(2)} trên ${scatter.length} xe đang xem. Trên toàn bộ dữ liệu, mô-men xoắn là thông số liên hệ chặt nhất với giá (Spearman ρ ≈ 0,94). Trục giá dùng thang log vì một số xe có giá tới 2.700 triệu.`
           }
         >
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 5, right: 15, bottom: 5, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" />
               <XAxis
                 type="number"
                 dataKey="x"
@@ -192,10 +189,10 @@ export default function InsightPanel({ rows }) {
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload;
                   return (
-                    <div className="bg-white border border-surface-border rounded-lg px-3 py-2 text-xs shadow-sm">
-                      <p className="font-bold text-primary">{p.name}</p>
-                      <p className="text-slate-500">{segmentLabel(p.segment)}</p>
-                      <p className="mt-1 text-slate-700">
+                    <div className="bg-white border border-surface-border rounded-lg px-3 py-2 text-xs">
+                      <p className="font-semibold text-primary">{p.name}</p>
+                      <p className="text-on-surface-variant">{segmentLabel(p.segment)}</p>
+                      <p className="mt-1 text-primary">
                         {formatNumber(p.x)} Nm · {formatNumber(p.y, 0)} triệu
                       </p>
                     </div>
