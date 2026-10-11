@@ -56,7 +56,8 @@ export default function MarketView() {
     (async () => {
       try {
         const [rows, chg, dates] = await Promise.all([
-          fetchAll("v_models_analysis"),
+          // market population: on sale + discontinued models that nothing replaces
+          fetchAll("v_models_market"),
           // neq also drops rows whose delta is null (the first observation of each model)
           supabase.from("v_price_changes").select("*").neq("delta_vnd", 0).order("observed_at", { ascending: false }),
           fetchAll("price_history", { select: "observed_at", order: "id" }),

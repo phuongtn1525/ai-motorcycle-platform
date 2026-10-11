@@ -10,7 +10,7 @@ the market picture, and ask an AI consultant (Vietnamese) for recommendations gr
 web_scraper_project (separate repo) ──► canonical_master.csv + price_history.csv
         │
         ▼  scripts/prepare_for_db.py → scripts/load_to_supabase.py
-Supabase (PostgreSQL): models · price_history · views (v_models_analysis = analysis set)
+Supabase (PostgreSQL): models · price_history · views (v_models_analysis = all clean ≥200cc, v_models_market = market set)
         │                          ▲
         │                          └── notebooks 02/03 write price tiers & valuation (sql/06, sql/07)
         ├──► React frontend (reads Supabase directly with the publishable key)
@@ -23,8 +23,8 @@ Supabase (PostgreSQL): models · price_history · views (v_models_analysis = ana
 |---|---|---|
 | `/catalog` | filterable, sortable table of all models + charts | `v_models_analysis` |
 | `/compare` | up to 3 models side by side (shareable `?bikes=` URL) | `v_models_analysis` |
-| `/market` | segment prices, 4 price–performance tiers, spec-based valuation, price changes | views + `price_history` |
-| `/consultant` | AI consultant: Vietnamese chat → ranked recommendations with reasons | FastAPI `/api/recommend` |
+| `/market` | segment prices, 4 price–performance tiers, spec-based valuation, price changes | `v_models_market` + `price_history` |
+| `/consultant` | AI consultant: Vietnamese chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
 
 Analysis and ML live in `notebooks/`: `01_market_intel` (EDA → `market_insights.md`, the RAG's
 background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression`
@@ -61,8 +61,9 @@ venv/Scripts/python -m backend.eval_rag
 venv/Scripts/python scripts/test_gemini.py
 ```
 
-Gemini free tier: `gemini-2.5-flash` allows only ~20 requests/day; the backend falls back to
-`gemini-3.5-flash` when it is exhausted (`GEMINI_FALLBACK_MODELS`).
+Gemini free tier: ~20 requests/day per model per project; when a model is out of quota the
+backend falls back through `GEMINI_FALLBACK_MODELS` (gemini-3.5-flash → gemini-flash-latest →
+gemini-3-flash-preview → gemini-3.5-flash-lite).
 
 ## Data rules
 

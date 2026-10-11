@@ -31,9 +31,10 @@ class Settings:
     # needs extraction is a simple parsing job: a lite model keeps it fast, and its free-tier
     # quota is counted separately from gemini-2.5-flash (5 requests/minute on the free tier)
     extract_model: str = "gemini-3.5-flash-lite"
-    # tried in order when the ranking model is out of quota (the free tier of gemini-2.5-flash
-    # allows only ~20 requests/day; each model has its own quota)
-    fallback_models: tuple[str, ...] = ("gemini-3.5-flash",)
+    # tried in order when a model is out of quota: the free tier allows only ~20 requests/day
+    # per model, and each model has its own quota. The lite model is the last resort.
+    fallback_models: tuple[str, ...] = ("gemini-3.5-flash", "gemini-flash-latest",
+                                        "gemini-3-flash-preview", "gemini-3.5-flash-lite")
     rank_thinking_budget: int = 1024
     catalog_ttl_seconds: int = 600
     candidate_count: int = 15
@@ -57,5 +58,5 @@ def get_settings() -> Settings:
         supabase_key=key,
         gemini_model=_env("GEMINI_MODEL", "gemini-2.5-flash"),
         extract_model=_env("GEMINI_EXTRACT_MODEL", "gemini-3.5-flash-lite"),
-        fallback_models=tuple(m.strip() for m in _env("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash").split(",") if m.strip()),
+        fallback_models=tuple(m.strip() for m in _env("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash,gemini-flash-latest,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",") if m.strip()),
     )

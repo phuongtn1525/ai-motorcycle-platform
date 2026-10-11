@@ -26,6 +26,22 @@ PRICE_MIN, PRICE_MAX = 30_000_000, 3_000_000_000
 VERIFIED_ODD_PRICES = {
     "harley-davidson--nightster--na": 599_900_900,   # listed as such by Harley-Davidson VN (user, 2026-10-11)
 }
+
+# Discontinued models that a newer model replaces (user decision 2026-10-11). Market statistics
+# exclude them (v_models_market) because they duplicate a bike still on sale; discontinued models
+# with NO replacement stay in, since they widen the data's coverage. Value = model_key of the
+# successor, or None when the successor is real but not crawled yet.
+SUPERSEDED_BY = {
+    "bmw--s-1000-r--2022": "bmw--s-1000-r--2025",
+    "honda--cb650r--2024": "honda--cb650r--2026",
+    "honda--cbr650r--2024": "honda--cbr650r--2026",
+    "kawasaki--kle500--na": "kawasaki--kle500-se--na",
+    "kawasaki--vulcan-s--na": "kawasaki--vulcan-s-abs--na",
+    "yamaha--mt-07--2023": "yamaha--mt-07-ban-tieu-chuan--2026",
+    "yamaha--mt-09--2023": "yamaha--mt-09--2026",
+    "yamaha--mt-09-sp--2023": "yamaha--mt-09-sp--2026",
+    "honda--cb350-h-ness--na": None,   # replaced on the market; successor not in the crawl yet
+}
 # mô-men hợp lý theo dung tích: xấp xỉ 0.05–0.14 Nm/cc
 TORQUE_PER_CC_MIN, TORQUE_PER_CC_MAX = 0.040, 0.150
  
@@ -374,6 +390,19 @@ def main() -> int:
     df["price_band"] = pd.cut(df["price_vnd"], bins=bands, labels=labels, right=False)
     df["price_band"] = df["price_band"].astype("object").where(df["price_vnd"].notna(), None)
  
+    # ---------- 8b. superseded models ----------
+    keys = set(df["model_key"])
+    status = dict(zip(df["model_key"], df["model_status"]))
+    for old, new in SUPERSEDED_BY.items():
+        assert old in keys, f"SUPERSEDED_BY: unknown model_key {old}"
+        assert status[old] == "discontinued", f"SUPERSEDED_BY: {old} is not discontinued"
+        if new is not None:
+            assert new in keys, f"SUPERSEDED_BY: unknown successor {new}"
+            assert status[new] != "discontinued", f"SUPERSEDED_BY: successor {new} is discontinued"
+    df["is_superseded"] = df["model_key"].isin(SUPERSEDED_BY.keys())
+    df["superseded_by"] = df["model_key"].map(SUPERSEDED_BY)
+    print(f"  [status] {int(df['is_superseded'].sum())} discontinued models marked superseded")
+
     # ---------- 9. kiểu dữ liệu ----------
     df["model_year"] = df["model_year"].astype("Float64").round().astype("Int64")
     for c in ["price_vnd", "price_vnd_estimate"]:
@@ -400,6 +429,7 @@ def main() -> int:
         "match_status", "is_recommendable", "needs_review",
         "flag_price", "flag_torque", "flag_range", "scraped_at",
         "model_status", "segment_main", "price_vnd_url", "backfilled_fields",
+        "is_superseded", "superseded_by",
     ]
     missing = [c for c in model_cols if c not in df.columns]
     assert not missing, f"thiếu cột: {missing}"

@@ -55,7 +55,8 @@ def _fetch_bikes() -> list[dict]:
     client = create_client(s.supabase_url, s.supabase_key)
     rows, start, page = [], 0, 1000
     while True:
-        chunk = (client.table("v_models_analysis").select(COLUMNS).order("model_key")
+        # market population: superseded old-year SKUs would only duplicate their successor
+        chunk = (client.table("v_models_market").select(COLUMNS).order("model_key")
                  .range(start, start + page - 1).execute().data)
         rows.extend(chunk)
         if len(chunk) < page:
