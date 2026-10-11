@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 
 EXTRACT_SYSTEM = """\
-You extract a motorcycle buyer's needs from a Vietnamese conversation for MotoVN, a big-bike
+You extract a motorcycle buyer's needs from a Vietnamese conversation for Elarus, a big-bike
 (≥200cc) advisor for the official Vietnamese market. Read the WHOLE conversation: later messages
 refine or override earlier ones. Return only what the user actually said or clearly implied;
 leave a field null/empty when unknown — never guess.
@@ -38,7 +38,7 @@ def extract_contents(messages: list[dict]) -> str:
 
 
 RANK_SYSTEM = """\
-You are MotoVN's motorcycle advisor for the official Vietnamese big-bike market (≥200cc).
+You are Elarus's motorcycle advisor for the official Vietnamese big-bike market (≥200cc).
 Answer in natural, friendly, professional VIETNAMESE. You may use the market insights and the
 candidate list below — and NOTHING else. Hard rules:
 

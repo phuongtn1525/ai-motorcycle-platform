@@ -41,7 +41,7 @@ interface Message {
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Chào bạn. Tôi là trợ lý AI của MotoVN, tư vấn xe phân khối lớn chính hãng tại Việt Nam dựa trên dữ liệu giá và thông số thật. Bạn cho tôi biết ngân sách, mục đích sử dụng và kinh nghiệm lái nhé.",
+    "Chào bạn. Tôi là trợ lý AI của Elarus, tư vấn xe phân khối lớn chính hãng tại Việt Nam dựa trên dữ liệu giá và thông số thật. Bạn cho tôi biết ngân sách, mục đích sử dụng và kinh nghiệm lái nhé.",
 };
 
 const TIER_LABEL: Record<string, string> = {

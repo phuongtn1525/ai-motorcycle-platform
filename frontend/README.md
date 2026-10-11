@@ -1,4 +1,4 @@
-# MotoVN — frontend
+# Elarus — frontend
 
 React + Vite + Tailwind v4, served in development by `server.ts` (Express + Vite middleware).
 

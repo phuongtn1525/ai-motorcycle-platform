@@ -1,4 +1,4 @@
-// Nhãn hiển thị + tiện ích format cho dữ liệu MotoVN.
+// Nhãn hiển thị + tiện ích format cho dữ liệu Elarus.
 // Nguồn dữ liệu: view v_models_analysis (xe sạch, phân khối lớn ≥200cc).
 
 /** brand thô trong DB -> tên hiển thị đẹp */

@@ -1,4 +1,4 @@
-"""MotoVN RAG API. Run from the repo root:
+"""Elarus RAG API. Run from the repo root:
 
     venv/Scripts/python -m uvicorn backend.main:app --port 8000
 
@@ -14,7 +14,7 @@ from backend.routers.recommend import router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
-app = FastAPI(title="MotoVN RAG API", version="1.0.0")
+app = FastAPI(title="Elarus RAG API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(get_settings().cors_origins),

@@ -16,7 +16,7 @@ from backend.rag import prompts
 from backend.rag.catalog import get_catalog
 from backend.rag.retrieval import retrieve
 
-log = logging.getLogger("motovn.rag")
+log = logging.getLogger("elarus.rag")
 
 
 class LlmError(RuntimeError):

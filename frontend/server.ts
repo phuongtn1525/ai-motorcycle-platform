@@ -43,7 +43,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`MotoVN Server running on http://localhost:${PORT}`);
+    console.log(`Elarus Server running on http://localhost:${PORT}`);
   });
 }
 

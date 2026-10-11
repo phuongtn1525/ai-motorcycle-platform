@@ -1,4 +1,4 @@
-# MotoVN — market intelligence & AI recommendations for big bikes in Vietnam
+# Elarus — market intelligence & AI recommendations for big bikes in Vietnam
 
 Capstone project (COMP1682.1). A web platform for motorcycles ≥200cc sold through official
 distributors in Vietnam: browse and compare 180 models with their official listed prices, read

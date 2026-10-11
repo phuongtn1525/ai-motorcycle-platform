@@ -34,7 +34,7 @@ def warn(msg: str) -> None:
 
 def main() -> int:
     print("=" * 62)
-    print(" CHẨN ĐOÁN KẾT NỐI SUPABASE — MotoVN")
+    print(" CHẨN ĐOÁN KẾT NỐI SUPABASE — Elarus")
     print("=" * 62)
 
     # ---------------------------------------------------------- 1. thư viện

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { fetchAll } from '@/lib/supabase';
 import { brandLabel, normalizeRow } from '@/lib/motoData';
@@ -13,7 +14,11 @@ export default function CatalogView() {
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [error, setError] = useState(null);
 
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  // ?q= comes from the header search box
+  const [searchParams] = useSearchParams();
+  const q = searchParams.get('q') ?? '';
+  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, search: q });
+  useEffect(() => setFilters((f) => ({ ...f, search: q })), [q]);
   const [sort, setSort] = useState({ key: 'price_vnd', dir: 'asc' });
 
   useEffect(() => {
