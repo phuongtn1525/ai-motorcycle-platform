@@ -113,5 +113,36 @@ class PipelineGuardrailTests(unittest.TestCase):
         self.assertEqual((len(rec.reasons), len(rec.caveats)), (4, 2))
 
 
+class QuotaTests(unittest.TestCase):
+    """429s are told apart by the quota id in the error text (per minute vs per day)."""
+
+    class Quota429(Exception):
+        code = 429
+
+    DAILY = Quota429("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+    MINUTE = Quota429("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerMinutePerProjectPerModel-FreeTier")
+
+    def run_models(self, side_effect):
+        client = mock.Mock()
+        client.models.generate_content.side_effect = side_effect
+        with mock.patch.object(pipeline, "_client", return_value=client):
+            return pipeline._generate_any(["m1", "m2"], "sys", "hi", UserNeeds, None)
+
+    def test_daily_only_when_every_model_hit_its_daily_quota(self):
+        with self.assertRaises(pipeline.RateLimited) as ctx:
+            self.run_models([self.DAILY, self.DAILY])
+        self.assertTrue(ctx.exception.daily)
+
+    def test_one_per_minute_limit_means_retry_soon(self):
+        with self.assertRaises(pipeline.RateLimited) as ctx:
+            self.run_models([self.DAILY, self.MINUTE])
+        self.assertFalse(ctx.exception.daily)
+
+    def test_falls_back_to_the_next_model(self):
+        ok = mock.Mock(parsed=UserNeeds(intent="chitchat"))
+        _, model = self.run_models([self.DAILY, ok])
+        self.assertEqual(model, "m2")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -24,8 +24,12 @@ class LlmError(RuntimeError):
 
 
 class RateLimited(LlmError):
-    """Gemini quota exhausted (HTTP 429). Free-tier quotas are per minute, so retrying
-    within the same request is pointless — the caller should ask the user to wait."""
+    """Gemini quota exhausted (HTTP 429). Retrying within the same request is pointless.
+    `daily` = the per-day quota is gone (wait until tomorrow), else the per-minute one is."""
+
+    def __init__(self, message: str, daily: bool = False):
+        super().__init__(message)
+        self.daily = daily
 
 
 @lru_cache(maxsize=1)
@@ -37,14 +41,18 @@ RETRY_DELAYS = (2, 5)   # seconds before the 2nd and 3rd attempt on a 5xx
 
 
 def _generate_any(models: list[str], system: str, contents: str, schema, thinking_budget: int | None):
-    """Try each model in turn, moving on only when one is out of quota. Returns (parsed, model)."""
+    """Try each model in turn, moving on only when one is out of quota. Returns (parsed, model).
+    When every model is out of quota the error is daily only if every model hit its daily
+    quota — one per-minute limit means a retry soon can succeed."""
+    daily = []
     for i, model in enumerate(models):
         try:
             return _generate(model, system, contents, schema, thinking_budget), model
-        except RateLimited:
+        except RateLimited as e:
+            daily.append(e.daily)
             if i == len(models) - 1:
-                raise
-            log.warning("%s out of quota, falling back to %s", model, models[i + 1])
+                raise RateLimited(f"all models out of quota: {', '.join(models)}", daily=all(daily)) from e
+            log.warning("%s, falling back to %s", e, models[i + 1])
 
 
 def _generate(model: str, system: str, contents: str, schema, thinking_budget: int | None):
@@ -62,7 +70,10 @@ def _generate(model: str, system: str, contents: str, schema, thinking_budget: i
             resp = _client().models.generate_content(model=model, contents=contents, config=config)
         except Exception as e:  # network, quota, safety block…
             if getattr(e, "code", None) == 429:
-                raise RateLimited(f"{model}: quota exhausted") from e
+                # the quota id names the window, e.g. GenerateRequestsPerDayPerProjectPerModel-FreeTier
+                daily = "PerDay" in str(e)
+                raise RateLimited(f"{model}: {'daily' if daily else 'per-minute'} quota exhausted",
+                                  daily=daily) from e
             if attempt < len(RETRY_DELAYS) and isinstance(e, genai_errors.ServerError):
                 log.warning("Gemini %s transient error (attempt %d): %s %s", model, attempt + 1,
                             getattr(e, "code", "?"), getattr(e, "status", ""))
