@@ -20,14 +20,14 @@ must be known before a price range is given.
 Torque (Spearman ρ = +0.94) and displacement (ρ = +0.91) have the strongest
 association with price; peak power is weaker (ρ = +0.75) and power-to-weight weaker still
 (ρ = +0.52). Torque and displacement are nearly collinear (r = 0.97). Holding
-displacement constant, torque keeps a partial association with price (partial ρ = +0.53, p < 0.001),
-whereas displacement adds little once torque is known (partial ρ = +0.12, p = 0.146).
+displacement constant, torque keeps a partial association with price (partial ρ = +0.54, p < 0.001),
+whereas displacement adds little once torque is known (partial ρ = +0.10, p = 0.194).
 Torque alone accounts for 83% of the variance of log price. For advice, engine
 size and torque are a better guide to the price class than peak horsepower.
 
 ## 3. Price per cc by segment
 Median price per cc ranges from 0.460 M VND/cc (Cruiser) to 0.658 M VND/cc
-(Touring); Kruskal–Wallis p = 0.035, ε² = 0.08. The confidence intervals of
+(Touring); Kruskal–Wallis p = 0.032, ε² = 0.08. The confidence intervals of
 neighbouring segments overlap, so only the broad pattern is reliable: Cruiser, Naked, Retro have the
 lowest cost per cc, which matters to a buyer who wants the largest engine for the budget.
 

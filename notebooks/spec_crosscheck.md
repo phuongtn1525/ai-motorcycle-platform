@@ -9,12 +9,12 @@ source. Their prices are ignored: some came from third-party launch coverage.
 - PDF models matched to the catalogue: **150** of 190 catalogue models
   (11 of 15 brands; no sheet for: benda, brixton, qj_motor, voge).
 - PDF models with no catalogue counterpart (other trims, scooters, models not crawled): 27.
-- Field values compared (both sides present): **855**; agreeing within tolerance: **799 (93.5%)**.
+- Field values compared (both sides present): **855**; agreeing within tolerance: **802 (93.8%)**.
 - Weights not compared because the two sides use different definitions (crawl wet, sheet dry only, or the reverse): 5.
 
 | Field | Tolerance | Compared | Agree | Agreement |
 |---|---|---|---|---|
-| displacement_cc | ±1% | 149 | 144 | 96.6% |
+| displacement_cc | ±1% | 149 | 147 | 98.7% |
 | horsepower_hp | ±3% | 149 | 133 | 89.3% |
 | torque_nm | ±3% | 145 | 134 | 92.4% |
 | weight_kg | ±2% | 144 | 133 | 92.4% |
@@ -26,7 +26,7 @@ By the page type the crawled value came from (`<field>_source`):
 | Crawl source | Compared | Agree | Agreement |
 |---|---|---|---|
 | oem_vn | 653 | 621 | 95.1% |
-| dealer_vn | 182 | 158 | 86.8% |
+| dealer_vn | 182 | 161 | 88.5% |
 | oem_foreign | 10 | 10 | 100.0% |
 | oem_web_pdf | 10 | 10 | 100.0% |
 
@@ -34,13 +34,10 @@ Tolerances absorb rounding and PS-vs-hp (1 PS = 0.986 hp). Weight is compared wi
 sheet figure of the same definition (dry with dry, wet/kerb with wet) when both are known;
 seat height agrees if any listed seat option (standard or low) agrees.
 
-## Mismatches (56)
+## Mismatches (53)
 
 | Brand | Model | Field | Crawl | Sheet | Diff | Weight type (crawl / sheet) |
 |---|---|---|---|---|---|---|
-| aprilia | `aprilia--aprilia-tuono-v4--na` | displacement_cc | 1100 | 1077 | +2.1% |  |
-| aprilia | `aprilia--aprilia-tuono-v4-factory--na` | displacement_cc | 1100 | 1077 | +2.1% |  |
-| moto_guzzi | `moto-guzzi--moto-guzzi-v100--na` | displacement_cc | 1100 | 1042 | +5.6% |  |
 | yamaha | `yamaha--mt-10--na` | displacement_cc | 998 | 988 | +1.0% |  |
 | yamaha | `yamaha--mt-10-sp--na` | displacement_cc | 998 | 988 | +1.0% |  |
 | harley_davidson | `harley-davidson--breakout--na` | horsepower_hp | 94 | 103 | -8.7% |  |

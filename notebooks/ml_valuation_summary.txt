@@ -4,35 +4,35 @@ MOTOVN — ML PART 2: SPEC-BASED PRICE VALUATION
 Trained on 170/180 models with all 5 features + a price. 10 models -> null.
 
 MODEL PERFORMANCE (out-of-fold, KFold=5):
-  Linear Regression : R2 = 0.720 | MAE =  136.1 M VND
-  Random Forest     : R2 = 0.789 | MAE =   98.2 M VND   <-- model used
+  Linear Regression : R2 = 0.720 | MAE =  136.3 M VND
+  Random Forest     : R2 = 0.789 | MAE =   97.9 M VND   <-- model used
   (RF in-sample gives R2 = 0.970 — ILLUSORY, not used)
 
 SPECS THAT DRIVE THE PRICE:
-  Torque (Nm)        64.2%
+  Torque (Nm)        64.1%
   Weight (kg)        15.5%
-  Displacement (cc)  12.1%
+  Displacement (cc)  12.3%
   Power (HP)          6.3%
   Seat height (mm)    1.9%
 
 FLAG DISTRIBUTION:
-  Above its specs   22 models (12.9%)
+  Above its specs   23 models (13.5%)
   Fair             125 models (73.5%)
-  Below its specs   23 models (13.5%)
+  Below its specs   22 models (12.9%)
 
 TOP 5 ABOVE THEIR SPECS (paying for the brand):
     +130%  BMW F 450 GS  (419 M, predicted 182 M)
-     +77%  Harley Davidson CVO Street Glide  (2,700 M, predicted 1,529 M)
-     +70%  BMW M 1000 R  (1,269 M, predicted 745 M)
-     +62%  Aprilia Tuareg 660  (498 M, predicted 307 M)
+     +76%  Harley Davidson CVO Street Glide  (2,700 M, predicted 1,531 M)
+     +70%  BMW M 1000 R  (1,269 M, predicted 746 M)
      +59%  Kawasaki NINJA H2R  (1,875 M, predicted 1,181 M)
+     +56%  Aprilia Tuareg 660  (498 M, predicted 319 M)
 
 TOP 5 BELOW THEIR SPECS:
-     -52%  Brixton Cromwell 1200X  (288 M, predicted 598 M)
-     -50%  Kawasaki Z1100 SE  (409 M, predicted 820 M)
-     -39%  Harley Davidson CVO Road Glide  (1,340 M, predicted 2,208 M)
-     -37%  Voge DS900X  (320 M, predicted 506 M)
-     -36%  Kawasaki Z H2 SE  (789 M, predicted 1,239 M)
+     -52%  Brixton Cromwell 1200X  (288 M, predicted 597 M)
+     -50%  Kawasaki Z1100 SE  (409 M, predicted 823 M)
+     -40%  Harley Davidson CVO Road Glide  (1,340 M, predicted 2,222 M)
+     -37%  Honda CB1000 Hornet  (340 M, predicted 537 M)
+     -37%  Voge DS900X  (320 M, predicted 505 M)
 
 ------------------------------------------------------------------------------
 KEY TAKEAWAYS:
