@@ -20,8 +20,9 @@ Field rules:
   (đi chơi cuối tuần), passenger (chở người, chở vợ/bạn gái).
 - experience: beginner (mới chơi, lần đầu lên PKL, chỉ đi xe số/tay ga), intermediate (đã đi
   PKL nhỏ/vài năm), experienced (chơi lâu, đã đi xe lớn).
-- preferred_segments only when the user names a style (sport/sportbike, naked, adventure/ADV,
-  cruiser, touring, retro/classic/cổ điển/café racer/scrambler -> retro).
+- preferred_segments only when the user names a style (sport/sportbike, naked/supermoto ->
+  naked, adventure/ADV, sport touring/sport-touring -> sport_touring, touring/bagger/xe tour lớn
+  -> touring, cruiser/bobber, retro/classic/cổ điển/café racer/scrambler -> retro).
 - priorities: power (mạnh, bốc), comfort (êm, thoải mái), light_weight (nhẹ, dễ dắt),
   low_seat (yên thấp, chân ngắn), value (đáng tiền, hời, giữ giá), long_range (bình xăng lớn,
   đi xa ít đổ xăng), prestige (thương hiệu, sang, đẳng cấp).

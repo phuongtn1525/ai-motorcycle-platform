@@ -57,7 +57,7 @@ CASES = [
     ]),
     Case("touring_two_up", u("Mình đã chạy PKL 5 năm, cần xe đi tour đường dài chở vợ, tầm 600 triệu."), [
         ("experience = experienced", lambda r: r.needs.experience == "experienced"),
-        ("all picks touring/adventure", lambda r: bool(picks(r)) and all(b.segment in ("touring", "adventure") for b in picks(r))),
+        ("all picks touring/adventure", lambda r: bool(picks(r)) and all(b.segment in ("touring", "sport_touring", "adventure") for b in picks(r))),
         ("all picks ≤ 630M", lambda r: all(b.price_vnd and b.price_vnd <= 630 * TR for b in picks(r))),
     ]),
     Case("cruiser_range", u("Thích dòng cruiser, ngân sách từ 500 đến 900 triệu."), [

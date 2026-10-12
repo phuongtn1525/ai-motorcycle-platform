@@ -11,15 +11,16 @@ from dataclasses import dataclass, field
 from backend.models.schemas import UserNeeds
 from backend.rag.catalog import normalize
 
-# how well each segment serves each purpose (0..1)
+# how well each segment serves each purpose (0..1). sport_touring = road tourers on 17" wheels
+# (Tracer 9, F 900 XR, Tiger Sport); touring = baggers and full dressers.
 PURPOSE_AFFINITY: dict[str, dict[str, float]] = {
-    "city_commute": {"naked": 1.0, "retro": 1.0, "cruiser": 0.5, "adventure": 0.4, "sport": 0.4, "touring": 0.1},
-    "touring":      {"touring": 1.0, "adventure": 1.0, "cruiser": 0.5, "sport": 0.3, "naked": 0.3, "retro": 0.2},
-    "offroad":      {"adventure": 1.0, "retro": 0.3, "naked": 0.1, "sport": 0.0, "cruiser": 0.0, "touring": 0.1},
-    "track":        {"sport": 1.0, "naked": 0.6, "adventure": 0.1, "retro": 0.1, "cruiser": 0.0, "touring": 0.1},
-    "cruising":     {"cruiser": 1.0, "touring": 0.6, "retro": 0.5, "naked": 0.3, "adventure": 0.3, "sport": 0.1},
-    "leisure":      {"naked": 0.8, "retro": 0.8, "cruiser": 0.7, "adventure": 0.7, "sport": 0.6, "touring": 0.6},
-    "passenger":    {"touring": 1.0, "adventure": 0.8, "cruiser": 0.7, "naked": 0.4, "retro": 0.4, "sport": 0.1},
+    "city_commute": {"naked": 1.0, "retro": 1.0, "cruiser": 0.5, "sport_touring": 0.5, "adventure": 0.4, "sport": 0.4, "touring": 0.1},
+    "touring":      {"touring": 1.0, "sport_touring": 1.0, "adventure": 1.0, "cruiser": 0.5, "sport": 0.3, "naked": 0.3, "retro": 0.2},
+    "offroad":      {"adventure": 1.0, "retro": 0.3, "naked": 0.1, "sport_touring": 0.1, "sport": 0.0, "cruiser": 0.0, "touring": 0.0},
+    "track":        {"sport": 1.0, "naked": 0.6, "sport_touring": 0.3, "adventure": 0.1, "retro": 0.1, "cruiser": 0.0, "touring": 0.0},
+    "cruising":     {"cruiser": 1.0, "touring": 0.8, "retro": 0.5, "sport_touring": 0.4, "naked": 0.3, "adventure": 0.3, "sport": 0.1},
+    "leisure":      {"naked": 0.8, "retro": 0.8, "sport_touring": 0.8, "cruiser": 0.7, "adventure": 0.7, "sport": 0.6, "touring": 0.6},
+    "passenger":    {"touring": 1.0, "sport_touring": 0.9, "adventure": 0.8, "cruiser": 0.7, "naked": 0.4, "retro": 0.4, "sport": 0.1},
 }
 # scramblers are filed under retro but are the retro bikes that can leave the tarmac
 OFFROAD_CATEGORIES = {"scrambler"}
@@ -115,7 +116,7 @@ def _priority_fit(bike: dict, needs: UserNeeds, ranges: dict[str, tuple[float, f
         elif p == "long_range":
             scores.append(scaled("tank_liter"))
         elif p == "comfort":
-            scores.append(1.0 if bike.get("segment") in ("touring", "adventure", "cruiser") else 0.4)
+            scores.append(1.0 if bike.get("segment") in ("touring", "sport_touring", "adventure", "cruiser") else 0.4)
         elif p == "prestige":
             scores.append(1.0 if bike.get("price_tier") in ("premium", "flagship") else 0.4)
         elif p == "value":

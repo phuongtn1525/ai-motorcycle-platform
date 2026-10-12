@@ -4,6 +4,7 @@ import { AlertTriangle, ExternalLink, Loader2 } from "lucide-react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fetchCached, supabase } from "@/lib/supabase";
 import {
+  categoryLabel,
   formatDate,
   formatNumber,
   formatPct,
@@ -19,6 +20,13 @@ import {
 import { usePageTitle } from "@/lib/usePageTitle";
 
 type Bike = Record<string, any>;
+
+/** "Bagger (Touring)" when the style is narrower than the segment, else just the segment */
+function styleLabel(bike: Bike): string {
+  const seg = segmentLabel(bike.segment);
+  const style = bike.category ? categoryLabel(bike.category) : null;
+  return style && style !== seg ? `${style} (${seg})` : seg;
+}
 interface PricePoint {
   observed_at: string;
   price_vnd: number | null;
@@ -228,7 +236,7 @@ export default function BikeDetailView() {
         <div className="lg:col-span-8">
           <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{name}</h1>
           <p className="text-on-surface-variant mt-2">
-            {[segmentLabel(bike.segment), tier && `tầng ${tier.label}`, bike.displacement_cc && `${formatNumber(bike.displacement_cc, 0)} cc`]
+            {[styleLabel(bike), tier && `tầng ${tier.label}`, bike.displacement_cc && `${formatNumber(bike.displacement_cc, 0)} cc`]
               .filter(Boolean)
               .join(" · ")}
           </p>

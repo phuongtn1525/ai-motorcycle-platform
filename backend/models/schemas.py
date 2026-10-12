@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Segment = Literal["sport", "naked", "adventure", "cruiser", "touring", "retro"]
+Segment = Literal["sport", "naked", "adventure", "sport_touring", "touring", "cruiser", "retro"]
 Purpose = Literal["city_commute", "touring", "offroad", "track", "cruising", "leisure", "passenger"]
 Experience = Literal["beginner", "intermediate", "experienced"]
 Priority = Literal["power", "comfort", "light_weight", "low_seat", "value", "long_range", "prestige"]

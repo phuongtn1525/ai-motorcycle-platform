@@ -29,13 +29,14 @@ export function fullName(brandLbl, model) {
   return model.toLowerCase().startsWith(String(brandLbl).toLowerCase()) ? model : `${brandLbl} ${model}`;
 }
 
-/** 6 phân khúc của v_models_analysis */
+/** 7 phân khúc của v_models_analysis (segment); kiểu dáng chi tiết nằm ở category */
 export const SEGMENTS = [
   { value: 'sport', label: 'Sport', color: '#3B6E8F' },
   { value: 'naked', label: 'Naked', color: '#6E5A8C' },
   { value: 'adventure', label: 'Adventure', color: '#4E7A4A' },
-  { value: 'cruiser', label: 'Cruiser', color: '#B07A2A' },
+  { value: 'sport_touring', label: 'Sport touring', color: '#2E6E6A' },
   { value: 'touring', label: 'Touring', color: '#A63A1F' },
+  { value: 'cruiser', label: 'Cruiser', color: '#B07A2A' },
   { value: 'retro', label: 'Retro — cổ điển', color: '#7D776B' },
 ];
 
@@ -54,15 +55,20 @@ export const PRICE_BANDS = [
 
 /** category thô -> nhãn tiếng Việt (category chi tiết hơn segment) */
 const CATEGORY_LABELS = {
-  naked: 'Naked',
-  adventure: 'Adventure',
-  cruiser: 'Cruiser',
   sport: 'Sport',
-  touring: 'Touring',
-  scrambler: 'Scrambler',
-  classic: 'Classic',
-  retro: 'Retro',
+  naked: 'Naked',
+  supermoto: 'Supermoto',
+  adventure: 'Adventure',
+  dual_sport: 'Dual sport',
   sport_touring: 'Sport touring',
+  touring: 'Touring',
+  bagger: 'Bagger',
+  cruiser: 'Cruiser',
+  bobber: 'Bobber',
+  power_cruiser: 'Power cruiser',
+  classic: 'Classic',
+  retro: 'Neo-retro',
+  scrambler: 'Scrambler',
 };
 export const categoryLabel = (c) => CATEGORY_LABELS[c] ?? c ?? '—';
 
@@ -82,6 +88,7 @@ export function formatPriceTrieu(priceVnd, maxDigits = 1) {
 
 /** ép các cột số về Number — PostgREST trả numeric dưới dạng chuỗi */
 const NUMERIC_FIELDS = [
+  'model_year',
   'displacement_cc',
   'cylinders',
   'horsepower_hp',

@@ -8,13 +8,13 @@ official listed prices in million VND (VAT included, before registration fees an
 Brackets are 95% confidence intervals. All statements describe associations in observational data.*
 
 ## 1. Price by segment
-Segment explains little of the variation in listed price: Kruskal–Wallis H = 12.5, p = 0.029,
-ε² = 0.08, and none of the 15 pairwise comparisons is significant after Holm correction. Cruiser has the highest median
-(677 M VND [400, 869]) and Retro the lowest
-(385 M VND [245, 552]), but the intervals overlap.
-Variation within a segment is large: Sport ranges from 132 to 1,875 M VND
-(ratio 14:1). A segment name therefore does not indicate a price level; the budget
-must be known before a price range is given.
+Segment is associated with listed price, with a moderate effect: Kruskal–Wallis H = 32.5, p < 0.001,
+ε² = 0.20, and 6 of 21 pairwise comparisons remain significant after Holm correction. Every significant pair involves Touring: it is priced above each of the other segments, which cannot be told apart from one another. Touring has the highest median
+(1,340 M VND [1,139, 1,390]) and Sport the lowest
+(339 M VND [269, 599]); the two intervals do not overlap.
+Variation within a segment is still large: Sport ranges from 132 to 1,875 M VND
+(ratio 14:1). Apart from touring bikes, a segment name does not indicate a price
+level; the budget must be known before a price range is given.
 
 ## 2. Specifications associated with price
 Torque (Spearman ρ = +0.94) and displacement (ρ = +0.91) have the strongest
@@ -26,23 +26,22 @@ Torque alone accounts for 83% of the variance of log price. For advice, engine
 size and torque are a better guide to the price class than peak horsepower.
 
 ## 3. Price per cc by segment
-Median price per cc ranges from 0.460 M VND/cc (Cruiser) to 0.658 M VND/cc
-(Touring); Kruskal–Wallis p = 0.032, ε² = 0.08. The confidence intervals of
-neighbouring segments overlap, so only the broad pattern is reliable: Cruiser, Naked, Retro have the
-lowest cost per cc, which matters to a buyer who wants the largest engine for the budget.
+Median price per cc ranges from 0.454 M VND/cc (Cruiser) to 0.717 M VND/cc
+(Touring); Kruskal–Wallis p < 0.001, ε² = 0.16. The confidence intervals of neighbouring segments overlap, so only the broad pattern is reliable: Cruiser, Sport touring, Naked have the lowest cost per cc, which matters to a
+buyer who wants the largest engine for the budget.
 
 ## 4. Brand profiles after adjusting for segment
 Values are mean within-segment z-scores (0 = segment level) for the 7 brands with at least
 15 models.
 - Yamaha has the highest raw median power (117 HP), but its power z-score is
-  +0.07 [-0.32, +0.44, interval includes 0]; so the high raw figure reflects a catalogue weighted towards sport and naked models rather than more power than same-segment competitors.
-- BMW has the highest power relative to its segments: +0.64 [+0.27, +1.00].
-- Harley-Davidson has the highest torque, +0.81 [+0.59, +1.00], and weight +0.64 [+0.35, +0.90]
-  relative to its segments, with power +0.34 [+0.12, +0.57].
-- Ducati combines power above segment level, +0.49 [+0.15, +0.87], with weight below it,
-  -0.34 [-0.72, -0.01].
-- Kawasaki has the lowest combined profile (power -0.49 [-0.98, +0.03, interval includes 0], torque -0.52 [-0.97, -0.04],
-  weight -0.38 [-0.97, +0.24, interval includes 0]) and the lowest median price (231 M VND).
+  +0.00 [-0.36, +0.36, interval includes 0]; so the high raw figure reflects a catalogue weighted towards sport and naked models rather than more power than same-segment competitors.
+- Ducati has the highest power relative to its segments: +0.55 [+0.19, +0.94].
+- Harley-Davidson has the highest torque, +0.63 [+0.37, +0.88], and weight +0.33 [-0.00, +0.65, interval includes 0]
+  relative to its segments, with power +0.28 [+0.00, +0.56].
+- Ducati combines power above segment level, +0.55 [+0.19, +0.94], with weight that is not clearly below it,
+  -0.26 [-0.61, +0.06, interval includes 0].
+- Kawasaki has the lowest combined profile (power -0.47 [-0.93, +0.05, interval includes 0], torque -0.53 [-1.00, -0.04],
+  weight -0.36 [-0.99, +0.28, interval includes 0]) and the lowest median price (231 M VND).
   Its range is suited to riders moving up to a first big bike.
 
 ## 5. Listed prices were stable over the period

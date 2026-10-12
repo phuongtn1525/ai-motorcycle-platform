@@ -45,15 +45,19 @@ SUPERSEDED_BY = {
 # mô-men hợp lý theo dung tích: xấp xỉ 0.05–0.14 Nm/cc
 TORQUE_PER_CC_MIN, TORQUE_PER_CC_MAX = 0.040, 0.150
  
+# category (style, set upstream) -> segment (the 7 groups used for statistics, ML and the advisor)
 SEGMENT_MAP = {
     "sport": "sport",
-    "sport_touring": "sport",
     "naked": "naked",
     "supermoto": "naked",
     "adventure": "adventure",
     "dual_sport": "adventure",
+    "sport_touring": "sport_touring",
     "touring": "touring",
+    "bagger": "touring",
     "cruiser": "cruiser",
+    "bobber": "cruiser",
+    "power_cruiser": "cruiser",
     "scrambler": "retro",
     "classic": "retro",
     "retro": "retro",
