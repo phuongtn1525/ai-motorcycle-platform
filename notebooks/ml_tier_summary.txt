@@ -1,5 +1,5 @@
 ==============================================================================
-MOTOVN — 4 MARKET TIERS (K-Means, k=4, silhouette=0.459)
+MOTOVN — 4 MARKET TIERS (K-Means, k=4, silhouette=0.460)
 ==============================================================================
 Clustered 170/180 models with all 5 features. 10 models missing data -> price_tier = null.
 

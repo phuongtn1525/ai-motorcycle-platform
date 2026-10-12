@@ -4,15 +4,15 @@ MOTOVN — ML PART 2: SPEC-BASED PRICE VALUATION
 Trained on 170/180 models with all 5 features + a price. 10 models -> null.
 
 MODEL PERFORMANCE (out-of-fold, KFold=5):
-  Linear Regression : R2 = 0.719 | MAE =  136.6 M VND
-  Random Forest     : R2 = 0.790 | MAE =   97.7 M VND   <-- model used
+  Linear Regression : R2 = 0.720 | MAE =  136.1 M VND
+  Random Forest     : R2 = 0.789 | MAE =   98.2 M VND   <-- model used
   (RF in-sample gives R2 = 0.970 — ILLUSORY, not used)
 
 SPECS THAT DRIVE THE PRICE:
-  Torque (Nm)        64.1%
-  Weight (kg)        15.6%
-  Displacement (cc)  12.2%
-  Power (HP)          6.2%
+  Torque (Nm)        64.2%
+  Weight (kg)        15.5%
+  Displacement (cc)  12.1%
+  Power (HP)          6.3%
   Seat height (mm)    1.9%
 
 FLAG DISTRIBUTION:
@@ -23,16 +23,16 @@ FLAG DISTRIBUTION:
 TOP 5 ABOVE THEIR SPECS (paying for the brand):
     +130%  BMW F 450 GS  (419 M, predicted 182 M)
      +77%  Harley Davidson CVO Street Glide  (2,700 M, predicted 1,529 M)
-     +71%  BMW M 1000 R  (1,269 M, predicted 742 M)
-     +59%  Kawasaki NINJA H2R  (1,875 M, predicted 1,179 M)
-     +58%  Aprilia Tuareg 660  (498 M, predicted 316 M)
+     +70%  BMW M 1000 R  (1,269 M, predicted 745 M)
+     +62%  Aprilia Tuareg 660  (498 M, predicted 307 M)
+     +59%  Kawasaki NINJA H2R  (1,875 M, predicted 1,181 M)
 
 TOP 5 BELOW THEIR SPECS:
-     -52%  Brixton Cromwell 1200X  (288 M, predicted 599 M)
-     -50%  Kawasaki Z1100 SE  (409 M, predicted 822 M)
-     -39%  Harley Davidson CVO Road Glide  (1,340 M, predicted 2,204 M)
-     -36%  Honda CB1000 Hornet  (340 M, predicted 528 M)
-     -35%  Kawasaki Z H2 SE  (789 M, predicted 1,220 M)
+     -52%  Brixton Cromwell 1200X  (288 M, predicted 598 M)
+     -50%  Kawasaki Z1100 SE  (409 M, predicted 820 M)
+     -39%  Harley Davidson CVO Road Glide  (1,340 M, predicted 2,208 M)
+     -37%  Voge DS900X  (320 M, predicted 506 M)
+     -36%  Kawasaki Z H2 SE  (789 M, predicted 1,239 M)
 
 ------------------------------------------------------------------------------
 KEY TAKEAWAYS:

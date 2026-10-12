@@ -35,13 +35,13 @@ lowest cost per cc, which matters to a buyer who wants the largest engine for th
 Values are mean within-segment z-scores (0 = segment level) for the 7 brands with at least
 15 models.
 - Yamaha has the highest raw median power (117 HP), but its power z-score is
-  +0.08 [-0.31, +0.46, interval includes 0]; so the high raw figure reflects a catalogue weighted towards sport and naked models rather than more power than same-segment competitors.
-- BMW has the highest power relative to its segments: +0.56 [+0.11, +0.97].
+  +0.07 [-0.32, +0.44, interval includes 0]; so the high raw figure reflects a catalogue weighted towards sport and naked models rather than more power than same-segment competitors.
+- BMW has the highest power relative to its segments: +0.64 [+0.27, +1.00].
 - Harley-Davidson has the highest torque, +0.81 [+0.59, +1.00], and weight +0.64 [+0.35, +0.90]
-  relative to its segments, with power +0.37 [+0.17, +0.58].
+  relative to its segments, with power +0.34 [+0.12, +0.57].
 - Ducati combines power above segment level, +0.49 [+0.15, +0.87], with weight below it,
   -0.34 [-0.72, -0.01].
-- Kawasaki has the lowest combined profile (power -0.48 [-0.96, +0.04, interval includes 0], torque -0.52 [-0.97, -0.04],
+- Kawasaki has the lowest combined profile (power -0.49 [-0.98, +0.03, interval includes 0], torque -0.52 [-0.97, -0.04],
   weight -0.38 [-0.97, +0.24, interval includes 0]) and the lowest median price (231 M VND).
   Its range is suited to riders moving up to a first big bike.
 
