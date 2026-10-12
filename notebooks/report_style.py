@@ -12,6 +12,7 @@ holds n and reading notes. Tables carry the number in their caption.
 """
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 
 import matplotlib as mpl
@@ -138,6 +139,15 @@ def table(df: pd.DataFrame, caption: str, formats: dict | None = None, note: str
     highlight  column -> boolean Series (same index); True cells are set in the accent colour
     note       grey footnote under the table
     """
+    if not df.index.is_unique:
+        # Styler needs a unique index: turn the keys into columns and blank repeated values
+        keys = [n for n in df.index.names if n]
+        df = df.reset_index()
+        same = pd.Series(True, index=df.index)
+        for k in keys:
+            same &= df[k].eq(df[k].shift())
+            df[k] = df[k].where(~same, "")
+        text_cols = list(keys) + list(text_cols)
     css = _TABLE_CSS + ([{"selector": "", "props": [("margin-bottom", "2px")]}] if note else [])
     sty = df.style.format(formats or {}, na_rep="–").set_caption(caption).set_table_styles(css)
     for c in text_cols:
@@ -150,7 +160,7 @@ def table(df: pd.DataFrame, caption: str, formats: dict | None = None, note: str
     display(sty)
     if note:
         display(HTML(f'<div style="font-size:11.5px;color:{MUTED};margin:0 0 18px 0;'
-                     f"font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif\">{note}</div>"))
+                     f"font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif\">{escape(note)}</div>"))
 
 
 def fmt_p(p: float) -> str:
