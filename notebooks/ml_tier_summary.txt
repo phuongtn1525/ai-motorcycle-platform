@@ -1,36 +1,29 @@
-==============================================================================
-MOTOVN — 4 MARKET TIERS (K-Means, k=4, silhouette=0.460)
-==============================================================================
-Clustered 170/180 models with all 5 features. 10 models missing data -> price_tier = null.
+ELARUS — PRICE–PERFORMANCE TIERS (K-Means, k = 4, silhouette 0.460)
 
-ENTRY — STARTER  —  57 models (34% of catalogue)
-    price 189 M VND | 471 cc | 48 HP | 43 Nm | 189 kg
-    top brands: kawasaki (18), honda (14), yamaha (7)
-    segments: Naked (14), Adventure (11), Cruiser (10), Sport (10), Retro (10), Sport touring (2)
+Clustered 170 of 180 models on five standardised features; 10 models without a listed price have no tier.
 
-MID — MAINSTREAM  —  63 models (37% of catalogue)
-    price 460 M VND | 900 cc | 108 HP | 93 Nm | 216 kg
-    top brands: triumph (19), yamaha (10), bmw (6)
-    segments: Retro (17), Naked (15), Adventure (12), Sport touring (7), Cruiser (7), Sport (5)
+Entry: 57 models (34%)
+  median 189 M VND, 471 cc, 48 HP, 43 Nm, 189 kg
+  brands: kawasaki 18, honda 14, yamaha 7
+  segments: Naked 14, Adventure 11, Cruiser 10, Sport 10, Retro 10, Sport touring 2
 
-PREMIUM — PERFORMANCE  —  31 models (18% of catalogue)
-    price 779 M VND | 1,099 cc | 170 HP | 125 Nm | 212 kg
-    top brands: bmw (7), ducati (5), triumph (5)
-    segments: Naked (11), Sport (9), Adventure (9), Touring (1), Cruiser (1)
+Mid: 63 models (37%)
+  median 460 M VND, 900 cc, 108 HP, 93 Nm, 216 kg
+  brands: triumph 19, yamaha 10, bmw 6
+  segments: Retro 17, Naked 15, Adventure 12, Sport touring 7, Cruiser 7, Sport 5
 
-FLAGSHIP — HEAVYWEIGHT  —  19 models (11% of catalogue)
-    price 1,020 M VND | 1,923 cc | 98 HP | 171 Nm | 365 kg
-    top brands: harley_davidson (12), bmw (4), triumph (2)
-    segments: Touring (10), Cruiser (9)
+Premium: 31 models (18%)
+  median 779 M VND, 1,099 cc, 170 HP, 125 Nm, 212 kg
+  brands: bmw 7, ducati 5, triumph 5
+  segments: Naked 11, Sport 9, Adventure 9, Touring 1, Cruiser 1
 
-------------------------------------------------------------------------------
-KEY TAKEAWAYS:
-  1. The tier is INDEPENDENT of body style (segment). Flagship is cruiser+touring
-     only; premium has no retro and just one cruiser and one tourer.
-  2. Premium and flagship are OPPOSITES: premium sells POWER (~170 HP), flagship
-     sells DISPLACEMENT + MASS (~1923 cc, ~365 kg) with LESS power (~98 HP).
-     => 'Most powerful bike around 1 billion VND' must point to PREMIUM.
-  3. k=4 comes from the ELBOW (clear bend in inertia) + interpretability, NOT from
-     silhouette — k=3 is ~0.022 higher. The two measures disagree.
-  4. Labels are 100% stable across seeds (named by ascending median price).
-==============================================================================
+Flagship: 19 models (11%)
+  median 1,020 M VND, 1,923 cc, 98 HP, 171 Nm, 365 kg
+  brands: harley_davidson 12, bmw 4, triumph 2
+  segments: Touring 10, Cruiser 9
+
+Findings
+  1. Premium and flagship are different products: premium has the most power (170 HP), flagship the largest engines and mass (1,923 cc, 365 kg) with less power (98 HP).
+  2. Tiers cut across segments: they are not a relabelling of body style.
+  3. k = 4 follows the inertia bend and keeps premium and flagship apart; k = 3 has the highest silhouette (0.483).
+  4. Labels are identical under four other seeds (clusters are named by ascending median price).

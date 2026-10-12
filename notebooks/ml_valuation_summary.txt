@@ -1,50 +1,30 @@
-==============================================================================
-MOTOVN — ML PART 2: SPEC-BASED PRICE VALUATION
-==============================================================================
-Trained on 170/180 models with all 5 features + a price. 10 models -> null.
+ELARUS — SPEC-BASED PRICE VALUATION (Random Forest, out-of-fold)
 
-MODEL PERFORMANCE (out-of-fold, KFold=5):
-  Linear Regression : R2 = 0.720 | MAE =  136.3 M VND
-  Random Forest     : R2 = 0.789 | MAE =   97.9 M VND   <-- model used
-  (RF in-sample gives R2 = 0.970 — ILLUSORY, not used)
+Trained on 170 of 180 models with five specifications and a price; 10 models have no valuation.
 
-SPECS THAT DRIVE THE PRICE:
-  Torque (Nm)        64.1%
-  Weight (kg)        15.5%
-  Displacement (cc)  12.3%
-  Power (HP)          6.3%
-  Seat height (mm)    1.9%
+Model performance (5-fold, out-of-fold)
+  Linear Regression  R² 0.720  MAE  136.3 M VND
+  Random Forest      R² 0.789  MAE   97.9 M VND  (model used)
+  Random Forest R² over five fold splits: 0.75–0.80; lower MAE than Linear on every split.
+  MAE is 23% of the median price: enough to rank bikes, not to price one.
 
-FLAG DISTRIBUTION:
-  Above its specs   23 models (13.5%)
-  Fair             125 models (73.5%)
-  Below its specs   22 models (12.9%)
+Importance: Torque 64%, Weight 15%, Displacement 12%, Power 6%, Seat height 2%
 
-TOP 5 ABOVE THEIR SPECS (paying for the brand):
-    +130%  BMW F 450 GS  (419 M, predicted 182 M)
-     +76%  Harley Davidson CVO Street Glide  (2,700 M, predicted 1,531 M)
-     +70%  BMW M 1000 R  (1,269 M, predicted 746 M)
-     +59%  Kawasaki NINJA H2R  (1,875 M, predicted 1,181 M)
-     +56%  Aprilia Tuareg 660  (498 M, predicted 319 M)
+Flags (±20%): Above its specs 23, Fair 125, Below its specs 22
 
-TOP 5 BELOW THEIR SPECS:
-     -52%  Brixton Cromwell 1200X  (288 M, predicted 597 M)
-     -50%  Kawasaki Z1100 SE  (409 M, predicted 823 M)
-     -40%  Harley Davidson CVO Road Glide  (1,340 M, predicted 2,222 M)
-     -37%  Honda CB1000 Hornet  (340 M, predicted 537 M)
-     -37%  Voge DS900X  (320 M, predicted 505 M)
+Furthest above their specs:
+  +130%  BMW F 450 GS  (419 M, predicted 182 M)
+  +76%  Harley-Davidson CVO Street Glide  (2,700 M, predicted 1,531 M)
+  +70%  BMW M 1000 R  (1,269 M, predicted 746 M)
+  +59%  Kawasaki NINJA H2R  (1,875 M, predicted 1,181 M)
+  +56%  Aprilia Tuareg 660  (498 M, predicted 319 M)
 
-------------------------------------------------------------------------------
-KEY TAKEAWAYS:
-  1. 'Above its specs' does NOT mean a bad bike or a rip-off — the extra pays for
-     brand, design, rarity and after-sales: things outside the 5 features.
-  2. BMW F 450 GS carries the most extreme brand premium (+130%); superbikes,
-     luxury tourers and the Aprilia 660 family follow.
-  3. Biggest bargains on specs: Brixton Cromwell 1200X, Kawasaki Z range, Honda
-     CB1000 Hornet, Triumph Rocket 3.
-  4. Random Forest has the lower MAE on every fold split (R2 0.75-0.80); the model is
-     chosen on MAE because a few extreme-price models dominate R2.
-  5. MAE ~23% of the median price: enough to RANK above/below specs, NOT to price a
-     specific bike. Never use it as a price list.
-  6. Always evaluate out-of-fold. R2 > 0.95 means it was scored in-sample.
-==============================================================================
+Furthest below their specs:
+  −52%  Brixton Cromwell 1200X  (288 M, predicted 597 M)
+  −50%  Kawasaki Z1100 SE  (409 M, predicted 823 M)
+  −40%  Harley-Davidson CVO Road Glide  (1,340 M, predicted 2,222 M)
+  −37%  Honda CB1000 Hornet  (340 M, predicted 537 M)
+  −37%  Voge DS900X  (320 M, predicted 505 M)
+
+A positive deviation is not a verdict on the bike: it is the part of the price that the five
+specifications do not explain (brand, equipment, finish, rarity).

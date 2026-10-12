@@ -31,6 +31,11 @@ MARK_LIGHT = "#D9D5CC"  # box fills, de-emphasised marks
 ACCENT = "#A63A1F"      # the one highlighted element per figure
 BLUE, RED, MID = "#2a78d6", "#e34948", "#f0efec"
 DIVERGING = LinearSegmentedColormap.from_list("elarus_div", [BLUE, MID, RED])
+SEQUENTIAL = LinearSegmentedColormap.from_list("elarus_seq", [MID, "#104281"])   # counts, magnitude
+# ordered classes (price tiers): one hue, light to dark; the lightest step still clears 2:1 on white
+ORDINAL = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
+# value judgements, as on the website: above its specs = warn, below = success, fair = grey
+WARN, SUCCESS = "#9A6200", "#2F6B4F"
 
 FIG_DIR = Path("figures")
 
@@ -100,6 +105,27 @@ def log_price_axis(ax, ticks=(100, 200, 500, 1000, 2000)) -> None:
     ax.yaxis.set_minor_formatter(NullFormatter())
 
 
+def num(v) -> str:
+    """Whole numbers without decimals, others with one (1,084 / 16.5)."""
+    return "–" if pd.isna(v) else (f"{v:,.0f}" if float(v).is_integer() else f"{v:,.1f}")
+
+
+def boxes(ax, data, positions, horizontal=False, seed=42) -> None:
+    """Neutral box plot (no colour coding) with the median line in the accent colour and the
+    individual models as jittered dots."""
+    import numpy as np
+    ax.boxplot(data, positions=positions, widths=0.55, showfliers=False, patch_artist=True,
+               orientation="horizontal" if horizontal else "vertical",
+               medianprops=dict(color=ACCENT, linewidth=2),
+               boxprops=dict(facecolor=MARK_LIGHT, edgecolor=MUTED, linewidth=0.8),
+               whiskerprops=dict(color=MUTED, linewidth=0.8), capprops=dict(color=MUTED, linewidth=0.8))
+    rng = np.random.default_rng(seed)
+    for pos, values in zip(positions, data):
+        jitter = rng.uniform(-0.18, 0.18, len(values))
+        xy = (values, pos + jitter) if horizontal else (pos + jitter, values)
+        ax.scatter(*xy, s=11, color=INK, alpha=0.45, linewidths=0, zorder=3)
+
+
 def save(fig, name: str) -> None:
     FIG_DIR.mkdir(exist_ok=True)
     fig.savefig(FIG_DIR / name)
@@ -155,7 +181,7 @@ def table(df: pd.DataFrame, caption: str, formats: dict | None = None, note: str
     for c, mask in (highlight or {}).items():
         sty = sty.apply(lambda s, m=mask: [f"color: {ACCENT}; font-weight: 600" if m.get(i, False) else ""
                                            for i in s.index], subset=[c])
-    if isinstance(df.index, pd.RangeIndex):
+    if isinstance(df.index, pd.RangeIndex) and df.index.name is None:   # a plain row counter
         sty = sty.hide(axis="index")
     display(sty)
     if note:
@@ -174,6 +200,6 @@ def fmt_signed(v: float, decimals: int = 2) -> str:
     return f"{v:+.{decimals}f}".replace("-", "−")
 
 
-__all__ = ["INK", "MUTED", "RULE", "MARK", "MARK_LIGHT", "ACCENT", "DIVERGING", "apply_style",
-           "title", "panel_title", "ylabel_top", "horizontal", "thousands", "log_price_axis", "save",
-           "table", "fmt_p", "fmt_signed"]
+__all__ = ["INK", "MUTED", "RULE", "MARK", "MARK_LIGHT", "ACCENT", "DIVERGING", "SEQUENTIAL", "ORDINAL",
+           "WARN", "SUCCESS", "apply_style", "title", "panel_title", "ylabel_top", "horizontal",
+           "thousands", "log_price_axis", "num", "boxes", "save", "table", "fmt_p", "fmt_signed"]
