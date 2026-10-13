@@ -26,7 +26,7 @@ Supabase (PostgreSQL): models · price_history · views (v_models_analysis = all
 | `/market` | segment prices, 4 price–performance tiers, spec-based valuation, price changes | `v_models_market` + `price_history` |
 | `/consultant` | AI consultant: Vietnamese chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
 
-Analysis and ML live in `notebooks/`: `01_market_intel` (EDA → `market_insights.md`, the RAG's
+Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks), `01_market_intel` (EDA → `market_insights.md`, the RAG's
 background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression`
 (Random Forest valuation, out-of-fold).
 
