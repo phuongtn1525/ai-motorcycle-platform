@@ -5,7 +5,7 @@ Clustered 170 of 180 models on five standardised features; 10 models without a l
 Entry: 57 models (34%)
   median 189 M VND, 471 cc, 48 HP, 43 Nm, 189 kg
   brands: kawasaki 18, honda 14, yamaha 7
-  segments: Naked 14, Adventure 11, Cruiser 10, Sport 10, Retro 10, Sport touring 2
+  segments: Naked 13, Adventure 11, Retro 11, Cruiser 10, Sport 10, Sport touring 2
 
 Mid: 63 models (37%)
   median 460 M VND, 900 cc, 108 HP, 93 Nm, 216 kg

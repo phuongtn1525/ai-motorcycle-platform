@@ -27,10 +27,12 @@ VERIFIED_ODD_PRICES = {
     "harley-davidson--nightster--na": 599_900_900,   # listed as such by Harley-Davidson VN (user, 2026-10-11)
 }
 
-# Discontinued models that a newer model replaces (user decision 2026-10-11). Market statistics
-# exclude them (v_models_market) because they duplicate a bike still on sale; discontinued models
-# with NO replacement stay in, since they widen the data's coverage. Value = model_key of the
-# successor, or None when the successor is real but not crawled yet.
+# Models that a newer model replaces (user decision 2026-10-11, widened 2026-10-13). Market
+# statistics exclude them (v_models_market) because they duplicate a bike still on sale;
+# discontinued models with NO replacement stay in, since they widen the data's coverage.
+# An older model year the distributor still lists next to its replacement (old stock) is
+# superseded too (user decision 2026-10-13). Value = model_key of the successor, or None when the
+# successor is real but not crawled yet.
 SUPERSEDED_BY = {
     "bmw--s-1000-r--2022": "bmw--s-1000-r--2025",
     "honda--cb650r--2024": "honda--cb650r--2026",
@@ -40,7 +42,16 @@ SUPERSEDED_BY = {
     "yamaha--mt-07--2023": "yamaha--mt-07-ban-tieu-chuan--2026",
     "yamaha--mt-09--2023": "yamaha--mt-09--2026",
     "yamaha--mt-09-sp--2023": "yamaha--mt-09-sp--2026",
-    "honda--cb350-h-ness--na": None,   # replaced on the market; successor not in the crawl yet
+    # same platform (Japan: GB350); Honda VN launched the GB350S in October 2026
+    "honda--cb350-h-ness--na": "honda--gb350s--na",
+    # older model years still listed next to their replacement (user decision 2026-10-13)
+    "honda--cb500-hornet--2023": "honda--cb500-hornet--2026",
+    "honda--cbr500r--2024": "honda--cbr500r--2026",
+    "honda--nx500--2023": "honda--nx500--2026",
+    "yamaha--mt-10--na": "yamaha--mt-10-new-model--na",
+    "yamaha--tracer-9--2023": "yamaha--tracer-9--2026",
+    "yamaha--tracer-9-gt--2023": "yamaha--tracer-9-gt--2026",
+    "yamaha--xs155r--na": "yamaha--xs155r--2025",
 }
 # mô-men hợp lý theo dung tích: xấp xỉ 0.05–0.14 Nm/cc
 TORQUE_PER_CC_MIN, TORQUE_PER_CC_MAX = 0.040, 0.150
@@ -399,13 +410,16 @@ def main() -> int:
     status = dict(zip(df["model_key"], df["model_status"]))
     for old, new in SUPERSEDED_BY.items():
         assert old in keys, f"SUPERSEDED_BY: unknown model_key {old}"
-        assert status[old] == "discontinued", f"SUPERSEDED_BY: {old} is not discontinued"
+        # a still-listed old model needs a named successor (never None): it is old stock of it
+        assert status[old] == "discontinued" or new is not None, f"SUPERSEDED_BY: {old} is on sale with no successor"
         if new is not None:
             assert new in keys, f"SUPERSEDED_BY: unknown successor {new}"
             assert status[new] != "discontinued", f"SUPERSEDED_BY: successor {new} is discontinued"
     df["is_superseded"] = df["model_key"].isin(SUPERSEDED_BY.keys())
     df["superseded_by"] = df["model_key"].map(SUPERSEDED_BY)
-    print(f"  [status] {int(df['is_superseded'].sum())} discontinued models marked superseded")
+    still_listed = int((df["is_superseded"] & (df["model_status"] == "continued")).sum())
+    print(f"  [status] {int(df['is_superseded'].sum())} models marked superseded "
+          f"({still_listed} still listed by the distributor)")
 
     # ---------- 9. kiểu dữ liệu ----------
     df["model_year"] = df["model_year"].astype("Float64").round().astype("Int64")
