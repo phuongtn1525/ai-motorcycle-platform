@@ -6,6 +6,7 @@ import { fetchCached } from "@/lib/supabase";
 import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, normalizeRow, priceNote, segmentLabel, statusMarker, tierLabel, valueFlag } from "@/lib/motoData";
 import { tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
+import BikeImage from "@/components/BikeImage";
 
 // One row of v_models_analysis after normalizeRow (numbers already coerced).
 type Bike = Record<string, any>;
@@ -214,18 +215,21 @@ export default function ComparisonView() {
       {status === "ready" && (
         <div className="overflow-x-auto">
           <div className="min-w-[720px]">
-            {/* Bike headers */}
-            <div className="grid gap-4 mb-8 sticky top-16 z-20 bg-background/95 backdrop-blur py-4 border-b border-surface-border" style={gridStyle}>
+            {/* Bike headers (not sticky: inside the overflow-x box a sticky header only shifts down and covers the first heading) */}
+            <div className="grid gap-4 mb-8 pb-4 border-b border-surface-border" style={gridStyle}>
               <div />
               {selected.map((b) => (
                 <div key={b.model_key} className="bg-white border border-surface-border rounded-md p-4 relative">
                   <button
                     onClick={() => setSelected(selectedKeys.filter((k) => k !== b.model_key))}
-                    className="absolute top-3 right-3 text-on-surface-variant hover:text-danger-zone transition-colors"
+                    className="absolute top-2 right-2 z-10 rounded-full bg-white/90 p-1 text-on-surface-variant hover:text-danger-zone transition-colors"
                     aria-label={`${tr("Remove", "Bỏ")} ${b.model_name}`}
                   >
                     <X size={16} />
                   </button>
+                  <Link to={`/bike/${b.model_key}`} className="block mb-3" tabIndex={-1} aria-hidden="true">
+                    <BikeImage bike={b} size="card" />
+                  </Link>
                   <span className="label block mb-1">
                     {b.brand_label}
                   </span>

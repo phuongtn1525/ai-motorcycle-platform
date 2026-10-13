@@ -111,6 +111,7 @@ packaging==26.2
 pandas==3.0.3
 pandocfilters==1.5.1
 parso==0.8.7
+pillow==12.3.0
 platformdirs==4.9.6
 postgrest==2.31.0
 prometheus_client==0.25.0

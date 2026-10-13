@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { formatNumber, formatPriceTrieu, onRequestLabel, segmentColor, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
+import BikeImage from '@/components/BikeImage';
 
 /** align: 'l' | 'r'. numeric=true sorts as numbers, false as text. A function so labels follow the language. */
 const COLUMNS = () => [
@@ -54,9 +55,12 @@ export default function DataTable({ rows, sort, onSortChange }) {
     <div className="border-y border-surface-border bg-white overflow-hidden">
       {/* mobile: scroll sideways instead of squeezing the text */}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px] text-sm border-collapse num">
+        <table className="w-full min-w-[980px] text-sm border-collapse num">
           <thead>
             <tr className="bg-surface border-b border-surface-border">
+              <th scope="col" className="pl-4 pr-0 py-2.5 w-20">
+                <span className="sr-only">{tr('Image', 'Ảnh')}</span>
+              </th>
               {COLUMNS().map((col) => {
                 const state = sort.key === col.key ? sort.dir : null;
                 return (
@@ -90,6 +94,11 @@ export default function DataTable({ rows, sort, onSortChange }) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.model_key} className="border-b border-surface-border last:border-0 hover:bg-surface transition-colors">
+                <td className="pl-4 pr-0 py-2">
+                  <Link to={`/bike/${row.model_key}`} tabIndex={-1} aria-hidden="true" className="block">
+                    <BikeImage bike={row} size="thumb" />
+                  </Link>
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap text-on-surface-variant">{row.brand_label}</td>
                 <td className="px-4 py-3">
                   <Link to={`/bike/${row.model_key}`} className="font-medium text-primary hover:text-accent hover:underline underline-offset-4">

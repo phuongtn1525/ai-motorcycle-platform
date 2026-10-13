@@ -20,6 +20,7 @@ import {
   valueFlag,
 } from "@/lib/motoData";
 import { usePageTitle } from "@/lib/usePageTitle";
+import BikeImage, { sourceHost } from "@/components/BikeImage";
 import { tr } from "@/lib/i18n";
 
 type Bike = Record<string, any>;
@@ -319,6 +320,19 @@ export default function BikeDetailView() {
           </div>
         </div>
       </header>
+
+      {/* Official product image (replaces the 3D viewer of the original brief) */}
+      <figure className="pt-8 lg:w-2/3">
+        <BikeImage key={bike.model_key} bike={bike} size="hero" />
+        {bike.image_url && bike.image_source_url && (
+          <figcaption className="text-xs text-on-surface-variant mt-2">
+            {tr("Image", "Ảnh")}:{" "}
+            <a href={bike.image_source_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
+              {sourceHost(bike.image_source_url)} <ExternalLink size={11} />
+            </a>
+          </figcaption>
+        )}
+      </figure>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
         {/* Specs */}
