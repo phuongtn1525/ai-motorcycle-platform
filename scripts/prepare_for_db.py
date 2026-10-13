@@ -448,6 +448,7 @@ def main() -> int:
         "flag_price", "flag_torque", "flag_range", "scraped_at",
         "model_status", "segment_main", "price_vnd_url", "backfilled_fields",
         "is_superseded", "superseded_by",
+        "image_url", "image_source_url",   # official product image (scraper crawl_images.py, sql/10)
     ]
     missing = [c for c in model_cols if c not in df.columns]
     assert not missing, f"thiếu cột: {missing}"
