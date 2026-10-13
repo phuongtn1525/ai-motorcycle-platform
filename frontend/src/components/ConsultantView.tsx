@@ -2,7 +2,8 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUp, Check, AlertTriangle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatNumber, formatPrice, fullName, PRICE_NOTE, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { formatNumber, formatPrice, fullName, priceNote, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { getLang, tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
 
 // ---- API types (mirror backend/models/schemas.py) ----
@@ -38,17 +39,22 @@ interface Message {
   isError?: boolean;
 }
 
+// UI only, never sent to the API; the getter keeps it in the active language
 const GREETING: Message = {
   role: "assistant",
-  content:
-    "Cho tôi biết ngân sách, mục đích sử dụng (đi phố, đi tour, đường trường…), kinh nghiệm lái và chiều cao của bạn. Tôi sẽ lọc danh mục xe chính hãng theo các tiêu chí đó và giải thích từng gợi ý.",
+  get content() {
+    return tr(
+      "Tell me your budget, how you will ride (city, touring, long distance…), your riding experience and your height. I will filter the official catalogue on those criteria and explain each suggestion.",
+      "Cho tôi biết ngân sách, mục đích sử dụng (đi phố, đi tour, đường trường…), kinh nghiệm lái và chiều cao của bạn. Tôi sẽ lọc danh mục xe chính hãng theo các tiêu chí đó và giải thích từng gợi ý."
+    );
+  },
 };
 
-const SUGGESTIONS = [
-  "Xe đi phố cho người mới, dưới 200 triệu, mình cao 1m65",
-  "Xe mạnh nhất tầm 1 tỷ",
-  "So sánh Kawasaki Z900 và Yamaha MT-09",
-];
+const suggestions = () =>
+  tr(
+    ["A city bike for a beginner, under 200 million, I am 1.65 m tall", "The most powerful bike for about 1 billion", "Compare the Kawasaki Z900 and the Yamaha MT-09"],
+    ["Xe đi phố cho người mới, dưới 200 triệu, mình cao 1m65", "Xe mạnh nhất tầm 1 tỷ", "So sánh Kawasaki Z900 và Yamaha MT-09"]
+  );
 
 // The conversation survives navigation (e.g. to /compare and back) for the browser tab's
 // lifetime. Storage can be unavailable (private mode, blocked site data), so failures are ignored.
@@ -80,12 +86,12 @@ function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number })
     b.horsepower_hp && `${formatNumber(b.horsepower_hp, 0)} HP`,
     b.torque_nm && `${formatNumber(b.torque_nm, 0)} Nm`,
     b.weight_kg && `${formatNumber(b.weight_kg, 0)} kg`,
-    b.seat_height_mm && `yên ${formatNumber(b.seat_height_mm, 0)} mm`,
+    b.seat_height_mm && `${tr("seat", "yên")} ${formatNumber(b.seat_height_mm, 0)} mm`,
   ].filter(Boolean) as string[];
   const meta = [
     b.segment && segmentLabel(b.segment),
-    b.price_tier && `tầng ${tierLabel(b.price_tier)}`,
-    b.model_status === "discontinued" && "đã ngừng sản xuất",
+    b.price_tier && tr(`${tierLabel(b.price_tier)} tier`, `tầng ${tierLabel(b.price_tier)}`),
+    b.model_status === "discontinued" && tr("discontinued", "đã ngừng sản xuất"),
   ].filter(Boolean) as string[];
   const value = valueFlag(b.price_value_flag);
 
@@ -104,7 +110,7 @@ function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number })
         </div>
         <div className="text-right flex-shrink-0">
           <div className="font-semibold num text-primary">{formatPrice(b.price_vnd)}</div>
-          <div className="text-xs num text-on-surface-variant">mức phù hợp {rec.match_score}%</div>
+          <div className="text-xs num text-on-surface-variant">{tr("match", "mức phù hợp")} {rec.match_score}%</div>
         </div>
       </div>
 
@@ -141,7 +147,7 @@ function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number })
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent"
           >
-            Nguồn giá <ExternalLink size={11} />
+            {tr("Price source", "Nguồn giá")} <ExternalLink size={11} />
           </a>
         )}
       </div>
@@ -150,7 +156,7 @@ function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number })
 }
 
 export default function ConsultantView() {
-  usePageTitle("Tư vấn chọn xe");
+  usePageTitle(tr("Bike advisor", "Tư vấn chọn xe"));
   const [messages, setMessages] = React.useState<Message[]>(loadMessages);
   const [input, setInput] = React.useState("");
   const [params, setParams] = useSearchParams();
@@ -210,7 +216,8 @@ export default function ConsultantView() {
       const res = await fetch("/api/recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        // the answer is written in the site language
+        body: JSON.stringify({ messages: history, lang: getLang() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
@@ -218,7 +225,7 @@ export default function ConsultantView() {
       const content = [data.reply, data.follow_up_question].filter(Boolean).join("\n\n");
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: content || "Xin lỗi, tôi chưa tìm được câu trả lời phù hợp.", recommendations: data.recommendations },
+        { role: "assistant", content: content || tr("Sorry, I could not find a suitable answer.", "Xin lỗi, tôi chưa tìm được câu trả lời phù hợp."), recommendations: data.recommendations },
       ]);
     } catch (error) {
       console.error("Consultant API error:", error);
@@ -228,7 +235,7 @@ export default function ConsultantView() {
         {
           role: "assistant",
           isError: true,
-          content: `Không kết nối được với dịch vụ tư vấn. ${detail}`.trim(),
+          content: `${tr("Could not reach the advisor service.", "Không kết nối được với dịch vụ tư vấn.")} ${detail}`.trim(),
         },
       ]);
     } finally {
@@ -239,9 +246,12 @@ export default function ConsultantView() {
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">Tư vấn chọn xe</h1>
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("Bike advisor", "Tư vấn chọn xe")}</h1>
         <p className="text-on-surface-variant max-w-2xl">
-          Gợi ý chỉ chọn trong danh mục xe phân khối lớn chính hãng; giá và thông số hiển thị lấy trực tiếp từ cơ sở dữ liệu.
+          {tr(
+            "Suggestions come only from the official big-bike catalogue; the prices and specifications shown are taken directly from the database.",
+            "Gợi ý chỉ chọn trong danh mục xe phân khối lớn chính hãng; giá và thông số hiển thị lấy trực tiếp từ cơ sở dữ liệu."
+          )}
         </p>
       </div>
 
@@ -275,14 +285,17 @@ export default function ConsultantView() {
                       to={`/compare?bikes=${msg.recommendations.slice(0, 3).map((r) => r.bike.model_key).join(",")}`}
                       className="inline-block text-sm text-accent hover:underline underline-offset-4"
                     >
-                      So sánh {Math.min(msg.recommendations.length, 3)} xe đầu
+                      {tr(
+                        `Compare the top ${Math.min(msg.recommendations.length, 3)}`,
+                        `So sánh ${Math.min(msg.recommendations.length, 3)} xe đầu`
+                      )}
                     </Link>
                   )}
 
                   {idx === 0 && messages.length === 1 && (
                     <div className="flex flex-col items-start gap-2 pt-2">
-                      <span className="label">Ví dụ câu hỏi</span>
-                      {SUGGESTIONS.map((s) => (
+                      <span className="label">{tr("Example questions", "Ví dụ câu hỏi")}</span>
+                      {suggestions().map((s) => (
                         <button
                           key={s}
                           onClick={() => handleSend(s)}
@@ -297,7 +310,11 @@ export default function ConsultantView() {
                 </div>
               )
             )}
-            {isTyping && <p className="text-sm text-on-surface-variant">Đang lọc danh mục và soạn câu trả lời…</p>}
+            {isTyping && (
+              <p className="text-sm text-on-surface-variant">
+                {tr("Filtering the catalogue and writing the answer…", "Đang lọc danh mục và soạn câu trả lời…")}
+              </p>
+            )}
           </div>
 
           <div className="border-t border-surface-border p-3 md:p-4">
@@ -308,7 +325,7 @@ export default function ConsultantView() {
                   disabled={isTyping}
                   className="text-xs text-on-surface-variant hover:text-accent disabled:opacity-40"
                 >
-                  Cuộc trò chuyện mới
+                  {tr("New conversation", "Cuộc trò chuyện mới")}
                 </button>
               </div>
             )}
@@ -317,8 +334,11 @@ export default function ConsultantView() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), handleSend())}
-                placeholder="Ví dụ: ngân sách 300 triệu, đi phố và thỉnh thoảng đi tour, mới chạy xe phân khối lớn"
-                aria-label="Nhu cầu của bạn"
+                placeholder={tr(
+                  "For example: a budget of 300 million, city riding with the odd tour, new to big bikes",
+                  "Ví dụ: ngân sách 300 triệu, đi phố và thỉnh thoảng đi tour, mới chạy xe phân khối lớn"
+                )}
+                aria-label={tr("Your needs", "Nhu cầu của bạn")}
                 className="w-full bg-transparent resize-none text-sm py-3 px-3 min-h-[48px] outline-none"
                 rows={2}
                 maxLength={2000}
@@ -326,7 +346,7 @@ export default function ConsultantView() {
               <button
                 onClick={() => handleSend()}
                 disabled={isTyping || !input.trim()}
-                aria-label="Gửi"
+                aria-label={tr("Send", "Gửi")}
                 className="m-2 bg-primary text-white w-9 h-9 rounded flex items-center justify-center flex-shrink-0 hover:bg-primary/85 transition-colors disabled:opacity-40"
               >
                 <ArrowUp size={18} />
@@ -338,13 +358,20 @@ export default function ConsultantView() {
         {/* How it works */}
         <aside className="lg:col-span-4 text-sm text-on-surface-variant space-y-6">
           <div>
-            <h2 className="text-sm font-semibold text-primary mb-3">Cách hoạt động</h2>
+            <h2 className="text-sm font-semibold text-primary mb-3">{tr("How it works", "Cách hoạt động")}</h2>
             <ol className="space-y-3">
-              {[
-                "Mô hình ngôn ngữ (Gemini) đọc câu hỏi và trích ra ngân sách, mục đích, kinh nghiệm, chiều cao.",
-                "Danh mục xe được lọc và chấm điểm theo các tiêu chí đó bằng quy tắc cố định, không dùng mô hình.",
-                "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ.",
-              ].map((t, i) => (
+              {tr(
+                [
+                  "A language model (Gemini) reads the question and extracts budget, riding purpose, experience and height.",
+                  "The catalogue is filtered and scored on those criteria with fixed rules, without a model.",
+                  "The model ranks and explains the filtered bikes; any bike outside the list is dropped.",
+                ],
+                [
+                  "Mô hình ngôn ngữ (Gemini) đọc câu hỏi và trích ra ngân sách, mục đích, kinh nghiệm, chiều cao.",
+                  "Danh mục xe được lọc và chấm điểm theo các tiêu chí đó bằng quy tắc cố định, không dùng mô hình.",
+                  "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ.",
+                ]
+              ).map((t: string, i: number) => (
                 <li key={i} className="flex gap-3">
                   <span className="num text-primary">{i + 1}.</span>
                   <span className="leading-relaxed">{t}</span>
@@ -353,8 +380,13 @@ export default function ConsultantView() {
             </ol>
           </div>
           <div className="border-t border-surface-border pt-6 space-y-2 leading-relaxed">
-            <p>{PRICE_NOTE}</p>
-            <p>Phần giải thích do mô hình viết và có thể sai; hãy kiểm tra thông số trước khi quyết định.</p>
+            <p>{priceNote()}</p>
+            <p>
+              {tr(
+                "The explanations are written by the model and may be wrong; check the specifications before you decide.",
+                "Phần giải thích do mô hình viết và có thể sai; hãy kiểm tra thông số trước khi quyết định."
+              )}
+            </p>
           </div>
         </aside>
       </div>

@@ -115,7 +115,7 @@ def recommend(req: RecommendRequest) -> RecommendResponse:
 
     # 3. ranking + explanation
     answer, rank_model = _generate_any(
-        [s.gemini_model, *s.fallback_models], prompts.RANK_SYSTEM.format(max_picks=s.max_picks),
+        [s.gemini_model, *s.fallback_models], prompts.rank_system(s.max_picks, req.lang),
         prompts.rank_contents(messages, needs, candidates, catalog.insights),
         LlmAnswer, thinking_budget=s.rank_thinking_budget,
     )

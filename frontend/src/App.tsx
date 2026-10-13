@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomeView from "./components/HomeView";
 import { usePageTitle } from "./lib/usePageTitle";
+import { LanguageProvider, tr } from "./lib/i18n";
 
 // the data pages pull in recharts and are split into their own chunks
 const CatalogView = React.lazy(() => import("./components/CatalogView"));
@@ -32,6 +33,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
+    <LanguageProvider>
     <Router>
       <ScrollToTop />
       <div className="flex flex-col min-h-screen">
@@ -52,16 +54,17 @@ export default function App() {
         <Footer />
       </div>
     </Router>
+    </LanguageProvider>
   );
 }
 
 function NotFound() {
-  usePageTitle("Không tìm thấy trang");
+  usePageTitle(tr("Page not found", "Không tìm thấy trang"));
   return (
     <div className="pt-24 pb-16 px-4 text-center flex flex-col items-center gap-4">
-      <p className="label num">Lỗi 404</p>
-      <h1 className="font-serif text-4xl font-semibold text-primary">Không tìm thấy trang</h1>
-      <Link to="/" className="text-sm text-accent hover:underline underline-offset-4">Về trang chủ</Link>
+      <p className="label num">{tr("Error 404", "Lỗi 404")}</p>
+      <h1 className="font-serif text-4xl font-semibold text-primary">{tr("Page not found", "Không tìm thấy trang")}</h1>
+      <Link to="/" className="text-sm text-accent hover:underline underline-offset-4">{tr("Back to the home page", "Về trang chủ")}</Link>
     </div>
   );
 }

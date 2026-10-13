@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { AlertTriangle, ExternalLink, Loader2, Plus, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fetchCached } from "@/lib/supabase";
-import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, normalizeRow, PRICE_NOTE, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, normalizeRow, priceNote, segmentLabel, statusMarker, tierLabel, valueFlag } from "@/lib/motoData";
+import { tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
 
 // One row of v_models_analysis after normalizeRow (numbers already coerced).
@@ -23,49 +24,60 @@ interface Row {
 const num = (unit: string, digits = 0) => (v: number | null) =>
   v === null || v === undefined ? "—" : `${formatNumber(v, digits)} ${unit}`.trim();
 
-const SECTIONS: { title: string; rows: Row[] }[] = [
+// a function so the labels follow the site language
+const SECTIONS = (): { title: string; rows: Row[] }[] => [
   {
-    title: "Giá & định vị",
+    title: tr("Price & positioning", "Giá & định vị"),
     rows: [
-      { label: "Giá niêm yết", value: (b) => b.price_vnd, format: (v) => formatPrice(v), best: "min" },
-      { label: "Phân khúc", value: (b) => segmentLabel(b.segment) },
-      { label: "Tầng giá–hiệu năng", value: (b) => tierLabel(b.price_tier) },
+      { label: tr("Listed price", "Giá niêm yết"), value: (b) => b.price_vnd, format: (v) => formatPrice(v), best: "min" },
+      { label: tr("Segment", "Phân khúc"), value: (b) => segmentLabel(b.segment) },
+      { label: tr("Price–performance tier", "Tầng giá–hiệu năng"), value: (b) => tierLabel(b.price_tier) },
       {
-        label: "Định giá theo thông số",
+        label: tr("Spec-based valuation", "Định giá theo thông số"),
         value: (b) => b.price_value_flag,
         format: (v, b) =>
           v
             ? `${valueFlag(v)?.label ?? v}${b.price_residual_pct !== null ? ` (${formatPct(b.price_residual_pct)})` : ""}`
             : "—",
       },
-      { label: "Trạng thái", value: (b) => (b.model_status === "discontinued" ? "Ngừng sản xuất" : b.model_status ? "Đang bán" : null) },
-    ],
-  },
-  {
-    title: "Động cơ",
-    rows: [
-      { label: "Dung tích", value: (b) => b.displacement_cc, format: num("cc"), best: "max" },
-      { label: "Số xi-lanh", value: (b) => b.cylinders, format: num("") },
-      { label: "Công suất", value: (b) => b.horsepower_hp, format: num("HP"), best: "max" },
-      { label: "Mô-men xoắn", value: (b) => b.torque_nm, format: num("Nm", 1), best: "max" },
-    ],
-  },
-  {
-    title: "Kích thước & khối lượng",
-    rows: [
-      { label: "Khối lượng", value: (b) => b.weight_kg, format: num("kg"), best: "min" },
-      { label: "Chiều cao yên", value: (b) => b.seat_height_mm, format: num("mm"), best: "min" },
-      { label: "Bình xăng", value: (b) => b.tank_liter, format: num("lít", 1), best: "max" },
-    ],
-  },
-  {
-    title: "Chỉ số",
-    rows: [
-      { label: "Công suất / khối lượng", value: (b) => b.power_to_weight, format: num("HP/kg", 2), best: "max" },
       {
-        label: "Giá trên mỗi cc",
+        label: tr("Status", "Trạng thái"),
+        value: (b) =>
+          b.model_status === "discontinued"
+            ? tr("Discontinued", "Ngừng sản xuất")
+            : b.is_superseded
+              ? tr("Older version, still listed", "Đời cũ, vẫn còn bán")
+              : b.model_status
+                ? tr("On sale", "Đang bán")
+                : null,
+      },
+    ],
+  },
+  {
+    title: tr("Engine", "Động cơ"),
+    rows: [
+      { label: tr("Displacement", "Dung tích"), value: (b) => b.displacement_cc, format: num("cc"), best: "max" },
+      { label: tr("Cylinders", "Số xi-lanh"), value: (b) => b.cylinders, format: num("") },
+      { label: tr("Power", "Công suất"), value: (b) => b.horsepower_hp, format: num("HP"), best: "max" },
+      { label: tr("Torque", "Mô-men xoắn"), value: (b) => b.torque_nm, format: num("Nm", 1), best: "max" },
+    ],
+  },
+  {
+    title: tr("Dimensions & weight", "Kích thước & khối lượng"),
+    rows: [
+      { label: tr("Weight", "Khối lượng"), value: (b) => b.weight_kg, format: num("kg"), best: "min" },
+      { label: tr("Seat height", "Chiều cao yên"), value: (b) => b.seat_height_mm, format: num("mm"), best: "min" },
+      { label: tr("Fuel tank", "Bình xăng"), value: (b) => b.tank_liter, format: num(tr("litres", "lít"), 1), best: "max" },
+    ],
+  },
+  {
+    title: tr("Ratios", "Chỉ số"),
+    rows: [
+      { label: tr("Power-to-weight", "Công suất / khối lượng"), value: (b) => b.power_to_weight, format: num("HP/kg", 2), best: "max" },
+      {
+        label: tr("Price per cc", "Giá trên mỗi cc"),
         value: (b) => b.price_per_cc,
-        format: (v) => (v === null || v === undefined ? "—" : `${formatNumber(v / 1e6, 3)} tr/cc`),
+        format: (v) => (v === null || v === undefined ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("m/cc", "tr/cc")}`),
         best: "min",
       },
     ],
@@ -89,7 +101,7 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
         onClick={() => setOpen(true)}
         className="w-full border border-dashed border-surface-dim rounded-md p-6 flex items-center justify-center gap-2 min-h-[120px] text-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors"
       >
-        <Plus size={16} /> Thêm xe
+        <Plus size={16} /> {tr("Add a bike", "Thêm xe")}
       </button>
     );
   }
@@ -101,10 +113,10 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Tìm hãng hoặc mẫu xe…"
+          placeholder={tr("Search brands or models…", "Tìm hãng hoặc mẫu xe…")}
           className="w-full text-sm outline-none bg-transparent"
         />
-        <button onClick={() => setOpen(false)} className="text-on-surface-variant hover:text-primary" aria-label="Đóng">
+        <button onClick={() => setOpen(false)} className="text-on-surface-variant hover:text-primary" aria-label={tr("Close", "Đóng")}>
           <X size={14} />
         </button>
       </div>
@@ -121,20 +133,20 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
             >
               <span className="truncate">
                 {fullName(b.brand_label, b.model_name)}
-                {b.model_status === "discontinued" && <span className="ml-2 text-xs text-on-surface-variant">ngừng SX</span>}
+                {statusMarker(b) && <span className="ml-2 text-xs text-on-surface-variant">{statusMarker(b)}</span>}
               </span>
               <span className="num text-xs text-on-surface-variant flex-shrink-0">{formatPrice(b.price_vnd)}</span>
             </button>
           </li>
         ))}
-        {matches.length === 0 && <li className="px-3 py-2 text-sm text-on-surface-variant">Không tìm thấy xe phù hợp.</li>}
+        {matches.length === 0 && <li className="px-3 py-2 text-sm text-on-surface-variant">{tr("No matching bikes.", "Không tìm thấy xe phù hợp.")}</li>}
       </ul>
     </div>
   );
 }
 
 export default function ComparisonView() {
-  usePageTitle("So sánh");
+  usePageTitle(tr("Compare", "So sánh"));
   const [bikes, setBikes] = React.useState<Bike[]>([]);
   const [status, setStatus] = React.useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = React.useState<string | null>(null);
@@ -145,7 +157,7 @@ export default function ComparisonView() {
     fetchCached("v_models_analysis")
       .then((rows: Bike[]) => {
         if (cancelled) return;
-        setBikes(rows.map(normalizeRow).sort((a, b) => `${a.brand_label} ${a.model_name}`.localeCompare(`${b.brand_label} ${b.model_name}`, "vi")));
+        setBikes(rows.map(normalizeRow).sort((a, b) => `${a.brand_label} ${a.model_name}`.localeCompare(`${b.brand_label} ${b.model_name}`, tr("en", "vi"))));
         setStatus("ready");
       })
       .catch((e: Error) => {
@@ -179,20 +191,23 @@ export default function ComparisonView() {
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col">
       <div className="mb-10">
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">So sánh</h1>
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("Compare", "So sánh")}</h1>
         <p className="text-on-surface-variant max-w-2xl">
-          Đặt tối đa {MAX_BIKES} mẫu xe cạnh nhau: giá niêm yết, định vị thị trường và thông số kỹ thuật từ dữ liệu chính hãng.
+          {tr(
+            `Put up to ${MAX_BIKES} models side by side: listed price, market position and specifications from official data.`,
+            `Đặt tối đa ${MAX_BIKES} mẫu xe cạnh nhau: giá niêm yết, định vị thị trường và thông số kỹ thuật từ dữ liệu chính hãng.`
+          )}
         </p>
       </div>
 
       {status === "loading" && (
         <div className="flex items-center gap-3 text-on-surface-variant py-20 justify-center">
-          <Loader2 className="animate-spin" size={20} /> Đang tải dữ liệu xe…
+          <Loader2 className="animate-spin" size={20} /> {tr("Loading bike data…", "Đang tải dữ liệu xe…")}
         </div>
       )}
       {status === "error" && (
         <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-md p-5">
-          <AlertTriangle size={20} /> Không tải được dữ liệu: {error}
+          <AlertTriangle size={20} /> {tr("Could not load the data:", "Không tải được dữ liệu:")} {error}
         </div>
       )}
 
@@ -207,7 +222,7 @@ export default function ComparisonView() {
                   <button
                     onClick={() => setSelected(selectedKeys.filter((k) => k !== b.model_key))}
                     className="absolute top-3 right-3 text-on-surface-variant hover:text-danger-zone transition-colors"
-                    aria-label={`Bỏ ${b.model_name}`}
+                    aria-label={`${tr("Remove", "Bỏ")} ${b.model_name}`}
                   >
                     <X size={16} />
                   </button>
@@ -227,7 +242,7 @@ export default function ComparisonView() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent mt-1"
                     >
-                      Nguồn giá <ExternalLink size={11} />
+                      {tr("Price source", "Nguồn giá")} <ExternalLink size={11} />
                     </a>
                   )}
                 </div>
@@ -239,11 +254,14 @@ export default function ComparisonView() {
 
             {selected.length === 0 ? (
               <p className="text-center text-on-surface-variant py-16">
-                Chọn “Thêm xe” để bắt đầu so sánh trong {bikes.length} mẫu xe phân khối lớn đang được theo dõi.
+                {tr(
+                  `Choose “Add a bike” to start comparing among the ${bikes.length} big-bike models tracked.`,
+                  `Chọn “Thêm xe” để bắt đầu so sánh trong ${bikes.length} mẫu xe phân khối lớn đang được theo dõi.`
+                )}
               </p>
             ) : (
               <div className="space-y-10">
-                {SECTIONS.map((section) => (
+                {SECTIONS().map((section) => (
                   <div key={section.title}>
                     <h2 className="font-serif text-xl font-semibold text-primary mb-3">{section.title}</h2>
                     <div className="border-y border-surface-border">
@@ -281,8 +299,11 @@ export default function ComparisonView() {
                   </div>
                 ))}
                 <p className="text-xs text-on-surface-variant">
-                  {PRICE_NOTE} “—” = chưa có dữ liệu chính thức. Giá trị
-                  màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng).
+                  {priceNote()}{" "}
+                  {tr(
+                    "“—” = no official data yet. Values in green are the best in their row (lowest for price, weight and seat height; highest for performance figures).",
+                    "“—” = chưa có dữ liệu chính thức. Giá trị màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng)."
+                  )}
                 </p>
               </div>
             )}

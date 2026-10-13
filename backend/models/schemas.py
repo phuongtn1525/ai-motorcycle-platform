@@ -19,8 +19,14 @@ class ChatMessage(BaseModel):
     content: str = Field(min_length=1, max_length=2000)
 
 
+Lang = Literal["en", "vi"]
+
+
 class RecommendRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=20)
+    # language of the written answer; follows the site's EN/VN switch (default vi: the
+    # evaluation scenarios are Vietnamese)
+    lang: Lang = "vi"
 
 
 class BikeCard(BaseModel):

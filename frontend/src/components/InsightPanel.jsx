@@ -12,9 +12,10 @@ import {
   YAxis,
   ZAxis,
 } from 'recharts';
-import { SEGMENTS, formatNumber, median, segmentColor, segmentLabel } from '@/lib/motoData';
+import { SEGMENTS, formatMillions, formatNumber, median, segmentColor, segmentLabel } from '@/lib/motoData';
+import { tr } from '@/lib/i18n';
 
-/** Pearson r trên các cặp (x, y) không null */
+/** Pearson r over the non-null (x, y) pairs */
 function pearson(pairs) {
   const n = pairs.length;
   if (n < 3) return null;
@@ -43,7 +44,7 @@ function Card({ title, caption, legend, children }) {
   );
 }
 
-/** legend tự vẽ bằng HTML — <Legend> của recharts với payload tuỳ biến hay ra chấm đen vô nghĩa */
+/** legend drawn in HTML — recharts <Legend> with a custom payload tends to draw meaningless black dots */
 function SegmentLegend({ segments }) {
   return segments.map((s) => (
     <span key={s.value} className="inline-flex items-center gap-1.5 text-xs text-on-surface-variant">
@@ -90,7 +91,7 @@ export default function InsightPanel({ rows }) {
   if (rows.length === 0) {
     return (
       <div className="bg-white border border-surface-border rounded-md p-10 text-center text-on-surface-variant">
-        Không có dữ liệu để vẽ biểu đồ — hãy nới bộ lọc.
+        {tr('No data to chart — try loosening the filters.', 'Không có dữ liệu để vẽ biểu đồ — hãy nới bộ lọc.')}
       </div>
     );
   }
@@ -98,13 +99,18 @@ export default function InsightPanel({ rows }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <Card
-        title="Giá trung vị theo phân khúc"
+        title={tr('Median price by segment', 'Giá trung vị theo phân khúc')}
         caption={
           topSeg.length >= 2
-            ? `Trung vị cao nhất: ${topSeg[0].label} (${formatNumber(topSeg[0].medianPrice, 0)} triệu); thấp nhất: ${
-                topSeg[topSeg.length - 1].label
-              } (${formatNumber(topSeg[topSeg.length - 1].medianPrice, 0)} triệu). Giá trong cùng một phân khúc chênh nhau rất nhiều, nên thứ tự này chỉ mang tính mô tả.`
-            : 'Cần ít nhất 2 phân khúc có giá để so sánh.'
+            ? tr(
+                `Highest median: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}); lowest: ${
+                  topSeg[topSeg.length - 1].label
+                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}). Prices vary widely within each segment, so this order is descriptive only.`,
+                `Trung vị cao nhất: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}); thấp nhất: ${
+                  topSeg[topSeg.length - 1].label
+                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}). Giá trong cùng một phân khúc chênh nhau rất nhiều, nên thứ tự này chỉ mang tính mô tả.`
+              )
+            : tr('At least 2 segments with prices are needed for a comparison.', 'Cần ít nhất 2 phân khúc có giá để so sánh.')
         }
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -114,7 +120,7 @@ export default function InsightPanel({ rows }) {
             <YAxis tick={{ fontSize: 11 }} width={45} />
             <Tooltip
               {...tooltipStyle}
-              formatter={(v) => [`${formatNumber(v, 0)} triệu`, 'Giá trung vị']}
+              formatter={(v) => [formatMillions(v), tr('Median price', 'Giá trung vị')]}
               cursor={{ fill: '#F3F1EC' }}
             />
             <Bar dataKey="medianPrice" radius={[4, 4, 0, 0]}>
@@ -127,10 +133,13 @@ export default function InsightPanel({ rows }) {
       </Card>
 
       <Card
-        title="Số xe theo phân khúc"
+        title={tr('Models by segment', 'Số xe theo phân khúc')}
         caption={
           biggest
-            ? `${biggest.label} có nhiều mẫu nhất: ${biggest.count} trong ${rows.length} xe đang xem.`
+            ? tr(
+                `${biggest.label} has the most models: ${biggest.count} of the ${rows.length} bikes shown.`,
+                `${biggest.label} có nhiều mẫu nhất: ${biggest.count} trong ${rows.length} xe đang xem.`
+              )
             : ''
         }
       >
@@ -139,7 +148,7 @@ export default function InsightPanel({ rows }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" vertical={false} />
             <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} height={30} />
             <YAxis tick={{ fontSize: 11 }} width={45} allowDecimals={false} />
-            <Tooltip {...tooltipStyle} formatter={(v) => [`${v} xe`, 'Số lượng']} cursor={{ fill: '#F3F1EC' }} />
+            <Tooltip {...tooltipStyle} formatter={(v) => [`${v} ${tr('bikes', 'xe')}`, tr('Count', 'Số lượng')]} cursor={{ fill: '#F3F1EC' }} />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
               {bySegment.map((d) => (
                 <Cell key={d.segment} fill={d.color} />
@@ -151,12 +160,15 @@ export default function InsightPanel({ rows }) {
 
       <div className="lg:col-span-2">
         <Card
-          title="Giá theo mô-men xoắn"
+          title={tr('Price against torque', 'Giá theo mô-men xoắn')}
           legend={<SegmentLegend segments={SEGMENTS.filter((s) => scatter.some((p) => p.segment === s.value))} />}
           caption={
             r === null
-              ? 'Chưa đủ dữ liệu để tính tương quan.'
-              : `Hệ số tương quan Pearson r = ${r >= 0 ? '+' : ''}${r.toFixed(2)} trên ${scatter.length} xe đang xem. Trên toàn bộ dữ liệu, mô-men xoắn là thông số liên hệ chặt nhất với giá (Spearman ρ ≈ 0,94). Trục giá dùng thang log vì một số xe có giá tới 2.700 triệu.`
+              ? tr('Not enough data for a correlation.', 'Chưa đủ dữ liệu để tính tương quan.')
+              : tr(
+                  `Pearson r = ${r >= 0 ? '+' : ''}${formatNumber(r, 2)} over the ${scatter.length} bikes shown. Across the whole dataset, torque is the specification most closely linked to price (Spearman ρ ≈ ${formatNumber(0.94, 2)}). The price axis is logarithmic because some bikes cost up to ${formatMillions(2700)}.`,
+                  `Hệ số tương quan Pearson r = ${r >= 0 ? '+' : ''}${formatNumber(r, 2)} trên ${scatter.length} xe đang xem. Trên toàn bộ dữ liệu, mô-men xoắn là thông số liên hệ chặt nhất với giá (Spearman ρ ≈ ${formatNumber(0.94, 2)}). Trục giá dùng thang log vì một số xe có giá tới ${formatMillions(2700)}.`
+                )
           }
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -165,7 +177,7 @@ export default function InsightPanel({ rows }) {
               <XAxis
                 type="number"
                 dataKey="x"
-                name="Mô-men"
+                name={tr('Torque', 'Mô-men')}
                 unit=" Nm"
                 tick={{ fontSize: 11 }}
                 domain={['dataMin - 10', 'dataMax + 10']}
@@ -173,7 +185,7 @@ export default function InsightPanel({ rows }) {
               <YAxis
                 type="number"
                 dataKey="y"
-                name="Giá"
+                name={tr('Price', 'Giá')}
                 scale="log"
                 domain={['dataMin', 'dataMax']}
                 ticks={[100, 200, 400, 700, 1200, 2800]}
@@ -193,7 +205,7 @@ export default function InsightPanel({ rows }) {
                       <p className="font-semibold text-primary">{p.name}</p>
                       <p className="text-on-surface-variant">{segmentLabel(p.segment)}</p>
                       <p className="mt-1 text-primary">
-                        {formatNumber(p.x)} Nm · {formatNumber(p.y, 0)} triệu
+                        {formatNumber(p.x)} Nm · {formatMillions(p.y)}
                       </p>
                     </div>
                   );

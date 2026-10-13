@@ -1,7 +1,8 @@
-// Nhãn hiển thị + tiện ích format cho dữ liệu Elarus.
-// Nguồn dữ liệu: view v_models_analysis (xe sạch, phân khối lớn ≥200cc).
+// Display labels + formatting helpers for Elarus data.
+// Labels are getters calling tr(), so they always return the active site language (lib/i18n.js).
+import { locale, tr } from './i18n';
 
-/** brand thô trong DB -> tên hiển thị đẹp */
+/** raw brand slug in the DB -> display name */
 export const BRAND_LABELS = {
   aprilia: 'Aprilia',
   benda: 'Benda',
@@ -29,64 +30,72 @@ export function fullName(brandLbl, model) {
   return model.toLowerCase().startsWith(String(brandLbl).toLowerCase()) ? model : `${brandLbl} ${model}`;
 }
 
-/** 7 phân khúc của v_models_analysis (segment); kiểu dáng chi tiết nằm ở category */
+/** the 7 segments (column `segment`); the finer body style lives in `category` */
 export const SEGMENTS = [
   { value: 'sport', label: 'Sport', color: '#3B6E8F' },
   { value: 'naked', label: 'Naked', color: '#6E5A8C' },
   { value: 'adventure', label: 'Adventure', color: '#4E7A4A' },
-  { value: 'sport_touring', label: 'Sport touring', color: '#2E6E6A' },
+  { value: 'sport_touring', label: 'Sport Touring', color: '#2E6E6A' },
   { value: 'touring', label: 'Touring', color: '#A63A1F' },
   { value: 'cruiser', label: 'Cruiser', color: '#B07A2A' },
-  { value: 'retro', label: 'Retro — cổ điển', color: '#7D776B' },
+  { value: 'retro', get label() { return tr('Retro - Classic', 'Retro - Cổ điển'); }, color: '#7D776B' },
 ];
 
 const SEG_MAP = Object.fromEntries(SEGMENTS.map((s) => [s.value, s]));
 export const segmentLabel = (s) => SEG_MAP[s]?.label ?? s ?? '—';
 export const segmentColor = (s) => SEG_MAP[s]?.color ?? '#A39E92';
 
-/** price_band lấy đúng chuỗi DB đang lưu — đừng tự chế lại chuỗi khác */
+/** `value` is the exact price_band string stored in the DB — do not invent other strings */
 export const PRICE_BANDS = [
-  { value: '<200tr', label: 'Dưới 200tr' },
-  { value: '200-400tr', label: '200 – 400tr' },
-  { value: '400-700tr', label: '400 – 700tr' },
-  { value: '700tr-1.2ty', label: '700tr – 1,2 tỷ' },
-  { value: '>1.2ty', label: 'Trên 1,2 tỷ' },
+  { value: '<200tr', get label() { return tr('Under 200m', 'Dưới 200tr'); } },
+  { value: '200-400tr', get label() { return tr('200 – 400m', '200 – 400tr'); } },
+  { value: '400-700tr', get label() { return tr('400 – 700m', '400 – 700tr'); } },
+  { value: '700tr-1.2ty', get label() { return tr('700m – 1.2bn', '700tr – 1,2 tỷ'); } },
+  { value: '>1.2ty', get label() { return tr('Over 1.2bn', 'Trên 1,2 tỷ'); } },
 ];
 
-/** category thô -> nhãn tiếng Việt (category chi tiết hơn segment) */
+/** raw category -> display label (category is finer than segment) */
 const CATEGORY_LABELS = {
   sport: 'Sport',
   naked: 'Naked',
   supermoto: 'Supermoto',
   adventure: 'Adventure',
-  dual_sport: 'Dual sport',
-  sport_touring: 'Sport touring',
+  dual_sport: 'Dual Sport',
+  sport_touring: 'Sport Touring',
   touring: 'Touring',
   bagger: 'Bagger',
   cruiser: 'Cruiser',
   bobber: 'Bobber',
-  power_cruiser: 'Power cruiser',
+  power_cruiser: 'Power Cruiser',
   classic: 'Classic',
   retro: 'Neo-retro',
   scrambler: 'Scrambler',
 };
 export const categoryLabel = (c) => CATEGORY_LABELS[c] ?? c ?? '—';
 
-// ---------------------------------------------------------------- format số
-
-/** 1234.5 -> "1.234,5" (kiểu VN: chấm ngăn nghìn, phẩy thập phân) */
-export function formatNumber(value, maxDigits = 1) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return '—';
-  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: maxDigits }).format(Number(value));
+/** the body style when it is narrower than the segment ("Bagger" in Touring), else null.
+ *  "classic" is already named by the segment label "Retro - Classic", so it is not repeated. */
+export function styleOf(row) {
+  if (!row.category || row.category === row.segment) return null;
+  if (row.category === 'classic' && row.segment === 'retro') return null;
+  return categoryLabel(row.category);
 }
 
-/** giá VND -> số triệu đồng đã format, vd 599900000 -> "599,9" */
+// ---------------------------------------------------------------- number formatting
+
+/** 1234.5 -> "1,234.5" in English, "1.234,5" in Vietnamese */
+export function formatNumber(value, maxDigits = 1) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return '—';
+  return new Intl.NumberFormat(locale(), { maximumFractionDigits: maxDigits }).format(Number(value));
+}
+
+/** VND -> formatted millions, e.g. 599900000 -> "599.9" (en) / "599,9" (vi) */
 export function formatPriceTrieu(priceVnd, maxDigits = 1) {
   if (priceVnd === null || priceVnd === undefined) return null;
   return formatNumber(Number(priceVnd) / 1e6, maxDigits);
 }
 
-/** ép các cột số về Number — PostgREST trả numeric dưới dạng chuỗi */
+/** coerce numeric columns to Number — PostgREST returns numeric as strings */
 const NUMERIC_FIELDS = [
   'model_year',
   'displacement_cc',
@@ -114,7 +123,7 @@ export function normalizeRow(row) {
   return out;
 }
 
-/** trung vị, bỏ qua null */
+/** median, ignoring nulls */
 export function median(values) {
   const xs = values.filter((v) => v !== null && v !== undefined && !Number.isNaN(v)).sort((a, b) => a - b);
   if (xs.length === 0) return null;
@@ -125,20 +134,26 @@ export function median(values) {
 // ------------------------------------------------ shared labels (one wording on every page)
 
 /** K-Means price tiers (notebook 02); labels are ordered by ascending median price */
+const tier = (value, en, vi, noteEn, noteVi) => ({
+  value,
+  get label() { return tr(en, vi); },
+  get note() { return tr(noteEn, noteVi); },
+});
 export const TIERS = [
-  { value: 'entry', label: 'Nhập môn', note: 'xe đầu tiên lên PKL' },
-  { value: 'mid', label: 'Phổ thông', note: 'xương sống thị trường' },
-  { value: 'premium', label: 'Hiệu năng', note: 'bán công suất' },
-  { value: 'flagship', label: 'Hạng nặng', note: 'bán dung tích & khối lượng' },
+  tier('entry', 'Entry', 'Nhập môn', 'a first big bike', 'xe đầu tiên lên PKL'),
+  tier('mid', 'Mainstream', 'Phổ thông', 'the core of the market', 'xương sống thị trường'),
+  tier('premium', 'Performance', 'Hiệu năng', 'sells power', 'bán công suất'),
+  tier('flagship', 'Heavyweight', 'Hạng nặng', 'sells displacement & mass', 'bán dung tích & khối lượng'),
 ];
 const TIER_MAP = Object.fromEntries(TIERS.map((t) => [t.value, t]));
 export const tierLabel = (t) => (t ? TIER_MAP[t]?.label ?? t : null);
 
 /** spec-based valuation flag (notebook 03, ±20% threshold). `bg` for bars, `text` for values. */
+const flag = (value, en, vi, text, bg) => ({ value, get label() { return tr(en, vi); }, text, bg });
 export const VALUE_FLAGS = [
-  { value: 'underpriced', label: 'Giá thấp so với thông số', text: 'text-success-track', bg: 'bg-success-track' },
-  { value: 'fair', label: 'Giá sát mức thông số', text: 'text-on-surface-variant', bg: 'bg-surface-dim' },
-  { value: 'overpriced', label: 'Giá cao so với thông số', text: 'text-warn', bg: 'bg-warn' },
+  flag('underpriced', 'Priced low for its specs', 'Giá thấp so với thông số', 'text-success-track', 'bg-success-track'),
+  flag('fair', 'Priced in line with its specs', 'Giá sát mức thông số', 'text-on-surface-variant', 'bg-surface-dim'),
+  flag('overpriced', 'Priced high for its specs', 'Giá cao so với thông số', 'text-warn', 'bg-warn'),
 ];
 const FLAG_MAP = Object.fromEntries(VALUE_FLAGS.map((f) => [f.value, f]));
 export const valueFlag = (f) => (f ? FLAG_MAP[f] ?? null : null);
@@ -147,19 +162,48 @@ export const valueFlag = (f) => (f ? FLAG_MAP[f] ?? null : null);
 export const formatPct = (v, digits = 0) =>
   v === null || v === undefined ? '—' : `${v > 0 ? '+' : ''}${formatNumber(v, digits)}%`;
 
+/** "On request" / "Liên hệ": the distributor's official answer, not missing data */
+export const onRequestLabel = () => tr('On request', 'Liên hệ');
+
 /**
- * Listed price for display. `short` uses "tr" (tables, dense lists); the long form says "triệu".
- * null -> "Liên hệ" only when the distributor answered "on request"; otherwise "—".
+ * Listed price for display. English: "VND 599.9m" / "VND 1.34bn"; `short` drops "VND" (tables,
+ * dense lists). Vietnamese: "599,9 triệu" / "1,34 tỷ"; `short` uses "tr".
+ * null -> "On request" only when the distributor answered "on request"; otherwise "—".
  */
 export function formatPrice(vnd, { short = false, digits = 1, status = 'on_request' } = {}) {
-  if (vnd === null || vnd === undefined) return status === 'on_request' ? 'Liên hệ' : '—';
-  if (vnd >= 1e9) return `${formatNumber(vnd / 1e9, 2)} tỷ`;
-  return `${formatPriceTrieu(vnd, digits)} ${short ? 'tr' : 'triệu'}`;
+  if (vnd === null || vnd === undefined) return status === 'on_request' ? onRequestLabel() : '—';
+  const vi = tr(false, true);
+  if (vnd >= 1e9) {
+    const bn = formatNumber(vnd / 1e9, 2);
+    return vi ? `${bn} tỷ` : short ? `${bn}bn` : `VND ${bn}bn`;
+  }
+  const m = formatPriceTrieu(vnd, digits);
+  return vi ? `${m} ${short ? 'tr' : 'triệu'}` : short ? `${m}m` : `VND ${m}m`;
 }
 
-/** ISO date/timestamp -> "11/06/2026" */
+/** a number of millions with its unit: "1,340 million" / "1.340 triệu" (charts, captions) */
+export const formatMillions = (m, digits = 0) => `${formatNumber(m, digits)} ${tr('million', 'triệu')}`;
+
+/** ISO date/timestamp -> "11 Jun 2026" (en) / "11/06/2026" (vi) */
 export const formatDate = (iso) =>
-  iso ? new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+  iso
+    ? new Date(iso).toLocaleDateString(
+        locale(),
+        tr({ day: 'numeric', month: 'short', year: 'numeric' }, { day: '2-digit', month: '2-digit', year: 'numeric' })
+      )
+    : '—';
+
+/** short status marker next to a model name: discontinued, or an older version that the
+ *  distributor still lists next to its replacement (is_superseded while still "continued") */
+export function statusMarker(row) {
+  if (row.model_status === 'discontinued') return tr('discontinued', 'ngừng SX');
+  if (row.is_superseded) return tr('older version', 'đời cũ');
+  return null;
+}
 
 /** the price note shown under every price table */
-export const PRICE_NOTE = 'Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi.';
+export const priceNote = () =>
+  tr(
+    'Listed prices include VAT and exclude registration fees and promotions.',
+    'Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi.'
+  );

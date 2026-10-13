@@ -4,6 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { fetchCached, supabase } from "@/lib/supabase";
 import { normalizeRow, fullName, formatDate, formatNumber, formatPct, formatPrice, median, segmentLabel, SEGMENTS } from "@/lib/motoData";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { tr } from "@/lib/i18n";
 
 type Bike = ReturnType<typeof normalizeRow> & Record<string, any>;
 type AiStatus = "checking" | "online" | "offline";
@@ -65,11 +66,11 @@ export default function HomeView() {
   const brands = new Set(bikes.map((b) => b.brand)).size;
 
   const facts = [
-    { label: "Mẫu xe ≥200cc", value: bikes.length ? formatNumber(bikes.length, 0) : "—" },
-    { label: "Thương hiệu", value: brands ? formatNumber(brands, 0) : "—" },
-    { label: "Có giá niêm yết", value: priced.length ? formatNumber(priced.length, 0) : "—" },
-    { label: "Giá trung vị", value: priced.length ? price(median(priced.map((b) => b.price_vnd))) : "—" },
-    { label: "Cập nhật giá", value: lastCrawl ? formatDate(lastCrawl) : "—" },
+    { label: tr("Models ≥200cc", "Mẫu xe ≥200cc"), value: bikes.length ? formatNumber(bikes.length, 0) : "—" },
+    { label: tr("Brands", "Thương hiệu"), value: brands ? formatNumber(brands, 0) : "—" },
+    { label: tr("With a listed price", "Có giá niêm yết"), value: priced.length ? formatNumber(priced.length, 0) : "—" },
+    { label: tr("Median price", "Giá trung vị"), value: priced.length ? price(median(priced.map((b) => b.price_vnd))) : "—" },
+    { label: tr("Prices updated", "Cập nhật giá"), value: lastCrawl ? formatDate(lastCrawl) : "—" },
   ];
 
   const segRows = SEGMENTS.map((s) => {
@@ -97,11 +98,13 @@ export default function HomeView() {
       <section className="pt-14 md:pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-surface-border">
         <div className="lg:col-span-7 flex flex-col gap-6">
           <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-[1.1] text-primary">
-            Giá niêm yết mô tô phân khối lớn chính hãng tại Việt Nam
+            {tr("Listed prices of big bikes from official distributors in Vietnam", "Giá niêm yết mô tô phân khối lớn chính hãng tại Việt Nam")}
           </h1>
           <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
-            Thông số kỹ thuật và giá từ website các nhà phân phối, cập nhật định kỳ. Tra cứu, so sánh từng mẫu
-            hoặc xem giá theo phân khúc.
+            {tr(
+              "Specifications and prices from the distributors' websites, updated regularly. Look up and compare models, or see prices by segment.",
+              "Thông số kỹ thuật và giá từ website các nhà phân phối, cập nhật định kỳ. Tra cứu, so sánh từng mẫu hoặc xem giá theo phân khúc."
+            )}
           </p>
           <form onSubmit={submit} role="search" className="flex max-w-xl">
             <div className="flex-1 flex items-center gap-2 bg-white border border-surface-border border-r-0 rounded-l px-3 h-12 focus-within:border-primary">
@@ -110,18 +113,18 @@ export default function HomeView() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tên xe hoặc hãng, ví dụ: Rebel 500, Ducati"
-                aria-label="Tìm mẫu xe"
+                placeholder={tr("Model or brand, e.g. Rebel 500, Ducati", "Tên xe hoặc hãng, ví dụ: Rebel 500, Ducati")}
+                aria-label={tr("Search models", "Tìm mẫu xe")}
                 className="w-full bg-transparent outline-none text-base"
               />
             </div>
             <button type="submit" className="bg-primary text-white px-6 h-12 rounded-r text-sm font-medium hover:bg-primary/85 transition-colors">
-              Tìm xe
+              {tr("Search", "Tìm xe")}
             </button>
           </form>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link to="/catalog" className="text-accent hover:underline underline-offset-4">Xem toàn bộ danh mục</Link>
-            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">Chưa biết chọn xe nào? Nhờ tư vấn</Link>
+            <Link to="/catalog" className="text-accent hover:underline underline-offset-4">{tr("Browse the full catalogue", "Xem toàn bộ danh mục")}</Link>
+            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">{tr("Not sure which bike? Ask the advisor", "Chưa biết chọn xe nào? Nhờ tư vấn")}</Link>
           </div>
         </div>
 
@@ -139,19 +142,22 @@ export default function HomeView() {
       {segRows.length > 0 && (
         <section className="pt-14">
           <SectionHead
-            title="Giá theo phân khúc"
-            note="Tính trên các mẫu có giá niêm yết. Khoảng giá trong cùng phân khúc rộng hơn nhiều so với chênh lệch giữa các phân khúc."
-            link={{ to: "/market", label: "Phân tích thị trường" }}
+            title={tr("Prices by segment", "Giá theo phân khúc")}
+            note={tr(
+              "Based on models with a listed price. Prices vary far more within a segment than between segments.",
+              "Tính trên các mẫu có giá niêm yết. Khoảng giá trong cùng phân khúc rộng hơn nhiều so với chênh lệch giữa các phân khúc."
+            )}
+            link={{ to: "/market", label: tr("Market analysis", "Phân tích thị trường") }}
           />
           <div className="overflow-x-auto border-y border-surface-border">
             <table className="w-full min-w-[560px] text-sm">
               <thead className="bg-surface text-left">
                 <tr>
-                  <th className={th}>Phân khúc</th>
-                  <th className={`${th} text-right`}>Số mẫu</th>
-                  <th className={`${th} text-right`}>Thấp nhất</th>
-                  <th className={`${th} text-right`}>Trung vị</th>
-                  <th className={`${th} text-right`}>Cao nhất</th>
+                  <th className={th}>{tr("Segment", "Phân khúc")}</th>
+                  <th className={`${th} text-right`}>{tr("Models", "Số mẫu")}</th>
+                  <th className={`${th} text-right`}>{tr("Lowest", "Thấp nhất")}</th>
+                  <th className={`${th} text-right`}>{tr("Median", "Trung vị")}</th>
+                  <th className={`${th} text-right`}>{tr("Highest", "Cao nhất")}</th>
                 </tr>
               </thead>
               <tbody className="num">
@@ -174,19 +180,22 @@ export default function HomeView() {
       {underpriced.length > 0 && (
         <section className="pt-14">
           <SectionHead
-            title="Giá thấp so với thông số"
-            note="Các mẫu đang bán có giá niêm yết thấp nhất so với mức mô hình định giá (Random Forest) ước tính từ thông số kỹ thuật."
-            link={{ to: `/compare?bikes=${underpriced.slice(0, 3).map((b) => b.model_key).join(",")}`, label: "So sánh 3 mẫu đầu" }}
+            title={tr("Priced low for their specs", "Giá thấp so với thông số")}
+            note={tr(
+              "Models on sale whose listed price is furthest below the price a Random Forest valuation model estimates from their specifications.",
+              "Các mẫu đang bán có giá niêm yết thấp nhất so với mức mô hình định giá (Random Forest) ước tính từ thông số kỹ thuật."
+            )}
+            link={{ to: `/compare?bikes=${underpriced.slice(0, 3).map((b) => b.model_key).join(",")}`, label: tr("Compare the top 3", "So sánh 3 mẫu đầu") }}
           />
           <div className="overflow-x-auto border-y border-surface-border">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-surface text-left">
                 <tr>
-                  <th className={th}>Mẫu xe</th>
-                  <th className={th}>Phân khúc</th>
-                  <th className={`${th} text-right`}>Dung tích · công suất</th>
-                  <th className={`${th} text-right`}>Giá niêm yết</th>
-                  <th className={`${th} text-right`}>So với định giá</th>
+                  <th className={th}>{tr("Model", "Mẫu xe")}</th>
+                  <th className={th}>{tr("Segment", "Phân khúc")}</th>
+                  <th className={`${th} text-right`}>{tr("Displacement · power", "Dung tích · công suất")}</th>
+                  <th className={`${th} text-right`}>{tr("Listed price", "Giá niêm yết")}</th>
+                  <th className={`${th} text-right`}>{tr("vs valuation", "So với định giá")}</th>
                 </tr>
               </thead>
               <tbody className="num">
@@ -209,30 +218,42 @@ export default function HomeView() {
             </table>
           </div>
           <p className="text-xs text-on-surface-variant mt-3">
-            Mô hình chỉ dùng thông số, nên không tính thương hiệu, trang bị hay độ hoàn thiện. Dùng để xếp hạng, không phải để định giá một chiếc xe.
+            {tr(
+              "The model uses specifications only, so it ignores brand, equipment and finish. Use it to rank bikes, not to price a single bike.",
+              "Mô hình chỉ dùng thông số, nên không tính thương hiệu, trang bị hay độ hoàn thiện. Dùng để xếp hạng, không phải để định giá một chiếc xe."
+            )}
           </p>
         </section>
       )}
 
       {/* Tools */}
       <section className="pt-14">
-        <SectionHead title="Công cụ" />
+        <SectionHead title={tr("Tools", "Công cụ")} />
         <div className="grid grid-cols-1 md:grid-cols-3 border-y border-surface-border md:divide-x divide-surface-border">
           {[
             {
               to: "/compare",
-              title: "So sánh",
-              text: "Đặt tối đa 3 mẫu cạnh nhau. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác.",
+              title: tr("Compare", "So sánh"),
+              text: tr(
+                "Put up to 3 models side by side. The best value in each row is highlighted, and the comparison link can be shared.",
+                "Đặt tối đa 3 mẫu cạnh nhau. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác."
+              ),
             },
             {
               to: "/market",
-              title: "Thị trường",
-              text: "Giá theo phân khúc, 4 tầng giá–hiệu năng (K-Means), định giá theo thông số và các lần thay đổi giá niêm yết.",
+              title: tr("Market", "Thị trường"),
+              text: tr(
+                "Prices by segment, 4 price–performance tiers (K-Means), spec-based valuation and every change in listed prices.",
+                "Giá theo phân khúc, 4 tầng giá–hiệu năng (K-Means), định giá theo thông số và các lần thay đổi giá niêm yết."
+              ),
             },
             {
               to: "/consultant",
-              title: "Tư vấn chọn xe",
-              text: "Mô tả ngân sách, mục đích và kinh nghiệm. Hệ thống lọc danh mục theo tiêu chí rồi giải thích từng gợi ý; giá và thông số lấy từ cơ sở dữ liệu.",
+              title: tr("Bike advisor", "Tư vấn chọn xe"),
+              text: tr(
+                "Describe your budget, riding and experience. The system filters the catalogue on those criteria and explains each suggestion; prices and specs come from the database.",
+                "Mô tả ngân sách, mục đích và kinh nghiệm. Hệ thống lọc danh mục theo tiêu chí rồi giải thích từng gợi ý; giá và thông số lấy từ cơ sở dữ liệu."
+              ),
             },
           ].map((t) => (
             <Link key={t.to} to={t.to} className="group py-6 md:px-6 first:md:pl-0 border-t md:border-t-0 border-surface-border first:border-t-0 flex flex-col gap-2">
@@ -247,7 +268,7 @@ export default function HomeView() {
                       ai === "online" ? "bg-success-track" : ai === "offline" ? "bg-warn" : "bg-surface-dim"
                     }`}
                   />
-                  {ai === "online" ? "Đang hoạt động" : ai === "offline" ? "Tạm thời không kết nối" : "Đang kiểm tra"}
+                  {ai === "online" ? tr("Online", "Đang hoạt động") : ai === "offline" ? tr("Temporarily unavailable", "Tạm thời không kết nối") : tr("Checking", "Đang kiểm tra")}
                 </span>
               )}
             </Link>

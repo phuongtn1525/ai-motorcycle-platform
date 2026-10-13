@@ -144,5 +144,29 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual(model, "m2")
 
 
+
+class LanguageTests(unittest.TestCase):
+    """The EN/VN switch of the site sets the answer language of the advisor."""
+
+    def test_default_answer_language_is_vietnamese(self):
+        req = RecommendRequest(messages=[{"role": "user", "content": "300 triệu"}])
+        self.assertEqual(req.lang, "vi")
+
+    def test_unknown_language_is_rejected(self):
+        with self.assertRaises(ValueError):
+            RecommendRequest(messages=[{"role": "user", "content": "hi"}], lang="fr")
+
+    def test_rank_prompt_follows_the_language(self):
+        from backend.rag.prompts import rank_system
+        vi, en = rank_system(5, "vi"), rank_system(5, "en")
+        self.assertIn("VIETNAMESE", vi)
+        self.assertNotIn("BRITISH", vi)
+        self.assertIn("BRITISH ENGLISH", en)
+        self.assertNotIn("VIETNAMESE", en)
+        self.assertIn("VND 1.27bn", en)
+        for prompt in (vi, en):
+            self.assertNotIn("{", prompt)  # every placeholder filled
+
+
 if __name__ == "__main__":
     unittest.main()

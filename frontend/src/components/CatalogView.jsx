@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { fetchCached } from '@/lib/supabase';
-import { brandLabel, normalizeRow, PRICE_NOTE } from '@/lib/motoData';
+import { brandLabel, normalizeRow, priceNote } from '@/lib/motoData';
+import { tr } from '@/lib/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
 import FilterBar from './FilterBar';
 import DataTable from './DataTable';
@@ -43,7 +44,7 @@ export default function CatalogView() {
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [error, setError] = useState(null);
 
-  usePageTitle('Danh mục xe');
+  usePageTitle(tr('Bike catalogue', 'Danh mục xe'));
   // ?q= also comes from the header search box
   const [searchParams, setSearchParams] = useSearchParams();
   const { filters, sort } = useMemo(() => readParams(searchParams), [searchParams]);
@@ -54,7 +55,7 @@ export default function CatalogView() {
     let cancelled = false;
     (async () => {
       try {
-        // v_models_analysis = tập chính: xe sạch (is_recommendable & !needs_review) + ≥200cc
+        // v_models_analysis = the main set: clean models (is_recommendable & !needs_review), ≥200cc
         const data = await fetchCached('v_models_analysis');
         if (cancelled) return;
         setRows(data.map(normalizeRow));
@@ -95,7 +96,7 @@ export default function CatalogView() {
     return [...filtered].sort((a, b) => {
       const x = a[key];
       const y = b[key];
-      // null luôn xuống cuối, bất kể chiều sắp xếp — xe "Liên hệ" không nên chiếm đầu bảng
+      // nulls always go last, whatever the direction — "on request" bikes should not top the table
       if (x === null && y === null) return 0;
       if (x === null) return 1;
       if (y === null) return -1;
@@ -108,7 +109,7 @@ export default function CatalogView() {
     return (
       <div className="pt-24 pb-16 flex flex-col items-center gap-3 text-on-surface-variant">
         <Loader2 size={24} className="animate-spin" />
-        <p className="text-sm">Đang tải dữ liệu từ Supabase…</p>
+        <p className="text-sm">{tr('Loading data from Supabase…', 'Đang tải dữ liệu từ Supabase…')}</p>
       </div>
     );
   }
@@ -119,12 +120,13 @@ export default function CatalogView() {
         <div className="border border-danger-zone/30 bg-danger-zone/5 rounded-md p-6 flex gap-4">
           <AlertTriangle className="text-danger-zone shrink-0" />
           <div>
-            <h2 className="font-semibold text-danger-zone">Không tải được dữ liệu</h2>
+            <h2 className="font-semibold text-danger-zone">{tr('Could not load the data', 'Không tải được dữ liệu')}</h2>
             <p className="text-sm text-primary mt-1 font-mono break-words">{error}</p>
             <p className="text-sm text-primary mt-3">
-              Kiểm tra <code className="font-mono">frontend/.env.local</code> có
-              <code className="font-mono"> VITE_SUPABASE_URL</code> và
-              <code className="font-mono"> VITE_SUPABASE_PUBLISHABLE_KEY</code>, rồi khởi động lại dev server.
+              {tr('Check that', 'Kiểm tra')} <code className="font-mono">frontend/.env.local</code> {tr('has', 'có')}
+              <code className="font-mono"> VITE_SUPABASE_URL</code> {tr('and', 'và')}
+              <code className="font-mono"> VITE_SUPABASE_PUBLISHABLE_KEY</code>
+              {tr(', then restart the dev server.', ', rồi khởi động lại dev server.')}
             </p>
           </div>
         </div>
@@ -135,10 +137,13 @@ export default function CatalogView() {
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col gap-6">
       <header>
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">Danh mục xe</h1>
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{tr('Bike catalogue', 'Danh mục xe')}</h1>
         <p className="text-on-surface-variant mt-2 max-w-3xl">
-          Tra cứu {rows.length} mẫu xe phân khối lớn (≥200cc) đang phân phối chính hãng tại Việt Nam — thông số, giá niêm
-          yết và định vị phân khúc. Bấm tên xe để xem chi tiết và lịch sử giá. {PRICE_NOTE}
+          {tr(
+            `Look up ${rows.length} big-bike models (≥200cc) sold through official distributors in Vietnam: specifications, listed prices and segment. Click a model name for its details and price history.`,
+            `Tra cứu ${rows.length} mẫu xe phân khối lớn (≥200cc) đang phân phối chính hãng tại Việt Nam — thông số, giá niêm yết và định vị phân khúc. Bấm tên xe để xem chi tiết và lịch sử giá.`
+          )}{' '}
+          {priceNote()}
         </p>
       </header>
 
@@ -154,8 +159,13 @@ export default function CatalogView() {
       <DataTable rows={sorted} sort={sort} onSortChange={setSort} />
 
       <section className="mt-8">
-        <h2 className="font-serif text-2xl font-semibold text-primary mb-1">Biểu đồ</h2>
-        <p className="text-sm text-on-surface-variant mb-4">Biểu đồ tính trên {sorted.length} xe đang hiển thị, cập nhật theo bộ lọc.</p>
+        <h2 className="font-serif text-2xl font-semibold text-primary mb-1">{tr('Charts', 'Biểu đồ')}</h2>
+        <p className="text-sm text-on-surface-variant mb-4">
+          {tr(
+            `Based on the ${sorted.length} bikes shown; the charts follow the filters.`,
+            `Biểu đồ tính trên ${sorted.length} xe đang hiển thị, cập nhật theo bộ lọc.`
+          )}
+        </p>
         <InsightPanel rows={sorted} />
       </section>
     </div>

@@ -4,28 +4,31 @@ import { AlertTriangle, ExternalLink, Loader2 } from "lucide-react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fetchCached, supabase } from "@/lib/supabase";
 import {
-  categoryLabel,
   formatDate,
   formatNumber,
   formatPct,
   formatPrice,
   fullName,
+  formatMillions,
   normalizeRow,
-  PRICE_NOTE,
+  onRequestLabel,
+  priceNote,
   segmentLabel,
+  styleOf,
   TIERS,
   tierLabel,
   valueFlag,
 } from "@/lib/motoData";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { tr } from "@/lib/i18n";
 
 type Bike = Record<string, any>;
 
 /** "Bagger (Touring)" when the style is narrower than the segment, else just the segment */
 function styleLabel(bike: Bike): string {
   const seg = segmentLabel(bike.segment);
-  const style = bike.category ? categoryLabel(bike.category) : null;
-  return style && style !== seg ? `${style} (${seg})` : seg;
+  const style = styleOf(bike);
+  return style ? `${style} (${seg})` : seg;
 }
 interface PricePoint {
   observed_at: string;
@@ -33,23 +36,30 @@ interface PricePoint {
   price_status: string | null;
 }
 
-const PRICE_SOURCE_LABEL: Record<string, string> = {
-  oem_vn: "website nhà phân phối chính hãng",
-  dealer_vn: "website đại lý chính hãng",
-};
+const priceSourceLabel = (src: string): string =>
+  src === "oem_vn"
+    ? tr("official distributor's website", "website nhà phân phối chính hãng")
+    : src === "dealer_vn"
+      ? tr("official dealer's website", "website đại lý chính hãng")
+      : tr("manufacturer's page", "trang của hãng");
 
 const unit = (u: string, digits = 0) => (v: number | null) => (v === null || v === undefined ? "—" : `${formatNumber(v, digits)} ${u}`.trim());
 
-const SPECS: { label: string; key: string; format: (v: any) => string }[] = [
-  { label: "Dung tích", key: "displacement_cc", format: unit("cc") },
-  { label: "Số xi-lanh", key: "cylinders", format: unit("") },
-  { label: "Công suất", key: "horsepower_hp", format: unit("HP", 1) },
-  { label: "Mô-men xoắn", key: "torque_nm", format: unit("Nm", 1) },
-  { label: "Khối lượng", key: "weight_kg", format: unit("kg") },
-  { label: "Chiều cao yên", key: "seat_height_mm", format: unit("mm") },
-  { label: "Bình xăng", key: "tank_liter", format: unit("lít", 1) },
-  { label: "Công suất / khối lượng", key: "power_to_weight", format: unit("HP/kg", 3) },
-  { label: "Giá trên mỗi cc", key: "price_per_cc", format: (v) => (v === null ? "—" : `${formatNumber(v / 1e6, 3)} tr/cc`) },
+// a function so the labels follow the site language
+const SPECS = (): { label: string; key: string; format: (v: any) => string }[] => [
+  { label: tr("Displacement", "Dung tích"), key: "displacement_cc", format: unit("cc") },
+  { label: tr("Cylinders", "Số xi-lanh"), key: "cylinders", format: unit("") },
+  { label: tr("Power", "Công suất"), key: "horsepower_hp", format: unit("HP", 1) },
+  { label: tr("Torque", "Mô-men xoắn"), key: "torque_nm", format: unit("Nm", 1) },
+  { label: tr("Weight", "Khối lượng"), key: "weight_kg", format: unit("kg") },
+  { label: tr("Seat height", "Chiều cao yên"), key: "seat_height_mm", format: unit("mm") },
+  { label: tr("Fuel tank", "Bình xăng"), key: "tank_liter", format: unit(tr("litres", "lít"), 1) },
+  { label: tr("Power-to-weight", "Công suất / khối lượng"), key: "power_to_weight", format: unit("HP/kg", 3) },
+  {
+    label: tr("Price per cc", "Giá trên mỗi cc"),
+    key: "price_per_cc",
+    format: (v) => (v === null ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("m/cc", "tr/cc")}`),
+  },
 ];
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
@@ -63,12 +73,14 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 function PriceHistory({ points }: { points: PricePoint[] }) {
   const priced = points.filter((p) => p.price_vnd !== null);
-  if (points.length === 0) return <p className="text-sm text-on-surface-variant">Chưa có lịch sử giá cho mẫu này.</p>;
+  if (points.length === 0) return <p className="text-sm text-on-surface-variant">{tr("No price history for this model yet.", "Chưa có lịch sử giá cho mẫu này.")}</p>;
   if (priced.length === 0) {
     return (
       <p className="text-sm text-on-surface-variant">
-        {points.length} lần ghi nhận từ {formatDate(points[0].observed_at)} đến {formatDate(points[points.length - 1].observed_at)}; nhà
-        phân phối chưa công bố giá (Liên hệ).
+        {tr(
+          `${points.length} observation${points.length === 1 ? "" : "s"} from ${formatDate(points[0].observed_at)} to ${formatDate(points[points.length - 1].observed_at)}; the distributor has not published a price (${onRequestLabel()}).`,
+          `${points.length} lần ghi nhận từ ${formatDate(points[0].observed_at)} đến ${formatDate(points[points.length - 1].observed_at)}; nhà phân phối chưa công bố giá (${onRequestLabel()}).`
+        )}
       </p>
     );
   }
@@ -87,11 +99,16 @@ function PriceHistory({ points }: { points: PricePoint[] }) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-on-surface-variant">
-        {priced.length} lần ghi nhận giá, {formatDate(priced[0].observed_at)} → {formatDate(priced[priced.length - 1].observed_at)}.{" "}
-        {changes.length === 0 ? "Giá niêm yết không đổi trong cả kỳ." : `Giá thay đổi ${changes.length} lần.`}
+        {tr(
+          `${priced.length} price observation${priced.length === 1 ? "" : "s"}, ${formatDate(priced[0].observed_at)} → ${formatDate(priced[priced.length - 1].observed_at)}.`,
+          `${priced.length} lần ghi nhận giá, ${formatDate(priced[0].observed_at)} → ${formatDate(priced[priced.length - 1].observed_at)}.`
+        )}{" "}
+        {changes.length === 0
+          ? tr("The listed price did not change over the period.", "Giá niêm yết không đổi trong cả kỳ.")
+          : tr(`The price changed ${changes.length} time${changes.length > 1 ? "s" : ""}.`, `Giá thay đổi ${changes.length} lần.`)}
       </p>
       <div>
-        <div className="label mb-1">triệu đồng</div>
+        <div className="label mb-1">{tr("VND million", "triệu đồng")}</div>
         <div className="h-56">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
@@ -106,7 +123,7 @@ function PriceHistory({ points }: { points: PricePoint[] }) {
                 axisLine={false}
               />
               <Tooltip
-                formatter={(v: number) => [`${formatNumber(v, 1)} triệu`, "Giá niêm yết"]}
+                formatter={(v: number) => [formatMillions(v, 1), tr("Listed price", "Giá niêm yết")]}
                 contentStyle={{ borderRadius: 6, border: "1px solid #E2DED5", fontSize: 13 }}
               />
               <Line type="stepAfter" dataKey="price" stroke="#A63A1F" strokeWidth={2} dot={{ r: 2.5, fill: "#A63A1F" }} isAnimationActive={false} />
@@ -118,10 +135,10 @@ function PriceHistory({ points }: { points: PricePoint[] }) {
         <table className="w-full text-sm num border-y border-surface-border">
           <thead className="bg-surface text-left">
             <tr>
-              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant">Ngày</th>
-              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">Giá cũ</th>
-              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">Giá mới</th>
-              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">Thay đổi</th>
+              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant">{tr("Date", "Ngày")}</th>
+              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">{tr("Old price", "Giá cũ")}</th>
+              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">{tr("New price", "Giá mới")}</th>
+              <th className="py-2 px-3 text-xs font-medium text-on-surface-variant text-right">{tr("Change", "Thay đổi")}</th>
             </tr>
           </thead>
           <tbody>
@@ -175,7 +192,7 @@ export default function BikeDetailView() {
   const byKey = React.useMemo(() => new Map(all.map((b) => [b.model_key, b])), [all]);
   const bike = byKey.get(modelKey);
   const name = bike ? fullName(bike.brand_label, bike.model_name) : null;
-  usePageTitle(name ?? (status === "ready" ? "Không tìm thấy xe" : null));
+  usePageTitle(name ?? (status === "ready" ? tr("Bike not found", "Không tìm thấy xe") : null));
 
   // closest listed prices in the same segment, among models on sale
   const similar = React.useMemo(() => {
@@ -193,7 +210,7 @@ export default function BikeDetailView() {
   if (status === "loading") {
     return (
       <div className="pt-24 pb-16 flex items-center justify-center gap-3 text-on-surface-variant">
-        <Loader2 size={20} className="animate-spin" /> Đang tải thông tin xe…
+        <Loader2 size={20} className="animate-spin" /> {tr("Loading bike details…", "Đang tải thông tin xe…")}
       </div>
     );
   }
@@ -201,7 +218,7 @@ export default function BikeDetailView() {
     return (
       <div className="pt-16 px-4 max-w-2xl mx-auto">
         <div className="flex items-center gap-3 text-danger-zone border border-danger-zone/30 bg-danger-zone/5 rounded-md p-5">
-          <AlertTriangle size={20} /> Không tải được dữ liệu: {error}
+          <AlertTriangle size={20} /> {tr("Could not load the data:", "Không tải được dữ liệu:")} {error}
         </div>
       </div>
     );
@@ -209,11 +226,14 @@ export default function BikeDetailView() {
   if (!bike) {
     return (
       <div className="pt-24 pb-16 px-4 text-center flex flex-col items-center gap-4">
-        <h1 className="font-serif text-3xl font-semibold text-primary">Không tìm thấy mẫu xe</h1>
+        <h1 className="font-serif text-3xl font-semibold text-primary">{tr("Bike not found", "Không tìm thấy mẫu xe")}</h1>
         <p className="text-on-surface-variant max-w-md">
-          Mẫu xe này không có trong danh mục xe phân khối lớn (≥200cc) đang theo dõi.
+          {tr(
+            "This model is not in the tracked big-bike (≥200cc) catalogue.",
+            "Mẫu xe này không có trong danh mục xe phân khối lớn (≥200cc) đang theo dõi."
+          )}
         </p>
-        <Link to="/catalog" className="text-sm text-accent hover:underline underline-offset-4">Về danh mục xe</Link>
+        <Link to="/catalog" className="text-sm text-accent hover:underline underline-offset-4">{tr("Back to the catalogue", "Về danh mục xe")}</Link>
       </div>
     );
   }
@@ -221,12 +241,14 @@ export default function BikeDetailView() {
   const flag = valueFlag(bike.price_value_flag);
   const tier = TIERS.find((t) => t.value === bike.price_tier);
   const successor = bike.superseded_by ? byKey.get(bike.superseded_by) : null;
+  // older models this one replaces (their superseded_by points here)
+  const predecessors = all.filter((b) => b.superseded_by === bike.model_key);
   const priceUrl = bike.price_vnd_url || bike.source_url_crawl;
 
   return (
     <div className="pt-8 px-4 md:px-8 max-w-[1280px] mx-auto w-full">
       <nav className="text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
-        <Link to="/catalog" className="hover:text-primary">Danh mục</Link>
+        <Link to="/catalog" className="hover:text-primary">{tr("Catalogue", "Danh mục")}</Link>
         <span className="mx-2">/</span>
         <Link to={`/catalog?brand=${bike.brand}`} className="hover:text-primary">{bike.brand_label}</Link>
       </nav>
@@ -236,41 +258,63 @@ export default function BikeDetailView() {
         <div className="lg:col-span-8">
           <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{name}</h1>
           <p className="text-on-surface-variant mt-2">
-            {[styleLabel(bike), tier && `tầng ${tier.label}`, bike.displacement_cc && `${formatNumber(bike.displacement_cc, 0)} cc`]
+            {[
+              bike.model_year && tr(`Model year ${bike.model_year}`, `Đời ${bike.model_year}`),
+              styleLabel(bike),
+              tier && tr(`${tier.label} tier`, `tầng ${tier.label}`),
+              bike.displacement_cc && `${formatNumber(bike.displacement_cc, 0)} cc`,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </p>
-          {bike.model_status === "discontinued" && (
+          {(bike.model_status === "discontinued" || bike.is_superseded) && (
             <p className="text-sm text-warn mt-3">
-              Đã ngừng sản xuất
+              {bike.model_status === "discontinued"
+                ? tr("Discontinued", "Đã ngừng sản xuất")
+                : tr("Older version, still listed by the distributor", "Đời cũ, nhà phân phối vẫn còn bán")}
               {successor ? (
                 <>
-                  {" "}— mẫu thay thế:{" "}
+                  {" "}— {tr("replaced by", "mẫu thay thế")}:{" "}
                   <Link to={`/bike/${successor.model_key}`} className="text-accent hover:underline underline-offset-4">
                     {fullName(successor.brand_label, successor.model_name)}
+                    {successor.model_year ? ` ${successor.model_year}` : ""}
                   </Link>
                 </>
               ) : (
-                "; chưa có mẫu thay thế trong danh mục."
+                tr("; no successor in the catalogue yet.", "; chưa có mẫu thay thế trong danh mục.")
               )}
+            </p>
+          )}
+          {predecessors.length > 0 && (
+            <p className="text-sm text-on-surface-variant mt-3">
+              {tr("Replaces", "Thay thế cho")}:{" "}
+              {predecessors.map((p, i) => (
+                <React.Fragment key={p.model_key}>
+                  {i > 0 && ", "}
+                  <Link to={`/bike/${p.model_key}`} className="text-accent hover:underline underline-offset-4">
+                    {fullName(p.brand_label, p.model_name)}
+                    {p.model_year ? ` ${p.model_year}` : ""}
+                  </Link>
+                </React.Fragment>
+              ))}
             </p>
           )}
         </div>
         <div className="lg:col-span-4 lg:text-right">
-          <div className="label">Giá niêm yết</div>
+          <div className="label">{tr("Listed price", "Giá niêm yết")}</div>
           <div className="text-3xl font-semibold num text-primary mt-1">{formatPrice(bike.price_vnd, { status: bike.price_status })}</div>
           {priceUrl && (
             <a href={priceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent mt-1">
-              Nguồn: {PRICE_SOURCE_LABEL[bike.price_vnd_source] ?? "trang của hãng"} <ExternalLink size={11} />
+              {tr("Source", "Nguồn")}: {priceSourceLabel(bike.price_vnd_source)} <ExternalLink size={11} />
             </a>
           )}
           <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2 mt-4 text-sm">
-            <Link to={`/compare?bikes=${bike.model_key}`} className="text-accent hover:underline underline-offset-4">So sánh với xe khác</Link>
+            <Link to={`/compare?bikes=${bike.model_key}`} className="text-accent hover:underline underline-offset-4">{tr("Compare with other bikes", "So sánh với xe khác")}</Link>
             <Link
-              to={`/consultant?q=${encodeURIComponent(`${name} có hợp với tôi không?`)}`}
+              to={`/consultant?q=${encodeURIComponent(tr(`Is the ${name} right for me?`, `${name} có hợp với tôi không?`))}`}
               className="text-accent hover:underline underline-offset-4"
             >
-              Hỏi tư vấn về xe này
+              {tr("Ask the advisor about this bike", "Hỏi tư vấn về xe này")}
             </Link>
           </div>
         </div>
@@ -279,25 +323,30 @@ export default function BikeDetailView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
         {/* Specs */}
         <section className="lg:col-span-5">
-          <h2 className="font-serif text-xl font-semibold text-primary mb-3">Thông số</h2>
+          <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Specifications", "Thông số")}</h2>
           <dl>
-            {SPECS.map((s) => (
+            {SPECS().map((s) => (
               <Fact key={s.key} label={s.label}>{s.format(bike[s.key])}</Fact>
             ))}
           </dl>
           {bike.spec_is_foreign && (
-            <p className="text-xs text-on-surface-variant mt-3">Thông số lấy theo tài liệu thị trường nước ngoài; giá là giá niêm yết tại Việt Nam.</p>
+            <p className="text-xs text-on-surface-variant mt-3">
+              {tr(
+                "Specifications come from foreign-market documents; the price is the listed price in Vietnam.",
+                "Thông số lấy theo tài liệu thị trường nước ngoài; giá là giá niêm yết tại Việt Nam."
+              )}
+            </p>
           )}
         </section>
 
         {/* Market position */}
         <section className="lg:col-span-7 space-y-8">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-primary mb-3">Định vị thị trường</h2>
+            <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Market position", "Định vị thị trường")}</h2>
             <dl>
-              <Fact label="Tầng giá–hiệu năng">{tier ? `${tier.label} (${tier.note})` : "—"}</Fact>
-              <Fact label="Giá ước tính từ thông số">{formatPrice(bike.price_predicted_vnd ? Number(bike.price_predicted_vnd) : null, { status: "" })}</Fact>
-              <Fact label="Giá niêm yết so với ước tính">
+              <Fact label={tr("Price–performance tier", "Tầng giá–hiệu năng")}>{tier ? `${tier.label} (${tier.note})` : "—"}</Fact>
+              <Fact label={tr("Price estimated from specs", "Giá ước tính từ thông số")}>{formatPrice(bike.price_predicted_vnd ? Number(bike.price_predicted_vnd) : null, { status: "" })}</Fact>
+              <Fact label={tr("Listed price vs estimate", "Giá niêm yết so với ước tính")}>
                 {flag ? (
                   <span className={flag.text}>
                     {flag.label} ({formatPct(bike.price_residual_pct)})
@@ -308,13 +357,15 @@ export default function BikeDetailView() {
               </Fact>
             </dl>
             <p className="text-xs text-on-surface-variant mt-3">
-              Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ 98 triệu), không tính thương hiệu hay trang bị —
-              dùng để so sánh tương đối, không phải để định giá một chiếc xe.
+              {tr(
+                `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(98)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
+                `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(98)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
+              )}
             </p>
           </div>
 
           <div>
-            <h2 className="font-serif text-xl font-semibold text-primary mb-3">Lịch sử giá</h2>
+            <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Price history", "Lịch sử giá")}</h2>
             <PriceHistory points={history} />
           </div>
         </section>
@@ -322,8 +373,8 @@ export default function BikeDetailView() {
 
       {similar.length > 0 && (
         <section className="pt-12">
-          <h2 className="font-serif text-xl font-semibold text-primary mb-1">Cùng phân khúc, giá gần nhất</h2>
-          <p className="text-sm text-on-surface-variant mb-3">{segmentLabel(bike.segment)}, đang bán.</p>
+          <h2 className="font-serif text-xl font-semibold text-primary mb-1">{tr("Same segment, closest price", "Cùng phân khúc, giá gần nhất")}</h2>
+          <p className="text-sm text-on-surface-variant mb-3">{segmentLabel(bike.segment)}, {tr("on sale", "đang bán")}.</p>
           <div className="overflow-x-auto border-y border-surface-border">
             <table className="w-full min-w-[560px] text-sm num">
               <tbody>
@@ -340,7 +391,7 @@ export default function BikeDetailView() {
                     <td className="py-2.5 px-3 text-right font-semibold">{formatPrice(b.price_vnd, { short: true })}</td>
                     <td className="py-2.5 px-3 text-right">
                       <Link to={`/compare?bikes=${bike.model_key},${b.model_key}`} className="text-accent hover:underline underline-offset-4">
-                        So sánh
+                        {tr("Compare", "So sánh")}
                       </Link>
                     </td>
                   </tr>
@@ -351,7 +402,7 @@ export default function BikeDetailView() {
         </section>
       )}
 
-      <p className="text-xs text-on-surface-variant mt-8">{PRICE_NOTE}</p>
+      <p className="text-xs text-on-surface-variant mt-8">{priceNote()}</p>
     </div>
   );
 }
