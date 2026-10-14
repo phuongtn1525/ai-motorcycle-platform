@@ -24,7 +24,6 @@ debugpy==1.8.20
 decorator==5.2.1
 defusedxml==0.7.1
 deprecation==2.1.0
-dnspython==2.8.0
 durationpy==0.10
 executing==2.2.1
 fastapi==0.136.1
@@ -88,7 +87,6 @@ matplotlib-inline==0.2.2
 mdurl==0.1.2
 mistune==3.2.1
 mmh3==5.2.1
-motor==3.7.1
 multidict==6.7.1
 nbclient==0.10.4
 nbconvert==7.17.1
@@ -130,7 +128,6 @@ pydantic-settings==2.14.1
 pydantic_core==2.46.4
 Pygments==2.20.0
 PyJWT==2.13.0
-pymongo==4.17.0
 pyparsing==3.3.2
 pypdf==6.20.0
 PyPika==0.51.1
