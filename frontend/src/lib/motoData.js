@@ -47,11 +47,11 @@ export const segmentColor = (s) => SEG_MAP[s]?.color ?? '#A39E92';
 
 /** `value` is the exact price_band string stored in the DB — do not invent other strings */
 export const PRICE_BANDS = [
-  { value: '<200tr', get label() { return tr('Under 200m', 'Dưới 200tr'); } },
-  { value: '200-400tr', get label() { return tr('200 – 400m', '200 – 400tr'); } },
-  { value: '400-700tr', get label() { return tr('400 – 700m', '400 – 700tr'); } },
-  { value: '700tr-1.2ty', get label() { return tr('700m – 1.2bn', '700tr – 1,2 tỷ'); } },
-  { value: '>1.2ty', get label() { return tr('Over 1.2bn', 'Trên 1,2 tỷ'); } },
+  { value: '<200tr', get label() { return tr('Under 200 Mil', 'Dưới 200tr'); } },
+  { value: '200-400tr', get label() { return tr('200 – 400 Mil', '200 – 400tr'); } },
+  { value: '400-700tr', get label() { return tr('400 – 700 Mil', '400 – 700tr'); } },
+  { value: '700tr-1.2ty', get label() { return tr('700 Mil – 1.2 Bil', '700tr – 1,2 tỷ'); } },
+  { value: '>1.2ty', get label() { return tr('Over 1.2 Bil', 'Trên 1,2 tỷ'); } },
 ];
 
 /** raw category -> display label (category is finer than segment) */
@@ -166,7 +166,7 @@ export const formatPct = (v, digits = 0) =>
 export const onRequestLabel = () => tr('On request', 'Liên hệ');
 
 /**
- * Listed price for display. English: "VND 599.9m" / "VND 1.34bn"; `short` drops "VND" (tables,
+ * Listed price for display. English: "VND 599.9 Mil" / "VND 1.34 Bil"; `short` drops "VND" (tables,
  * dense lists). Vietnamese: "599,9 triệu" / "1,34 tỷ"; `short` uses "tr".
  * null -> "On request" only when the distributor answered "on request"; otherwise "—".
  */
@@ -175,10 +175,10 @@ export function formatPrice(vnd, { short = false, digits = 1, status = 'on_reque
   const vi = tr(false, true);
   if (vnd >= 1e9) {
     const bn = formatNumber(vnd / 1e9, 2);
-    return vi ? `${bn} tỷ` : short ? `${bn}bn` : `VND ${bn}bn`;
+    return vi ? `${bn} tỷ` : short ? `${bn} Bil` : `VND ${bn} Bil`;
   }
   const m = formatPriceTrieu(vnd, digits);
-  return vi ? `${m} ${short ? 'tr' : 'triệu'}` : short ? `${m}m` : `VND ${m}m`;
+  return vi ? `${m} ${short ? 'tr' : 'triệu'}` : short ? `${m} Mil` : `VND ${m} Mil`;
 }
 
 /** a number of millions with its unit: "1,340 million" / "1.340 triệu" (charts, captions) */

@@ -163,7 +163,7 @@ class LanguageTests(unittest.TestCase):
         self.assertNotIn("BRITISH", vi)
         self.assertIn("BRITISH ENGLISH", en)
         self.assertNotIn("VIETNAMESE", en)
-        self.assertIn("VND 1.27bn", en)
+        self.assertIn("VND 1.27 Bil", en)
         for prompt in (vi, en):
             self.assertNotIn("{", prompt)  # every placeholder filled
 

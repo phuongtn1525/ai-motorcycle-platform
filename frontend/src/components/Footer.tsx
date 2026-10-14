@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="flex flex-col gap-2.5">
           <h4 className="text-sm font-semibold text-primary mb-1">{tr("Analysis", "Phân tích")}</h4>
           <Link to="/market" className={linkClass}>{tr("Market", "Thị trường")}</Link>
-          <Link to="/consultant" className={linkClass}>{tr("Bike advisor", "Tư vấn chọn xe")}</Link>
+          <Link to="/consultant" className={linkClass}>{tr("AI Consultant", "Tư vấn chọn xe")}</Link>
         </div>
 
         <div className="flex flex-col gap-2.5">

@@ -8,7 +8,7 @@ const navItems = () => [
   { name: tr("Catalogue", "Danh mục"), path: "/catalog", also: "/bike/" },
   { name: tr("Compare", "So sánh"), path: "/compare" },
   { name: tr("Market", "Thị trường"), path: "/market" },
-  { name: tr("Bike advisor", "Tư vấn chọn xe"), path: "/consultant" },
+  { name: tr("AI Consultant", "Tư vấn chọn xe"), path: "/consultant" },
 ];
 
 function SearchBox({ className, onSubmit, query, setQuery }: {

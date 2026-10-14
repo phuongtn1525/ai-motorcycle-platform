@@ -324,7 +324,7 @@ export default function MarketView() {
             </Link>{" "}
             {tr("or ask the", "hoặc hỏi")}{" "}
             <Link to="/consultant" className="text-accent hover:underline underline-offset-4">
-              {tr("Bike advisor", "Tư vấn chọn xe")}
+              {tr("AI Consultant", "Tư vấn chọn xe")}
             </Link>
             .
           </p>

@@ -124,7 +124,7 @@ export default function HomeView() {
           </form>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <Link to="/catalog" className="text-accent hover:underline underline-offset-4">{tr("Browse the full catalogue", "Xem toàn bộ danh mục")}</Link>
-            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">{tr("Not sure which bike? Ask the advisor", "Chưa biết chọn xe nào? Nhờ tư vấn")}</Link>
+            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">{tr("Not sure which bike? Ask the AI consultant", "Chưa biết chọn xe nào? Nhờ tư vấn")}</Link>
           </div>
         </div>
 
@@ -250,7 +250,7 @@ export default function HomeView() {
             },
             {
               to: "/consultant",
-              title: tr("Bike advisor", "Tư vấn chọn xe"),
+              title: tr("AI Consultant", "Tư vấn chọn xe"),
               text: tr(
                 "Describe your budget, riding and experience. The system filters the catalogue on those criteria and explains each suggestion; prices and specs come from the database.",
                 "Mô tả ngân sách, mục đích và kinh nghiệm. Hệ thống lọc danh mục theo tiêu chí rồi giải thích từng gợi ý; giá và thông số lấy từ cơ sở dữ liệu."

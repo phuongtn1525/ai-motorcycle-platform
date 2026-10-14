@@ -59,7 +59,7 @@ const SPECS = (): { label: string; key: string; format: (v: any) => string }[] =
   {
     label: tr("Price per cc", "Giá trên mỗi cc"),
     key: "price_per_cc",
-    format: (v) => (v === null ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("m/cc", "tr/cc")}`),
+    format: (v) => (v === null ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("Mil/cc", "tr/cc")}`),
   },
 ];
 
@@ -353,7 +353,7 @@ export default function BikeDetailView() {
               to={`/consultant?q=${encodeURIComponent(tr(`Is the ${name} right for me?`, `${name} có hợp với tôi không?`))}`}
               className="text-accent hover:underline underline-offset-4"
             >
-              {tr("Ask the advisor about this bike", "Hỏi tư vấn về xe này")}
+              {tr("Ask the AI consultant about this bike", "Hỏi tư vấn về xe này")}
             </Link>
           </div>
         </div>

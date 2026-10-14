@@ -79,7 +79,7 @@ _LANG = {
     },
     "en": {
         "language": "BRITISH ENGLISH (UK spelling)",
-        "price_style": 'Write them in British English style, e.g. "VND 289m", "VND 1.27bn".',
+        "price_style": 'Write them in British English style, e.g. "VND 289 Mil", "VND 1.27 Bil".',
         "on_request": '"Price on request"',
     },
 }

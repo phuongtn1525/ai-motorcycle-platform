@@ -14,7 +14,7 @@ const COLUMNS = () => [
   { key: 'horsepower_hp', label: tr('Power', 'Công suất'), unit: 'HP', numeric: true, align: 'r' },
   { key: 'torque_nm', label: tr('Torque', 'Mô-men'), unit: 'Nm', numeric: true, align: 'r' },
   { key: 'weight_kg', label: tr('Weight', 'Khối lượng'), unit: 'kg', numeric: true, align: 'r' },
-  { key: 'price_vnd', label: tr('Price', 'Giá'), unit: tr('VND m', 'triệu đồng'), numeric: true, align: 'r' },
+  { key: 'price_vnd', label: tr('Price', 'Giá'), unit: tr('VND Mil', 'triệu đồng'), numeric: true, align: 'r' },
 ];
 
 function SortIcon({ state }) {
@@ -36,7 +36,7 @@ function PriceCell({ row }) {
   return (
     <span className="font-semibold tabular-nums">
       {formatPriceTrieu(row.price_vnd)}
-      <span className="text-on-surface-variant font-normal ml-1 text-xs">{tr('m', 'tr')}</span>
+      <span className="text-on-surface-variant font-normal ml-1 text-xs">{tr('Mil', 'tr')}</span>
     </span>
   );
 }

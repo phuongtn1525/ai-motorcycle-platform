@@ -78,7 +78,7 @@ const SECTIONS = (): { title: string; rows: Row[] }[] => [
       {
         label: tr("Price per cc", "Giá trên mỗi cc"),
         value: (b) => b.price_per_cc,
-        format: (v) => (v === null || v === undefined ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("m/cc", "tr/cc")}`),
+        format: (v) => (v === null || v === undefined ? "—" : `${formatNumber(v / 1e6, 3)} ${tr("Mil/cc", "tr/cc")}`),
         best: "min",
       },
     ],

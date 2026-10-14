@@ -156,7 +156,7 @@ function RecommendationRow({ rec, rank }: { rec: Recommendation; rank: number })
 }
 
 export default function ConsultantView() {
-  usePageTitle(tr("Bike advisor", "Tư vấn chọn xe"));
+  usePageTitle(tr("AI Consultant", "Tư vấn chọn xe"));
   const [messages, setMessages] = React.useState<Message[]>(loadMessages);
   const [input, setInput] = React.useState("");
   const [params, setParams] = useSearchParams();
@@ -235,7 +235,7 @@ export default function ConsultantView() {
         {
           role: "assistant",
           isError: true,
-          content: `${tr("Could not reach the advisor service.", "Không kết nối được với dịch vụ tư vấn.")} ${detail}`.trim(),
+          content: `${tr("Could not reach the AI consultant service.", "Không kết nối được với dịch vụ tư vấn.")} ${detail}`.trim(),
         },
       ]);
     } finally {
@@ -246,7 +246,7 @@ export default function ConsultantView() {
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("Bike advisor", "Tư vấn chọn xe")}</h1>
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("AI Consultant", "Tư vấn chọn xe")}</h1>
         <p className="text-on-surface-variant max-w-2xl">
           {tr(
             "Suggestions come only from the official big-bike catalogue; the prices and specifications shown are taken directly from the database.",
