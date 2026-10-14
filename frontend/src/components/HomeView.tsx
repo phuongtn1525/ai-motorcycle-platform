@@ -11,8 +11,8 @@ type AiStatus = "checking" | "online" | "offline";
 
 const price = (vnd: number | null) => formatPrice(vnd, { short: true, digits: 0, status: "" });
 
-const th = "py-2.5 px-3 text-xs font-medium text-on-surface-variant";
-const td = "py-3 px-3";
+const th = "py-2.5 px-2 sm:px-3 text-xs font-medium text-on-surface-variant";
+const td = "py-3 px-2 sm:px-3";
 
 function SectionHead({ title, note, link }: { title: string; note?: string; link?: { to: string; label: string } }) {
   return (
@@ -149,8 +149,9 @@ export default function HomeView() {
             )}
             link={{ to: "/market", label: tr("Market analysis", "Phân tích thị trường") }}
           />
-          <div className="overflow-x-auto border-y border-surface-border">
-            <table className="w-full min-w-[560px] text-sm">
+          {/* five short columns: fits a phone without sideways scroll (the segment name may wrap) */}
+          <div className="border-y border-surface-border">
+            <table className="w-full text-sm">
               <thead className="bg-surface text-left">
                 <tr>
                   <th className={th}>{tr("Segment", "Phân khúc")}</th>
@@ -165,9 +166,9 @@ export default function HomeView() {
                   <tr key={r.value} className="border-t border-surface-border">
                     <td className={`${td} font-medium`}>{r.label}</td>
                     <td className={`${td} text-right text-on-surface-variant`}>{r.n}</td>
-                    <td className={`${td} text-right`}>{price(r.min)}</td>
-                    <td className={`${td} text-right font-semibold`}>{price(r.med)}</td>
-                    <td className={`${td} text-right`}>{price(r.max)}</td>
+                    <td className={`${td} text-right whitespace-nowrap`}>{price(r.min)}</td>
+                    <td className={`${td} text-right font-semibold whitespace-nowrap`}>{price(r.med)}</td>
+                    <td className={`${td} text-right whitespace-nowrap`}>{price(r.max)}</td>
                   </tr>
                 ))}
               </tbody>

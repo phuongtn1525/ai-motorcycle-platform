@@ -178,7 +178,8 @@ export default function ComparisonView() {
   const setSelected = (keys: string[]) => setParams(keys.length ? { bikes: keys.join(",") } : {}, { replace: true });
 
   const cols = selected.length + (selected.length < MAX_BIKES ? 1 : 0);
-  const gridStyle = { gridTemplateColumns: `minmax(140px, 1fr) repeat(${Math.max(cols, 1)}, minmax(180px, 1.2fr))` };
+  // 130 + 3 × 170 + three 16 px gaps = 688 px: three bikes fit the 704 px content box of a 768 px tablet
+  const gridStyle = { gridTemplateColumns: `minmax(130px, 1fr) repeat(${Math.max(cols, 1)}, minmax(170px, 1.2fr))` };
 
   const bestIndex = (row: Row): Set<number> => {
     if (!row.best || selected.length < 2) return new Set();
@@ -212,9 +213,15 @@ export default function ComparisonView() {
         </div>
       )}
 
+      {status === "ready" && selected.length >= 2 && (
+        <p className="md:hidden text-xs text-on-surface-variant mb-2">
+          {tr("Scroll sideways to see every bike; the row labels stay in place.", "Kéo ngang để xem đủ các xe; cột nhãn đứng yên.")}
+        </p>
+      )}
       {status === "ready" && (
         <div className="overflow-x-auto">
-          <div className="min-w-[720px]">
+          {/* the grid's own minimum width (see gridStyle); keeps the empty state at a readable width too */}
+          <div className="min-w-[688px]">
             {/* Bike headers (not sticky: inside the overflow-x box a sticky header only shifts down and covers the first heading) */}
             <div className="grid gap-4 mb-8 pb-4 border-b border-surface-border" style={gridStyle}>
               <div />
@@ -276,10 +283,12 @@ export default function ComparisonView() {
                         return (
                           <div
                             key={row.label}
-                            className={cn("grid gap-4 border-t border-surface-border first:border-t-0 hover:bg-surface transition-colors", rIdx % 2 === 1 ? "bg-surface/50" : "bg-white")}
+                            className={cn("grid gap-4 border-t border-surface-border first:border-t-0 hover:bg-surface transition-colors", rIdx % 2 === 1 ? "bg-surface" : "bg-white")}
                             style={gridStyle}
                           >
-                            <div className="px-4 py-3 text-sm text-on-surface-variant flex items-center">
+                            {/* sticky so the label stays visible while the bike columns scroll sideways on a phone;
+                                the background is inherited from the row, which is why the zebra colour is solid */}
+                            <div className="px-4 py-3 text-sm text-on-surface-variant flex items-center sticky left-0 z-10 bg-inherit">
                               {row.label}
                             </div>
                             {selected.map((b, i) => {
@@ -304,17 +313,20 @@ export default function ComparisonView() {
                     </div>
                   </div>
                 ))}
-                <p className="text-xs text-on-surface-variant">
-                  {priceNote()}{" "}
-                  {tr(
-                    "“—” = no official data yet. Values in green are the best in their row (lowest for price, weight and seat height; highest for performance figures).",
-                    "“—” = chưa có dữ liệu chính thức. Giá trị màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng)."
-                  )}
-                </p>
               </div>
             )}
           </div>
         </div>
+      )}
+      {/* outside the sideways-scrolling box, so the note is never cut off on a phone */}
+      {status === "ready" && selected.length > 0 && (
+        <p className="text-xs text-on-surface-variant mt-6">
+          {priceNote()}{" "}
+          {tr(
+            "“—” = no official data yet. Values in green are the best in their row (lowest for price, weight and seat height; highest for performance figures).",
+            "“—” = chưa có dữ liệu chính thức. Giá trị màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng)."
+          )}
+        </p>
       )}
     </div>
   );
