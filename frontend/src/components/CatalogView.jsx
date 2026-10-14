@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Loader2 } from 'lucide-react';
+import { AlertTriangle, LayoutGrid, Loader2, Rows3 } from 'lucide-react';
 import { fetchCached } from '@/lib/supabase';
 import { brandLabel, normalizeRow, priceNote } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
 import FilterBar from './FilterBar';
-import DataTable from './DataTable';
+import DataTable, { COLUMNS } from './DataTable';
+import BikeGrid from './BikeGrid';
 import InsightPanel from './InsightPanel';
 
 const EMPTY_FILTERS = { segments: [], bands: [], brand: 'all', search: '' };
 const DEFAULT_SORT = { key: 'price_vnd', dir: 'asc' };
+const DEFAULT_VIEW = 'cards'; // 'cards' (one plate per bike) | 'table' (sortable columns)
 
-// Filters and sort live in the URL (?seg=naked,sport&band=..&brand=..&q=..&sort=price_vnd.desc)
+// Filters, sort and view live in the URL (?seg=naked,sport&band=..&brand=..&q=..&sort=price_vnd.desc&view=table)
 // so a filtered catalogue can be shared, bookmarked, and survives the back button.
 const list = (v) => (v ? v.split(',').filter(Boolean) : []);
 
@@ -26,17 +28,88 @@ function readParams(params) {
       search: params.get('q') ?? '',
     },
     sort: key ? { key, dir: dir === 'desc' ? 'desc' : 'asc' } : DEFAULT_SORT,
+    view: params.get('view') === 'table' ? 'table' : DEFAULT_VIEW,
   };
 }
 
-function writeParams(filters, sort) {
+function writeParams(filters, sort, view) {
   const out = {};
   if (filters.segments.length) out.seg = filters.segments.join(',');
   if (filters.bands.length) out.band = filters.bands.join(',');
   if (filters.brand !== 'all') out.brand = filters.brand;
   if (filters.search) out.q = filters.search;
   if (sort.key !== DEFAULT_SORT.key || sort.dir !== DEFAULT_SORT.dir) out.sort = `${sort.key}.${sort.dir}`;
+  if (view !== DEFAULT_VIEW) out.view = view;
   return out;
+}
+
+// sort choices offered in the card view (the table sorts by its column headers instead)
+const SORT_OPTIONS = () => [
+  { value: 'price_vnd.asc', label: tr('Price: low to high', 'Giá: thấp đến cao') },
+  { value: 'price_vnd.desc', label: tr('Price: high to low', 'Giá: cao đến thấp') },
+  { value: 'horsepower_hp.desc', label: tr('Power: high to low', 'Công suất: cao đến thấp') },
+  { value: 'displacement_cc.desc', label: tr('Displacement: large to small', 'Dung tích: lớn đến nhỏ') },
+  { value: 'weight_kg.asc', label: tr('Weight: light to heavy', 'Khối lượng: nhẹ đến nặng') },
+  { value: 'model_name.asc', label: tr('Name: A to Z', 'Tên: A đến Z') },
+];
+
+function SortSelect({ sort, onChange }) {
+  const value = `${sort.key}.${sort.dir}`;
+  const options = SORT_OPTIONS();
+  // a sort chosen in the table view (any column) stays in force here and is named as such
+  if (!options.some((o) => o.value === value)) {
+    const col = COLUMNS().find((c) => c.key === sort.key);
+    options.unshift({
+      value,
+      label: `${col?.label ?? sort.key} (${sort.dir === 'asc' ? tr('ascending', 'tăng dần') : tr('descending', 'giảm dần')})`,
+    });
+  }
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <span className="label">{tr('Sort by', 'Sắp xếp')}</span>
+      <select
+        value={value}
+        onChange={(e) => {
+          const [key, dir] = e.target.value.split('.');
+          onChange({ key, dir });
+        }}
+        className="h-9 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary outline-none focus:border-primary"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+/** Cards | Table switch, styled like the EN/VN switch in the header */
+function ViewSwitch({ view, onChange }) {
+  const options = [
+    { value: 'cards', label: tr('Cards', 'Thẻ'), Icon: LayoutGrid },
+    { value: 'table', label: tr('Table', 'Bảng'), Icon: Rows3 },
+  ];
+  return (
+    <div role="group" aria-label={tr('View', 'Kiểu hiển thị')} className="flex items-center h-9 rounded border border-surface-border overflow-hidden text-sm shrink-0">
+      {options.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={view === value}
+          onClick={() => onChange(value)}
+          className={
+            'inline-flex items-center gap-1.5 px-3 h-full transition-colors ' +
+            (view === value ? 'bg-primary text-white' : 'bg-white text-on-surface-variant hover:text-primary')
+          }
+        >
+          <Icon size={15} aria-hidden="true" />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export default function CatalogView() {
@@ -47,9 +120,10 @@ export default function CatalogView() {
   usePageTitle(tr('Bike catalogue', 'Danh mục xe'));
   // ?q= also comes from the header search box
   const [searchParams, setSearchParams] = useSearchParams();
-  const { filters, sort } = useMemo(() => readParams(searchParams), [searchParams]);
-  const setFilters = (f) => setSearchParams(writeParams(f, sort), { replace: true });
-  const setSort = (s) => setSearchParams(writeParams(filters, s), { replace: true });
+  const { filters, sort, view } = useMemo(() => readParams(searchParams), [searchParams]);
+  const setFilters = (f) => setSearchParams(writeParams(f, sort, view), { replace: true });
+  const setSort = (s) => setSearchParams(writeParams(filters, s, view), { replace: true });
+  const setView = (v) => setSearchParams(writeParams(filters, sort, v), { replace: true });
 
   useEffect(() => {
     let cancelled = false;
@@ -156,7 +230,12 @@ export default function CatalogView() {
         total={rows.length}
       />
 
-      <DataTable rows={sorted} sort={sort} onSortChange={setSort} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {view === 'cards' ? <SortSelect sort={sort} onChange={setSort} /> : <span className="text-sm text-on-surface-variant">{tr('Click a column heading to sort.', 'Bấm tiêu đề cột để sắp xếp.')}</span>}
+        <ViewSwitch view={view} onChange={setView} />
+      </div>
+
+      {view === 'cards' ? <BikeGrid rows={sorted} /> : <DataTable rows={sorted} sort={sort} onSortChange={setSort} />}
 
       <section className="mt-8">
         <h2 className="font-serif text-2xl font-semibold text-primary mb-1">{tr('Charts', 'Biểu đồ')}</h2>

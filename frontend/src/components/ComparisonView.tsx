@@ -100,7 +100,7 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
     return (
       <button
         onClick={() => setOpen(true)}
-        className="w-full border border-dashed border-surface-dim rounded-md p-6 flex items-center justify-center gap-2 min-h-[120px] text-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors"
+        className="w-full aspect-[16/10] border border-dashed border-surface-dim rounded-sm p-6 flex items-center justify-center gap-2 text-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors"
       >
         <Plus size={16} /> {tr("Add a bike", "Thêm xe")}
       </button>
@@ -218,37 +218,39 @@ export default function ComparisonView() {
             {/* Bike headers (not sticky: inside the overflow-x box a sticky header only shifts down and covers the first heading) */}
             <div className="grid gap-4 mb-8 pb-4 border-b border-surface-border" style={gridStyle}>
               <div />
+              {/* one plate per bike: the framed image, then the name and price under it, no outer box */}
               {selected.map((b) => (
-                <div key={b.model_key} className="bg-white border border-surface-border rounded-md p-4 relative">
+                <div key={b.model_key} className="relative flex flex-col gap-3">
                   <button
                     onClick={() => setSelected(selectedKeys.filter((k) => k !== b.model_key))}
-                    className="absolute top-2 right-2 z-10 rounded-full bg-white/90 p-1 text-on-surface-variant hover:text-danger-zone transition-colors"
+                    className="absolute top-2 right-2 z-10 rounded-full bg-white/90 border border-surface-border p-1 text-on-surface-variant hover:text-danger-zone hover:border-danger-zone transition-colors"
                     aria-label={`${tr("Remove", "Bỏ")} ${b.model_name}`}
                   >
                     <X size={16} />
                   </button>
-                  <Link to={`/bike/${b.model_key}`} className="block mb-3" tabIndex={-1} aria-hidden="true">
+                  <Link to={`/bike/${b.model_key}`} className="block" tabIndex={-1} aria-hidden="true">
                     <BikeImage bike={b} size="card" />
                   </Link>
-                  <span className="label block mb-1">
-                    {b.brand_label}
-                  </span>
-                  <h3 className="text-base font-semibold text-primary leading-snug pr-5">
-                    <Link to={`/bike/${b.model_key}`} className="hover:text-accent hover:underline underline-offset-4">
-                      {b.model_name}
-                    </Link>
-                  </h3>
-                  <p className="text-lg font-semibold num mt-2">{formatPrice(b.price_vnd)}</p>
-                  {(b.price_vnd_url || b.source_url_crawl) && (
-                    <a
-                      href={b.price_vnd_url || b.source_url_crawl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent mt-1"
-                    >
-                      {tr("Price source", "Nguồn giá")} <ExternalLink size={11} />
-                    </a>
-                  )}
+                  <div className="flex flex-col gap-0.5">
+                    <span className="label">{b.brand_label}</span>
+                    <h3 className="text-base font-semibold text-primary leading-snug">
+                      <Link to={`/bike/${b.model_key}`} className="hover:text-accent hover:underline underline-offset-4">
+                        {b.model_name}
+                      </Link>
+                      {statusMarker(b) && <span className="ml-2 text-xs font-normal text-on-surface-variant whitespace-nowrap">{statusMarker(b)}</span>}
+                    </h3>
+                    <p className="text-lg font-semibold num mt-1">{formatPrice(b.price_vnd)}</p>
+                    {(b.price_vnd_url || b.source_url_crawl) && (
+                      <a
+                        href={b.price_vnd_url || b.source_url_crawl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent"
+                      >
+                        {tr("Price source", "Nguồn giá")} <ExternalLink size={11} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
               {selected.length < MAX_BIKES && (

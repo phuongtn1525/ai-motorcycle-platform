@@ -254,9 +254,11 @@ export default function BikeDetailView() {
         <Link to={`/catalog?brand=${bike.brand}`} className="hover:text-primary">{bike.brand_label}</Link>
       </nav>
 
-      {/* Title + price */}
-      <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-surface-border">
-        <div className="lg:col-span-8">
+      {/* The plate: image on the left, name, price and the spec sheet on the right, the way a
+          printed catalogue shows one model. On small screens the name comes first, then the
+          image, then the sheet (DOM order); on large screens the image spans both rows. */}
+      <header className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-10 gap-y-6 pb-10 border-b border-surface-border">
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{name}</h1>
           <p className="text-on-surface-variant mt-2">
             {[
@@ -301,15 +303,51 @@ export default function BikeDetailView() {
             </p>
           )}
         </div>
-        <div className="lg:col-span-4 lg:text-right">
-          <div className="label">{tr("Listed price", "Giá niêm yết")}</div>
-          <div className="text-3xl font-semibold num text-primary mt-1">{formatPrice(bike.price_vnd, { status: bike.price_status })}</div>
-          {priceUrl && (
-            <a href={priceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent mt-1">
-              {tr("Source", "Nguồn")}: {priceSourceLabel(bike.price_vnd_source)} <ExternalLink size={11} />
-            </a>
+        {/* Official product image (replaces the 3D viewer of the original brief) */}
+        <figure className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+          <BikeImage key={bike.model_key} bike={bike} size="hero" />
+          {bike.image_url && bike.image_source_url && (
+            <figcaption className="text-xs text-on-surface-variant mt-2">
+              {tr("Image", "Ảnh")}:{" "}
+              <a href={bike.image_source_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
+                {sourceHost(bike.image_source_url)} <ExternalLink size={11} />
+              </a>
+            </figcaption>
           )}
-          <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2 mt-4 text-sm">
+        </figure>
+
+        {/* Price and the spec sheet */}
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2 flex flex-col gap-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-surface-border pb-4">
+            <div>
+              <div className="label">{tr("Listed price", "Giá niêm yết")}</div>
+              <div className="text-3xl font-semibold num text-primary mt-0.5">{formatPrice(bike.price_vnd, { status: bike.price_status })}</div>
+            </div>
+            {priceUrl && (
+              <a href={priceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-on-surface-variant hover:text-accent">
+                {tr("Source", "Nguồn")}: {priceSourceLabel(bike.price_vnd_source)} <ExternalLink size={11} />
+              </a>
+            )}
+          </div>
+
+          <section>
+            <h2 className="sr-only">{tr("Specifications", "Thông số")}</h2>
+            <dl>
+              {SPECS().map((s) => (
+                <Fact key={s.key} label={s.label}>{s.format(bike[s.key])}</Fact>
+              ))}
+            </dl>
+            {bike.spec_is_foreign && (
+              <p className="text-xs text-on-surface-variant mt-3">
+                {tr(
+                  "Specifications come from foreign-market documents; the price is the listed price in Vietnam.",
+                  "Thông số lấy theo tài liệu thị trường nước ngoài; giá là giá niêm yết tại Việt Nam."
+                )}
+              </p>
+            )}
+          </section>
+
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <Link to={`/compare?bikes=${bike.model_key}`} className="text-accent hover:underline underline-offset-4">{tr("Compare with other bikes", "So sánh với xe khác")}</Link>
             <Link
               to={`/consultant?q=${encodeURIComponent(tr(`Is the ${name} right for me?`, `${name} có hợp với tôi không?`))}`}
@@ -321,67 +359,35 @@ export default function BikeDetailView() {
         </div>
       </header>
 
-      {/* Official product image (replaces the 3D viewer of the original brief) */}
-      <figure className="pt-8 lg:w-2/3">
-        <BikeImage key={bike.model_key} bike={bike} size="hero" />
-        {bike.image_url && bike.image_source_url && (
-          <figcaption className="text-xs text-on-surface-variant mt-2">
-            {tr("Image", "Ảnh")}:{" "}
-            <a href={bike.image_source_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
-              {sourceHost(bike.image_source_url)} <ExternalLink size={11} />
-            </a>
-          </figcaption>
-        )}
-      </figure>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
-        {/* Specs */}
+        {/* Market position */}
         <section className="lg:col-span-5">
-          <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Specifications", "Thông số")}</h2>
+          <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Market position", "Định vị thị trường")}</h2>
           <dl>
-            {SPECS().map((s) => (
-              <Fact key={s.key} label={s.label}>{s.format(bike[s.key])}</Fact>
-            ))}
-          </dl>
-          {bike.spec_is_foreign && (
-            <p className="text-xs text-on-surface-variant mt-3">
-              {tr(
-                "Specifications come from foreign-market documents; the price is the listed price in Vietnam.",
-                "Thông số lấy theo tài liệu thị trường nước ngoài; giá là giá niêm yết tại Việt Nam."
+            <Fact label={tr("Price–performance tier", "Tầng giá–hiệu năng")}>{tier ? `${tier.label} (${tier.note})` : "—"}</Fact>
+            <Fact label={tr("Price estimated from specs", "Giá ước tính từ thông số")}>{formatPrice(bike.price_predicted_vnd ? Number(bike.price_predicted_vnd) : null, { status: "" })}</Fact>
+            <Fact label={tr("Listed price vs estimate", "Giá niêm yết so với ước tính")}>
+              {flag ? (
+                <span className={flag.text}>
+                  {flag.label} ({formatPct(bike.price_residual_pct)})
+                </span>
+              ) : (
+                "—"
               )}
-            </p>
-          )}
+            </Fact>
+          </dl>
+          <p className="text-xs text-on-surface-variant mt-3">
+            {tr(
+              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(98)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
+              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(98)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
+            )}
+          </p>
         </section>
 
-        {/* Market position */}
-        <section className="lg:col-span-7 space-y-8">
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Market position", "Định vị thị trường")}</h2>
-            <dl>
-              <Fact label={tr("Price–performance tier", "Tầng giá–hiệu năng")}>{tier ? `${tier.label} (${tier.note})` : "—"}</Fact>
-              <Fact label={tr("Price estimated from specs", "Giá ước tính từ thông số")}>{formatPrice(bike.price_predicted_vnd ? Number(bike.price_predicted_vnd) : null, { status: "" })}</Fact>
-              <Fact label={tr("Listed price vs estimate", "Giá niêm yết so với ước tính")}>
-                {flag ? (
-                  <span className={flag.text}>
-                    {flag.label} ({formatPct(bike.price_residual_pct)})
-                  </span>
-                ) : (
-                  "—"
-                )}
-              </Fact>
-            </dl>
-            <p className="text-xs text-on-surface-variant mt-3">
-              {tr(
-                `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(98)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
-                `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(98)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
-              )}
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Price history", "Lịch sử giá")}</h2>
-            <PriceHistory points={history} />
-          </div>
+        {/* Price history */}
+        <section className="lg:col-span-7">
+          <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Price history", "Lịch sử giá")}</h2>
+          <PriceHistory points={history} />
         </section>
       </div>
 
