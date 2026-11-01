@@ -1,21 +1,21 @@
-ELARUS — PRICE–PERFORMANCE TIERS (K-Means, k = 4, silhouette 0.460)
+ELARUS — PRICE–PERFORMANCE TIERS (K-Means, k = 4, silhouette 0.461)
 
-Clustered 170 of 180 models on five standardised features; 10 models without a listed price have no tier.
+Clustered 178 of 212 models on five standardised features; 34 models without a listed price have no tier.
 
-Entry: 57 models (34%)
+Entry: 57 models (32%)
   median 189 M VND, 471 cc, 48 HP, 43 Nm, 189 kg
   brands: kawasaki 18, honda 14, yamaha 7
   segments: Naked 13, Adventure 11, Retro 11, Cruiser 10, Sport 10, Sport touring 2
 
-Mid: 63 models (37%)
-  median 460 M VND, 900 cc, 108 HP, 93 Nm, 216 kg
-  brands: triumph 19, yamaha 10, bmw 6
-  segments: Retro 17, Naked 15, Adventure 12, Sport touring 7, Cruiser 7, Sport 5
+Mid: 68 models (38%)
+  median 467 M VND, 900 cc, 109 HP, 93 Nm, 216 kg
+  brands: triumph 19, yamaha 11, ducati 10
+  segments: Naked 17, Retro 17, Adventure 13, Sport 7, Sport touring 7, Cruiser 7
 
-Premium: 31 models (18%)
-  median 779 M VND, 1,099 cc, 170 HP, 125 Nm, 212 kg
-  brands: bmw 7, ducati 5, triumph 5
-  segments: Naked 11, Sport 9, Adventure 9, Touring 1, Cruiser 1
+Premium: 34 models (19%)
+  median 849 M VND, 1,103 cc, 172 HP, 124 Nm, 213 kg
+  brands: ducati 9, bmw 7, triumph 5
+  segments: Naked 11, Sport 10, Adventure 10, Cruiser 2, Touring 1
 
 Flagship: 19 models (11%)
   median 1,020 M VND, 1,923 cc, 98 HP, 171 Nm, 365 kg
@@ -23,7 +23,7 @@ Flagship: 19 models (11%)
   segments: Touring 10, Cruiser 9
 
 Findings
-  1. Premium and flagship are different products: premium has the most power (170 HP), flagship the largest engines and mass (1,923 cc, 365 kg) with less power (98 HP).
+  1. Premium and flagship are different products: premium has the most power (172 HP), flagship the largest engines and mass (1,923 cc, 365 kg) with less power (98 HP).
   2. Tiers cut across segments: they are not a relabelling of body style.
-  3. k = 4 follows the inertia bend and keeps premium and flagship apart; k = 3 has the highest silhouette (0.483).
+  3. k = 4 follows the inertia bend and keeps premium and flagship apart; k = 3 has the highest silhouette (0.480).
   4. Labels are identical under four other seeds (clusters are named by ascending median price).

@@ -51,7 +51,30 @@ SUPERSEDED_BY = {
     "yamaha--mt-10--na": "yamaha--mt-10-new-model--na",
     "yamaha--tracer-9--2023": "yamaha--tracer-9--2026",
     "yamaha--tracer-9-gt--2023": "yamaha--tracer-9-gt--2026",
-    "yamaha--xs155r--na": "yamaha--xs155r--2025",
+    # Re-crawl 2026-10-30: Yamaha now lists one XS155R, on the 2025 page, under the plain name
+    "yamaha--xs155r--2025": "yamaha--xs155r--na",
+    # Ducati, re-crawl 2026-10-30: ducativietnam.com moved to ducatiasiapacific.com/vietnam. The
+    # models now listed carry the user's model years (data/specs/All Brand Model.docx), so the
+    # rows crawled until 2026-10-13 (no year) are the older versions they replace. Hypermotard
+    # 950 -> V2 and Monster 937 -> Monster (890 cc) are new generations of the same model line.
+    # The SuperSport 950 S has no successor and stays in the market population.
+    "ducati--desertx--na": "ducati--desertx--2025",
+    "ducati--diavel-v4--na": "ducati--diavel-v4--2025",
+    "ducati--hypermotard-698-mono--na": "ducati--hypermotard-698-mono--2024",
+    "ducati--hypermotard-950--na": "ducati--hypermotard-v2--na",
+    "ducati--hypermotard-950-rve--na": "ducati--hypermotard-v2--na",
+    "ducati--hypermotard-950-sp--na": "ducati--hypermotard-v2-sp--na",
+    "ducati--monster-937--na": "ducati--monster--na",
+    "ducati--multistrada-v2-s--na": "ducati--multistrada-v2-s--2025",
+    "ducati--multistrada-v4-rs--2023": "ducati--multistrada-v4-rs--2026",
+    "ducati--multistrada-v4-s--na": "ducati--multistrada-v4-s--2025",
+    "ducati--panigale-v2-s--na": "ducati--panigale-v2-s--2025",
+    "ducati--panigale-v4-s--na": "ducati--panigale-v4-s--2025",
+    "ducati--scrambler-full-throttle--na": "ducati--scrambler-full-throttle--2025",
+    "ducati--scrambler-icon--2023": "ducati--scrambler-icon--2026",
+    "ducati--scrambler-nightshift--na": "ducati--scrambler-nightshift--2025",
+    "ducati--streetfighter-v2--na": "ducati--streetfighter-v2--2025",
+    "ducati--streetfighter-v4-s--na": "ducati--streetfighter-v4-s--2025",
 }
 # mô-men hợp lý theo dung tích: xấp xỉ 0.05–0.14 Nm/cc
 TORQUE_PER_CC_MIN, TORQUE_PER_CC_MAX = 0.040, 0.150

@@ -218,6 +218,13 @@ def match(brand: str, pdf_name: str, pdf_year, db: pd.DataFrame) -> list[str]:
 
 def main() -> None:
     db = pd.read_csv(MODELS_CSV)
+    # A sheet describes the bikes of the site it was saved from. The Ducati sheets were saved
+    # from ducativietnam.com in May 2026; since 2026-10-30 Ducati is crawled from
+    # ducatiasiapacific.com/vietnam, whose models are newer generations under the same names
+    # (890 cc Multistrada V2 S against the sheet's 937 cc), so only the rows crawled from the old
+    # site are compared with those sheets.
+    old_ducati = db["source_url_crawl"].fillna("").str.contains("ducativietnam.com", regex=False)
+    db = db[(db["brand"] != "ducati") | old_ducati].copy()
     db["_norm"] = db["model_name"].map(norm_name)
     rows, unmatched, seen = [], [], set()
     for pdf in sorted(SPECS_DIR.glob("*.pdf")):

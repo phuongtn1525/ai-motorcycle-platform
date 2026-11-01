@@ -6,7 +6,7 @@ The spec sheets in `data/specs/` were copied by hand from each brand's official 
 site (May 2026). They are used only to check the crawled specifications, never as a data
 source. Their prices are ignored: some came from third-party launch coverage.
 
-- PDF models matched to the catalogue: **150** of 190 catalogue models
+- PDF models matched to the catalogue: **150** of 189 catalogue models
   (11 of 15 brands; no sheet for: benda, brixton, qj_motor, voge).
 - PDF models with no catalogue counterpart (other trims, scooters, models not crawled): 27.
 - Field values compared (both sides present): **855**; agreeing within tolerance: **802 (93.8%)**.
