@@ -33,6 +33,28 @@ function pearson(pairs) {
   return sxy / Math.sqrt(sxx * syy);
 }
 
+/**
+ * Category label under a bar, kept horizontal (house rule for charts) and wrapped onto two
+ * lines when it is long, so neighbouring labels ("Retro - Classic", "Sport Touring") never
+ * run into each other.
+ */
+function WrapTick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
+  const words = String(payload?.value ?? '').split(' ');
+  const lines =
+    words.length < 2 || String(payload?.value).length <= 9
+      ? [words.join(' ')]
+      : [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')];
+  return (
+    <text x={x} y={y} textAnchor="middle" fontSize={11} fill="#6B675E">
+      {lines.map((l, i) => (
+        <tspan key={i} x={x} dy={i === 0 ? 12 : 13}>
+          {l}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 function Card({ title, caption, legend = null, children }: { title: any; caption: any; legend?: ReactNode; children: ReactNode }) {
   return (
     <div className="bg-white border border-surface-border rounded-md p-5 flex flex-col">
@@ -116,7 +138,7 @@ export default function InsightPanel({ rows }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={topSeg} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} height={30} />
+            <XAxis dataKey="label" tick={<WrapTick />} interval={0} height={40} />
             <YAxis tick={{ fontSize: 11 }} width={45} />
             <Tooltip
               {...tooltipStyle}
@@ -146,7 +168,7 @@ export default function InsightPanel({ rows }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={bySegment} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2DED5" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} height={30} />
+            <XAxis dataKey="label" tick={<WrapTick />} interval={0} height={40} />
             <YAxis tick={{ fontSize: 11 }} width={45} allowDecimals={false} />
             <Tooltip {...tooltipStyle} formatter={(v) => [`${v} ${tr('bikes', 'xe')}`, tr('Count', 'Số lượng')]} cursor={{ fill: '#F3F1EC' }} />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
@@ -181,6 +203,9 @@ export default function InsightPanel({ rows }) {
                 unit=" Nm"
                 tick={{ fontSize: 11 }}
                 domain={['dataMin - 10', 'dataMax + 10']}
+                allowDecimals={false}
+                tickMargin={6}
+                padding={{ left: 18, right: 8 }}
               />
               <YAxis
                 type="number"

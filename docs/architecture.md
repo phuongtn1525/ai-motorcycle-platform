@@ -81,7 +81,7 @@ model's text.
 
 | Layer | Folder | Role |
 |---|---|---|
-| Pages | `src/pages/` | one component per route: home, catalogue, bike, compare, market, consultant |
+| Pages | `src/pages/` | one component per route: home, catalogue, bike, compare, market, consultant; `legal/` holds privacy, terms and sources and credits |
 | Components | `src/components/` | `layout/` (header, footer), `catalog/` (filters, table, card grid, charts), `BikeImage` |
 | Shared logic | `src/lib/` | Supabase client and cached queries, display vocabulary and number formats, the EN/VN switch |
 

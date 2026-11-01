@@ -36,7 +36,7 @@ export default function BikeImage({ bike, size = 'card', className = '' }) {
         ) : (
           <span className="text-center px-4">
             <span className="block font-serif text-lg text-on-surface-variant">{bike.brand_label}</span>
-            <span className="block label mt-1">{tr('No official image', 'Chưa có ảnh chính hãng')}</span>
+            <span className="block label mt-1">{tr('No image yet', 'Chưa có ảnh')}</span>
           </span>
         )}
       </div>

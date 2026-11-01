@@ -21,7 +21,7 @@ function SearchBox({ className, onSubmit, query, setQuery }: {
     <form
       onSubmit={onSubmit}
       role="search"
-      className={cn("items-center bg-white px-3 h-9 rounded border border-surface-border focus-within:border-primary", className)}
+      className={cn("items-center bg-white px-3 h-9 rounded border border-surface-border focus-within:border-primary field-focus", className)}
     >
       <Search size={15} className="text-on-surface-variant shrink-0" />
       <input
@@ -44,7 +44,7 @@ function LanguageSwitch() {
     { value: "vi", label: "VN", title: "Tiếng Việt" },
   ];
   return (
-    <div role="group" aria-label={tr("Language", "Ngôn ngữ")} className="flex items-center h-8 rounded border border-surface-border overflow-hidden text-xs shrink-0">
+    <div role="group" aria-label={tr("Language", "Ngôn ngữ")} className="flex items-center h-9 rounded border border-surface-border overflow-hidden text-xs shrink-0">
       {options.map((o) => (
         <button
           key={o.value}
@@ -54,7 +54,7 @@ function LanguageSwitch() {
           aria-pressed={lang === o.value}
           onClick={() => setLang(o.value)}
           className={cn(
-            "px-2.5 h-full font-medium transition-colors",
+            "px-3 h-full font-medium transition-colors",
             lang === o.value ? "bg-primary text-white" : "bg-white text-on-surface-variant hover:text-primary"
           )}
         >
@@ -113,7 +113,7 @@ export default function Header() {
           <SearchBox className="hidden lg:flex w-64" onSubmit={submitSearch} query={query} setQuery={setQuery} />
           <LanguageSwitch />
           <button
-            className="md:hidden p-2 -mr-2 text-primary"
+            className="md:hidden p-2.5 -mr-2.5 text-primary"
             aria-label={menuOpen ? tr("Close menu", "Đóng menu") : tr("Open menu", "Mở menu")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}

@@ -27,7 +27,22 @@ export const brandLabel = (b) => BRAND_LABELS[b] ?? b ?? '—';
  *  already start with the brand; prefixing it again would print it twice) */
 export function fullName(brandLbl, model) {
   if (!model) return brandLbl ?? '—';
-  return model.toLowerCase().startsWith(String(brandLbl).toLowerCase()) ? model : `${brandLbl} ${model}`;
+  return keepTogether(model.toLowerCase().startsWith(String(brandLbl).toLowerCase()) ? model : `${brandLbl} ${model}`);
+}
+
+/**
+ * Model codes read as one unit: "R 18", "S 1000 R", "V4 S". A word of up to two characters is
+ * tied with a no-break space to a neighbour of up to four, so a title never breaks as
+ * "BMW R / 18 Transcontinental". Display only; search and keys use the raw name.
+ */
+export function keepTogether(name: string) {
+  const words = String(name).split(' ');
+  return words.reduce((out, w, i) => {
+    if (i === 0) return w;
+    const prev = words[i - 1];
+    const tie = (prev.length <= 2 && w.length <= 4) || (w.length <= 2 && prev.length <= 4);
+    return out + (tie ? ' ' : ' ') + w;
+  }, '');
 }
 
 /** the 7 segments (column `segment`); the finer body style lives in `category` */

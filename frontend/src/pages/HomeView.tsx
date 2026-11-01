@@ -102,12 +102,12 @@ export default function HomeView() {
           </h1>
           <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
             {tr(
-              "Specifications and prices from the distributors' websites, updated regularly. Look up and compare models, or see prices by segment.",
-              "Thông số kỹ thuật và giá từ website các nhà phân phối, cập nhật định kỳ. Tra cứu, so sánh từng mẫu hoặc xem giá theo phân khúc."
+              "Specifications and prices collected from the distributors' websites; the date of the latest update is shown below. Look up and compare models, or see prices by segment.",
+              "Thông số kỹ thuật và giá thu thập từ website các nhà phân phối; ngày cập nhật gần nhất ghi bên dưới. Tra cứu, so sánh từng mẫu hoặc xem giá theo phân khúc."
             )}
           </p>
           <form onSubmit={submit} role="search" className="flex max-w-xl">
-            <div className="flex-1 flex items-center gap-2 bg-white border border-surface-border border-r-0 rounded-l px-3 h-12 focus-within:border-primary">
+            <div className="flex-1 flex items-center gap-2 bg-white border border-surface-border border-r-0 rounded-l px-3 h-12 focus-within:border-primary field-focus">
               <Search size={18} className="text-on-surface-variant shrink-0" />
               <input
                 type="search"

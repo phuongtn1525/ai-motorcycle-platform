@@ -13,6 +13,9 @@ const BikeDetailView = React.lazy(() => import("@/pages/BikeDetailView"));
 const ComparisonView = React.lazy(() => import("@/pages/ComparisonView"));
 const ConsultantView = React.lazy(() => import("@/pages/ConsultantView"));
 const MarketView = React.lazy(() => import("@/pages/MarketView"));
+const PrivacyView = React.lazy(() => import("@/pages/legal/PrivacyView"));
+const TermsView = React.lazy(() => import("@/pages/legal/TermsView"));
+const CreditsView = React.lazy(() => import("@/pages/legal/CreditsView"));
 
 function PageLoading() {
   return (
@@ -37,8 +40,15 @@ export default function App() {
     <Router>
       <ScrollToTop />
       <div className="flex flex-col min-h-screen">
+        {/* first stop for keyboard users: jump over the header straight to the page */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded text-sm font-medium"
+        >
+          {tr("Skip to content", "Bỏ qua đến nội dung")}
+        </a>
         <Header />
-        <main className="flex-grow">
+        <main id="main" tabIndex={-1} className="flex-grow focus:outline-none">
           <React.Suspense fallback={<PageLoading />}>
             <Routes>
               <Route path="/" element={<HomeView />} />
@@ -47,6 +57,9 @@ export default function App() {
               <Route path="/compare" element={<ComparisonView />} />
               <Route path="/consultant" element={<ConsultantView />} />
               <Route path="/market" element={<MarketView />} />
+              <Route path="/privacy" element={<PrivacyView />} />
+              <Route path="/terms" element={<TermsView />} />
+              <Route path="/credits" element={<CreditsView />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </React.Suspense>

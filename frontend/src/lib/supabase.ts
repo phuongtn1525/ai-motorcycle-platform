@@ -18,7 +18,10 @@ if (key.startsWith('sb_secret_')) {
   );
 }
 
-export const supabase = createClient(url, key);
+// The site has no sign-in: keep supabase-js from storing a session in the browser.
+export const supabase = createClient(url, key, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+});
 
 /**
  * Load a whole view/table, paginated.

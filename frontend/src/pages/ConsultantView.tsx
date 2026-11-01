@@ -329,7 +329,7 @@ export default function ConsultantView() {
                 </button>
               </div>
             )}
-            <div className="flex items-end gap-2 border border-surface-border rounded-md bg-background focus-within:border-primary">
+            <div className="flex items-end gap-2 border border-surface-border rounded-md bg-background focus-within:border-primary field-focus">
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -352,6 +352,16 @@ export default function ConsultantView() {
                 <ArrowUp size={18} />
               </button>
             </div>
+            {/* what happens to the message, said before it is sent */}
+            <p className="mt-2 text-xs text-on-surface-variant leading-relaxed">
+              {tr(
+                "Your message is sent to Google's Gemini service to write the answer; Elarus does not store it. Please leave out names, phone numbers and other personal details.",
+                "Tin nhắn được gửi tới dịch vụ Gemini của Google để soạn câu trả lời; Elarus không lưu lại. Vui lòng không ghi tên, số điện thoại hay thông tin cá nhân khác."
+              )}{" "}
+              <Link to="/privacy" className="text-accent underline underline-offset-2 hover:no-underline">
+                {tr("Privacy", "Quyền riêng tư")}
+              </Link>
+            </p>
           </div>
         </div>
 

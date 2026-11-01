@@ -73,7 +73,7 @@ function SortSelect({ sort, onChange }) {
           const [key, dir] = e.target.value.split('.');
           onChange({ key, dir });
         }}
-        className="h-9 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary outline-none focus:border-primary"
+        className="h-9 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary focus:border-primary"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

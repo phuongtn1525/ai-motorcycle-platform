@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { AlertTriangle, ExternalLink, Loader2, Plus, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fetchCached } from "@/lib/supabase";
-import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, normalizeRow, priceNote, segmentLabel, statusMarker, tierLabel, valueFlag } from "@/lib/motoData";
+import { formatNumber, formatPct, formatPrice as fmtPrice, fullName, keepTogether, normalizeRow, priceNote, segmentLabel, statusMarker, tierLabel, valueFlag } from "@/lib/motoData";
 import { tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
 import BikeImage from "@/components/BikeImage";
@@ -108,7 +108,7 @@ function BikePicker({ bikes, exclude, onPick }: { bikes: Bike[]; exclude: string
   }
   return (
     <div className="w-full border border-surface-border rounded-md p-3 bg-white text-left">
-      <div className="flex items-center gap-2 border border-surface-border rounded px-3 py-2 focus-within:border-primary">
+      <div className="flex items-center gap-2 border border-surface-border rounded px-3 py-2 focus-within:border-primary field-focus">
         <Search size={14} className="text-on-surface-variant" />
         <input
           autoFocus
@@ -242,7 +242,7 @@ export default function ComparisonView() {
                     <span className="label">{b.brand_label}</span>
                     <h3 className="text-base font-semibold text-primary leading-snug">
                       <Link to={`/bike/${b.model_key}`} className="hover:text-accent hover:underline underline-offset-4">
-                        {b.model_name}
+                        {keepTogether(b.model_name)}
                       </Link>
                       {statusMarker(b) && <span className="ml-2 text-xs font-normal text-on-surface-variant whitespace-nowrap">{statusMarker(b)}</span>}
                     </h3>

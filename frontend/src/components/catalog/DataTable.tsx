@@ -113,7 +113,7 @@ export default function DataTable({ rows, sort, onSortChange }) {
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: segmentColor(row.segment) }} />
                     <span className="text-on-surface-variant">{segmentLabel(row.segment)}</span>
                     {/* the finer body style, when it differs from the segment (e.g. Bobber in Cruiser) */}
-                    {styleOf(row) && <span className="text-xs text-on-surface-variant opacity-80">· {styleOf(row)}</span>}
+                    {styleOf(row) && <span className="text-xs text-on-surface-variant">· {styleOf(row)}</span>}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-primary">

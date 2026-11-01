@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatNumber, formatPrice, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
+import { formatNumber, formatPrice, keepTogether, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import BikeImage from '@/components/BikeImage';
 
@@ -29,34 +29,46 @@ export default function BikeGrid({ rows }) {
     );
   }
 
+  // Hairlines come from each cell's right and bottom border. The list is 1px wider than its
+  // frame, which clips the right border of the last column, so a part-filled last row ends on
+  // the paper colour instead of a grey block.
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-surface-border border-y border-surface-border">
-      {rows.map((row) => {
-        const marker = statusMarker(row);
-        const style = styleOf(row);
-        return (
-          <li key={row.model_key} className="bg-background hover:bg-surface transition-colors p-4 flex flex-col gap-3">
-            <Link to={`/bike/${row.model_key}`} tabIndex={-1} aria-hidden="true" className="block">
-              <BikeImage bike={row} size="card" />
-            </Link>
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="label">{row.brand_label}</span>
-              <div className="flex items-baseline justify-between gap-3">
-                <Link to={`/bike/${row.model_key}`} className="font-semibold text-primary leading-snug hover:text-accent hover:underline underline-offset-4">
-                  {row.model_name}
-                  {marker && <span className="ml-2 text-xs font-normal text-on-surface-variant whitespace-nowrap">{marker}</span>}
-                </Link>
-                <span className="font-semibold num text-primary whitespace-nowrap">{formatPrice(row.price_vnd, { status: row.price_status })}</span>
+    <div className="overflow-hidden border-t border-surface-border">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 -mr-px">
+        {rows.map((row) => {
+          const marker = statusMarker(row);
+          const style = styleOf(row);
+          const name = keepTogether(row.model_name);
+          return (
+            <li key={row.model_key} className="border-r border-b border-surface-border bg-background hover:bg-surface transition-colors p-4 flex flex-col gap-3 min-w-0">
+              <Link to={`/bike/${row.model_key}`} tabIndex={-1} aria-hidden="true" className="block">
+                <BikeImage bike={row} size="card" />
+              </Link>
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="label">{row.brand_label}</span>
+                {/* name and price share one row; the name wraps, the price never leaves the card */}
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+                  <Link
+                    to={`/bike/${row.model_key}`}
+                    className="font-semibold text-primary leading-snug [overflow-wrap:anywhere] hover:text-accent hover:underline underline-offset-4"
+                  >
+                    {name}
+                  </Link>
+                  <span className="font-semibold num text-primary whitespace-nowrap text-right">
+                    {formatPrice(row.price_vnd, { status: row.price_status })}
+                  </span>
+                </div>
+                <span className="text-xs text-on-surface-variant">
+                  {segmentLabel(row.segment)}
+                  {style && ` · ${style}`}
+                  {marker && <span className="text-primary"> · {marker}</span>}
+                </span>
               </div>
-              <span className="text-xs text-on-surface-variant">
-                {segmentLabel(row.segment)}
-                {style && ` · ${style}`}
-              </span>
-            </div>
-            <p className="mt-auto pt-2 border-t border-surface-border text-xs num text-on-surface-variant">{specLine(row)}</p>
-          </li>
-        );
-      })}
-    </ul>
+              <p className="mt-auto pt-2 border-t border-surface-border text-xs num text-on-surface-variant">{specLine(row)}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

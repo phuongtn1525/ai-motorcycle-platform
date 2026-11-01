@@ -302,8 +302,8 @@ export default function MarketView() {
                   const pct = (c.delta_vnd / c.prev_price_vnd) * 100;
                   return (
                     <div key={`${c.model_key}-${c.observed_at}`} className={cn("grid grid-cols-12 gap-4 px-3 py-3 text-sm items-center num border-t border-surface-border first:border-t-0", i % 2 ? "bg-surface/50" : "bg-white")}>
-                      <div className="col-span-3 md:col-span-2 text-on-surface-variant">{formatDate(c.observed_at)}</div>
-                      <div className="col-span-9 md:col-span-5 truncate"><BikeLink b={b} fallback={c.model_key} /></div>
+                      <div className="col-span-4 md:col-span-2 text-on-surface-variant whitespace-nowrap">{formatDate(c.observed_at)}</div>
+                      <div className="col-span-8 md:col-span-5 truncate"><BikeLink b={b} fallback={c.model_key} /></div>
                       <div className="col-span-8 md:col-span-3 text-right">
                         {price(c.prev_price_vnd, 1)} → <b>{price(c.price_vnd, 1)}</b>
                       </div>

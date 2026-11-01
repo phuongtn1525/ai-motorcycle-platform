@@ -71,7 +71,7 @@ export default function FilterBar({
           <select
             value={filters.brand}
             onChange={(e) => onChange({ ...filters, brand: e.target.value })}
-            className="h-10 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary outline-none focus:border-primary min-w-52"
+            className="h-10 px-3 pr-8 rounded border border-surface-border bg-white text-sm text-primary focus:border-primary min-w-52"
           >
             <option value="all">{tr('All brands', 'Tất cả hãng')} ({brands.length})</option>
             {brands.map((b) => (
@@ -84,7 +84,7 @@ export default function FilterBar({
 
         <div className="flex flex-col gap-2 flex-1">
           <span className="label">{tr('Search by model name', 'Tìm theo tên xe')}</span>
-          <div className="flex items-center h-10 px-3 rounded border border-surface-border bg-white focus-within:border-primary">
+          <div className="flex items-center h-10 px-3 rounded border border-surface-border bg-white focus-within:border-primary field-focus">
             <Search size={16} className="text-on-surface-variant shrink-0" />
             <input
               type="text"
