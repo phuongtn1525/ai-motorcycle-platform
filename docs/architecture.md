@@ -37,6 +37,10 @@ flowchart LR
     web -->|/api/* via server.ts| api
 ```
 
+Model years enter at the preparation step: `scripts/pipeline/extract_model_years.py` matches
+the user's register of current models (`data/specs/All Brand Model.docx`) to the catalogue and
+writes `data/specs/model_year_register.csv`, which `prepare_for_db.py` reads.
+
 Every arrow is one of three things: a CSV file, a database view, or an HTTP call. A change on
 one side of an arrow can be checked without running the other side. For example,
 `prepare_for_db.py` can be re-run on the same CSV and must produce the same output byte for byte.

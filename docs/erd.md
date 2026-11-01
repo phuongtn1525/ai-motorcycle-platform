@@ -34,7 +34,7 @@ erDiagram
         text brand "15 lower-case brand slugs"
         text model_name "name as shown on the site"
         text model_name_raw "name as crawled"
-        integer model_year "null for most models"
+        integer model_year "from the user's register; null for 39"
         text category "body style, 14 values"
         text segment "sport / naked / adventure / sport_touring / touring / cruiser / retro"
         text category_source "page type the category came from"

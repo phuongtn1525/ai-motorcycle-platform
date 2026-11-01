@@ -16,6 +16,8 @@ SRC_HISTORY = ROOT / "data" / "raw" / "price_history.csv"
 OUT_MODELS = ROOT / "data" / "processed" / "models_ready.csv"
 OUT_HISTORY = ROOT / "data" / "processed" / "price_history_ready.csv"
 OUT_ISSUES = ROOT / "data" / "processed" / "issues_report.csv"
+# model years from the user's register, matched by scripts/pipeline/extract_model_years.py
+REGISTER = ROOT / "data" / "specs" / "model_year_register.csv"
  
 # ---- ngưỡng sanity (giá niêm yết VN, đã VAT) ----
 PRICE_MIN, PRICE_MAX = 30_000_000, 3_000_000_000
@@ -476,6 +478,23 @@ def main() -> int:
     missing = [c for c in model_cols if c not in df.columns]
     assert not missing, f"thiếu cột: {missing}"
     out = df[model_cols].copy()
+
+    # Model year from the user's register (user decision 2026-10-30: its years are the
+    # reference). Applied to the exported table only, after the keys are built and while the
+    # price history below still uses the crawled years, so a register year never changes a
+    # model_key, a link or a price series. It overrides a year taken from the crawl.
+    if REGISTER.exists():
+        reg = pd.read_csv(REGISTER).dropna(subset=["register_year"])
+        years = reg.set_index("model_key")["register_year"].astype("Int64")
+        unknown = sorted(set(years.index) - set(out["model_key"]))
+        assert not unknown, f"{REGISTER.name}: keys not in the catalogue {unknown[:5]}"
+        hit = out["model_key"].isin(years.index)
+        new = out.loc[hit, "model_key"].map(years)
+        changed = int((out.loc[hit, "model_year"].astype("Int64").fillna(-1) != new.fillna(-1)).sum())
+        out.loc[hit, "model_year"] = new.values
+        out["model_year"] = out["model_year"].astype("Int64")
+        print(f"  [year] {int(hit.sum())} model years from the register ({changed} changed); "
+              f"{int(out['model_year'].isna().sum())} models without a year")
     out.to_csv(OUT_MODELS, index=False)
  
     hist = build_price_history(df)
