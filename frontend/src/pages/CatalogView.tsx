@@ -5,10 +5,10 @@ import { fetchCached } from '@/lib/supabase';
 import { brandLabel, normalizeRow, priceNote } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
-import FilterBar from './FilterBar';
-import DataTable, { COLUMNS } from './DataTable';
-import BikeGrid from './BikeGrid';
-import InsightPanel from './InsightPanel';
+import FilterBar from '@/components/catalog/FilterBar';
+import DataTable, { COLUMNS } from '@/components/catalog/DataTable';
+import BikeGrid from '@/components/catalog/BikeGrid';
+import InsightPanel from '@/components/catalog/InsightPanel';
 
 const EMPTY_FILTERS = { segments: [], bands: [], brand: 'all', search: '' };
 const DEFAULT_SORT = { key: 'price_vnd', dir: 'asc' };
@@ -33,7 +33,7 @@ function readParams(params) {
 }
 
 function writeParams(filters, sort, view) {
-  const out = {};
+  const out: Record<string, string> = {};
   if (filters.segments.length) out.seg = filters.segments.join(',');
   if (filters.bands.length) out.band = filters.bands.join(',');
   if (filters.brand !== 'all') out.brand = filters.brand;

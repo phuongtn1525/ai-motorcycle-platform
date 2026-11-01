@@ -1,18 +1,18 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import HomeView from "./components/HomeView";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import HomeView from "@/pages/HomeView";
 import { usePageTitle } from "./lib/usePageTitle";
 import { LanguageProvider, tr } from "./lib/i18n";
 
 // the data pages pull in recharts and are split into their own chunks
-const CatalogView = React.lazy(() => import("./components/CatalogView"));
-const BikeDetailView = React.lazy(() => import("./components/BikeDetailView"));
-const ComparisonView = React.lazy(() => import("./components/ComparisonView"));
-const ConsultantView = React.lazy(() => import("./components/ConsultantView"));
-const MarketView = React.lazy(() => import("./components/MarketView"));
+const CatalogView = React.lazy(() => import("@/pages/CatalogView"));
+const BikeDetailView = React.lazy(() => import("@/pages/BikeDetailView"));
+const ComparisonView = React.lazy(() => import("@/pages/ComparisonView"));
+const ConsultantView = React.lazy(() => import("@/pages/ConsultantView"));
+const MarketView = React.lazy(() => import("@/pages/MarketView"));
 
 function PageLoading() {
   return (

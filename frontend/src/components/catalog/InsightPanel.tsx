@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import {
   Bar,
   BarChart,
@@ -33,7 +33,7 @@ function pearson(pairs) {
   return sxy / Math.sqrt(sxx * syy);
 }
 
-function Card({ title, caption, legend, children }) {
+function Card({ title, caption, legend = null, children }: { title: any; caption: any; legend?: ReactNode; children: ReactNode }) {
   return (
     <div className="bg-white border border-surface-border rounded-md p-5 flex flex-col">
       <h3 className="font-semibold text-primary">{title}</h3>
