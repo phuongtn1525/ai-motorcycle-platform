@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { fullName } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 
-// One official image per model (column image_url, sql/10), shown by URL from the brand's or
-// official dealer's own site. A model without one gets a neutral placeholder with the brand
-// name, never another bike's picture. The frame has a fixed ratio so a slow image never moves
+// One image per model (column image_url, sql/10): by URL from the brand's or official dealer's
+// own site, or, for an image chosen by hand, a copy served from /bike-images/ (the source stays in
+// image_source_url). A model without one gets a neutral placeholder with the brand name, never
+// another bike's picture. The frame has a fixed ratio so a slow image never moves
 // the layout; the image is fitted inside it (cut-outs and scene photos both stay whole).
 //
 // List views (thumb, card) load a 480 px WebP copy from /bike-thumbs/ (scripts/pipeline/make_thumbnails.py):

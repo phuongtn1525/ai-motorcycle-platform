@@ -20,6 +20,7 @@ OUT_ISSUES = ROOT / "data" / "processed" / "issues_report.csv"
 REGISTER = ROOT / "data" / "specs" / "model_year_register.csv"
 # product images chosen by hand where the crawl found none or a poor one (user, 2026-11-01)
 MANUAL_IMAGES = ROOT / "data" / "images" / "manual_images.csv"
+LOCAL_IMAGES = ROOT / "frontend" / "public" / "bike-images"   # served by the site as /bike-images/
  
 # ---- ngưỡng sanity (giá niêm yết VN, đã VAT) ----
 PRICE_MIN, PRICE_MAX = 30_000_000, 3_000_000_000
@@ -498,20 +499,30 @@ def main() -> int:
         print(f"  [year] {int(hit.sum())} model years from the register ({changed} changed); "
               f"{int(out['model_year'].isna().sum())} models without a year")
 
-    # Images chosen by hand: they fill a model the crawl found no image for, or replace a
-    # crawled one. Each row names the official or dealer source it came from; with no page URL
-    # the image file itself is recorded as the source.
+    # Images chosen by hand (user decisions 2026-11-01): they fill a model the crawl found no image
+    # for, or replace a crawled one. Official and dealer images are linked where they are; an image
+    # from anywhere else (allowed for images only, since the official pages of older models are
+    # taken down) or from a site that refuses outside requests is served from a copy in
+    # frontend/public/bike-images/. image_source_url always names where the image came from.
     if MANUAL_IMAGES.exists():
-        man = pd.read_csv(MANUAL_IMAGES).set_index("model_key")
+        man = pd.read_csv(MANUAL_IMAGES, keep_default_na=False).set_index("model_key")
         unknown = sorted(set(man.index) - set(out["model_key"]))
         assert not unknown, f"{MANUAL_IMAGES.name}: keys not in the catalogue {unknown[:5]}"
-        assert man["source_type"].isin({"oem_vn", "dealer_vn", "oem_foreign"}).all(), "unknown source_type"
+        assert man["source_type"].isin({"oem_vn", "dealer_vn", "oem_foreign", "third_party"}).all(), \
+            "unknown source_type"
+        local = man["local_copy"].ne("")
+        missing_files = [f for f in man.loc[local, "local_copy"] if not (LOCAL_IMAGES / f).exists()]
+        assert not missing_files, f"local copies not found in {LOCAL_IMAGES}: {missing_files}"
+        assert not (man["source_type"].eq("third_party") & ~local).any(), "a third-party image needs a local copy"
+        shown = man["image_url"].where(~local, "/bike-images/" + man["local_copy"])
+        page = man["image_page_url"].where(man["image_page_url"].ne(""), man["image_url"])
         hit = out["model_key"].isin(man.index)
         filled = int((hit & out["image_url"].isna()).sum())
         keys = out.loc[hit, "model_key"]
-        out.loc[hit, "image_url"] = keys.map(man["image_url"]).values
-        out.loc[hit, "image_source_url"] = keys.map(man["image_page_url"].fillna(man["image_url"])).values
-        print(f"  [image] {int(hit.sum())} images chosen by hand ({filled} filled, {int(hit.sum()) - filled} replaced)")
+        out.loc[hit, "image_url"] = keys.map(shown).values
+        out.loc[hit, "image_source_url"] = keys.map(page).values
+        print(f"  [image] {int(hit.sum())} images chosen by hand ({filled} filled, "
+              f"{int(hit.sum()) - filled} replaced, {int(local.sum())} served from a local copy)")
     out.to_csv(OUT_MODELS, index=False)
  
     hist = build_price_history(df)

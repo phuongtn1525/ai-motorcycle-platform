@@ -67,9 +67,13 @@ def main() -> int:
             total += path.stat().st_size
             continue
         try:
-            r = s.get(url, headers=HEADERS, timeout=60)
-            r.raise_for_status()
-            path.write_bytes(thumbnail(r.content))
+            if url.startswith("/"):            # a copy served by the site itself (frontend/public)
+                content = (ROOT / "frontend" / "public" / url.lstrip("/")).read_bytes()
+            else:
+                r = s.get(url, headers=HEADERS, timeout=60)
+                r.raise_for_status()
+                content = r.content
+            path.write_bytes(thumbnail(content))
             made += 1
             total += path.stat().st_size
         except Exception as exc:          # one bad image must not stop the rest

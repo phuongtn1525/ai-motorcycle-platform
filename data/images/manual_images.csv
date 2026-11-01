@@ -1,9 +1,19 @@
-model_key,image_url,image_page_url,source_type,added_on,note
-honda--cb650r--2024,https://cdn.honda.com.vn/motorbike-generation/September2024/NtrySTr1oJ50JA2hHMvh.png,,oem_vn,2026-11-01,Honda Vietnam CDN; the 2024 page is gone
-honda--cbr650r--2024,https://cdn.honda.com.vn/motorbike-generation/September2024/UafhFf7sV0mckLjjDotH.png,,oem_vn,2026-11-01,Honda Vietnam CDN; the 2024 page is gone
-honda--cb350-h-ness--na,https://hoangvietmotors.vn/wp-content/uploads/2025/10/CB350-HNESS-2025-XAM.webp,,dealer_vn,2026-11-01,Hoang Viet Motors (Honda dealer)
-kawasaki--z-h2-se--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/11/GN2/l_size/0_15.jpg,,oem_vn,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
-kawasaki--z900rs-se--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/43/BK1/l_size/0_15.jpg,,oem_vn,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
-kawasaki--kle500-se--na,https://kawasaki-global-admin.com/ContentStorage/KMV/Products/4966/7600a926-91ba-4333-b2cf-252b2f4b22f1.jpg?w=510&h=340&mode=crop,,oem_vn,2026-11-01,Kawasaki Motors Vietnam product image; replaces the crawled image
-kawasaki--ninja-650--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/37/GN1/l_size/0_15.jpg,,oem_vn,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
-kawasaki--ninja-500--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/35/BK1/l_size/0_17.jpg,,oem_vn,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
+model_key,image_url,image_page_url,source_type,local_copy,added_on,note
+honda--cb650r--2024,https://cdn.honda.com.vn/motorbike-generation/September2024/NtrySTr1oJ50JA2hHMvh.png,,oem_vn,,2026-11-01,Honda Vietnam CDN; the 2024 page is gone
+honda--cbr650r--2024,https://cdn.honda.com.vn/motorbike-generation/September2024/UafhFf7sV0mckLjjDotH.png,,oem_vn,,2026-11-01,Honda Vietnam CDN; the 2024 page is gone
+honda--cb350-h-ness--na,https://hoangvietmotors.vn/wp-content/uploads/2025/10/CB350-HNESS-2025-XAM.webp,,dealer_vn,,2026-11-01,Hoang Viet Motors (Honda dealer)
+kawasaki--z-h2-se--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/11/GN2/l_size/0_15.jpg,,oem_vn,,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
+kawasaki--z900rs-se--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/43/BK1/l_size/0_15.jpg,,oem_vn,,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
+kawasaki--kle500-se--na,https://kawasaki-global-admin.com/ContentStorage/KMV/Products/4966/7600a926-91ba-4333-b2cf-252b2f4b22f1.jpg?w=510&h=340&mode=crop,,oem_vn,,2026-11-01,Kawasaki Motors Vietnam product image; replaces the crawled image
+kawasaki--ninja-650--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/37/GN1/l_size/0_15.jpg,,oem_vn,,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
+kawasaki--ninja-500--na,https://kawasaki-global-admin.com/contentstorage/KMV/Enhanced360/35/BK1/l_size/0_17.jpg,,oem_vn,,2026-11-01,Kawasaki Motors Vietnam 360 view; replaces the crawled image
+kawasaki--kle500--na,https://kawasakihanoi.vn/admin/img/upload/7d7255ef6dca44932de3cb84ba0521e2.jpg,,dealer_vn,kawasaki--kle500--na.jpg,2026-11-01,"Kawasaki Ha Noi (dealer); file supplied by the user, the site refuses outside requests"
+kawasaki--vulcan-s--na,https://kawasakihanoi.vn/admin/img/upload/d71ad298437edd984247a0b9896ba17b.jpg,,dealer_vn,kawasaki--vulcan-s--na.jpg,2026-11-01,"Kawasaki Ha Noi (dealer); file supplied by the user, the site refuses outside requests"
+kawasaki--klx230s--na,https://kawasakihanoi.vn/admin/img/upload/1ce4594fb89d33935c66ce8d409947b0.jpg,,dealer_vn,kawasaki--klx230s--na.jpg,2026-11-01,"Kawasaki Ha Noi (dealer); file supplied by the user, the site refuses outside requests"
+kawasaki--klx230r--na,https://kawasakihanoi.vn/admin/img/upload/77c5f2e2c90d7529e4caeb7b0bd57ed1.jpg,,dealer_vn,kawasaki--klx230r--na.jpg,2026-11-01,"Kawasaki Ha Noi (dealer); file supplied by the user, the site refuses outside requests"
+kawasaki--klx230sm--na,https://kawasakihanoi.vn/admin/img/upload/fef950e206239d687e1667d9d1a1c188.jpg,,dealer_vn,kawasaki--klx230sm--na.jpg,2026-11-01,"Kawasaki Ha Noi (dealer); file supplied by the user, the site refuses outside requests"
+bmw--s-1000-r--2022,https://www.cycleworld.com/resizer/ycGDbwZtNRAjhPcG0Dh7BVwF6po=/1309x982/filters:focal(741x555:751x565)/cloudfront-us-east-1.images.arcpublishing.com/octane/5X7I45ZTJBBUVFVY7IZ75NLL34.jpg,,third_party,bmw--s-1000-r--2022.webp,2026-11-01,Cycle World (press); the BMW VN page of the 2022 model is gone
+bmw--r-18-transcontinental--na,https://tse2.mm.bing.net/th/id/OIP.Gx3O8Dl0XyJOo1Xj4WX-CwHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3,,third_party,bmw--r-18-transcontinental--na.webp,2026-11-01,"Bing image-search thumbnail, 474 px, original page unknown"
+yamaha--mt-07--2023,https://tse3.mm.bing.net/th/id/OIP.vkFKfQHxM5-ENs9DixMmSQHaFe?r=0&rs=1&pid=ImgDetMain&o=7&rm=3,,third_party,yamaha--mt-07--2023.webp,2026-11-01,"Bing image-search thumbnail, 474 px, original page unknown; model year 2021"
+yamaha--mt-09--2023,https://www.moto-data.net/media/yamaha/pics/yamaha-mt-09-2021[1].jpg,,third_party,yamaha--mt-09--2023.jpg,2026-11-01,moto-data.net; model year 2021
+yamaha--mt-09-sp--2023,https://www.moto-data.net/media/yamaha/pics/yamaha-mt-09-sp-2021[4].jpg,,third_party,yamaha--mt-09-sp--2023.jpg,2026-11-01,moto-data.net; model year 2021
