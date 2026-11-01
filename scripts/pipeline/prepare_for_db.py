@@ -18,6 +18,8 @@ OUT_HISTORY = ROOT / "data" / "processed" / "price_history_ready.csv"
 OUT_ISSUES = ROOT / "data" / "processed" / "issues_report.csv"
 # model years from the user's register, matched by scripts/pipeline/extract_model_years.py
 REGISTER = ROOT / "data" / "specs" / "model_year_register.csv"
+# product images chosen by hand where the crawl found none or a poor one (user, 2026-11-01)
+MANUAL_IMAGES = ROOT / "data" / "images" / "manual_images.csv"
  
 # ---- ngưỡng sanity (giá niêm yết VN, đã VAT) ----
 PRICE_MIN, PRICE_MAX = 30_000_000, 3_000_000_000
@@ -495,6 +497,21 @@ def main() -> int:
         out["model_year"] = out["model_year"].astype("Int64")
         print(f"  [year] {int(hit.sum())} model years from the register ({changed} changed); "
               f"{int(out['model_year'].isna().sum())} models without a year")
+
+    # Images chosen by hand: they fill a model the crawl found no image for, or replace a
+    # crawled one. Each row names the official or dealer source it came from; with no page URL
+    # the image file itself is recorded as the source.
+    if MANUAL_IMAGES.exists():
+        man = pd.read_csv(MANUAL_IMAGES).set_index("model_key")
+        unknown = sorted(set(man.index) - set(out["model_key"]))
+        assert not unknown, f"{MANUAL_IMAGES.name}: keys not in the catalogue {unknown[:5]}"
+        assert man["source_type"].isin({"oem_vn", "dealer_vn", "oem_foreign"}).all(), "unknown source_type"
+        hit = out["model_key"].isin(man.index)
+        filled = int((hit & out["image_url"].isna()).sum())
+        keys = out.loc[hit, "model_key"]
+        out.loc[hit, "image_url"] = keys.map(man["image_url"]).values
+        out.loc[hit, "image_source_url"] = keys.map(man["image_page_url"].fillna(man["image_url"])).values
+        print(f"  [image] {int(hit.sum())} images chosen by hand ({filled} filled, {int(hit.sum()) - filled} replaced)")
     out.to_csv(OUT_MODELS, index=False)
  
     hist = build_price_history(df)

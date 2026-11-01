@@ -47,6 +47,8 @@ def thumbnail(content: bytes) -> bytes:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="rebuild thumbnails that already exist")
+    ap.add_argument("--only", nargs="+", metavar="MODEL_KEY",
+                    help="rebuild just these models (e.g. after their image was replaced)")
     args = ap.parse_args()
 
     models = pd.read_csv(SRC).dropna(subset=["image_url"])
@@ -55,7 +57,12 @@ def main() -> int:
     made, kept, failed, total = 0, 0, [], 0
     for key, url in zip(models["model_key"], models["image_url"]):
         path = OUT / f"{key}.webp"
-        if path.exists() and not args.force:
+        if args.only and key not in args.only:
+            if path.exists():
+                kept += 1
+                total += path.stat().st_size
+            continue
+        if path.exists() and not (args.force or args.only):
             kept += 1
             total += path.stat().st_size
             continue
