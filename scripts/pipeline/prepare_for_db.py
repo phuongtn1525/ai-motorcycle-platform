@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
  
-ROOT = Path(__file__).resolve().parents[1]  # scripts -> project root (layout phang)
+ROOT = Path(__file__).resolve().parents[2]  # scripts/pipeline -> project root
 SRC = ROOT / "data" / "raw" / "canonical_master.csv"
 # File lịch sử giá THẬT do scraper xuất (build_price_history.py). Nếu chưa có,
 # script sẽ bootstrap 1 snapshot từ canonical_master (chỉ để không vỡ pipeline).

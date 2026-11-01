@@ -141,7 +141,7 @@ erDiagram
 Solid line: a foreign key. Dotted lines: a view derived from the entity on the left, labelled
 with its `WHERE` condition (each base row appears in the view at most once, hence `o|`). The
 `superseded_by` line is a logical self-reference: the loader fills it from `SUPERSEDED_BY` in
-`scripts/prepare_for_db.py`, which asserts that every successor exists; there is no database
+`scripts/pipeline/prepare_for_db.py`, which asserts that every successor exists; there is no database
 constraint on it.
 
 ## Why the schema is denormalised

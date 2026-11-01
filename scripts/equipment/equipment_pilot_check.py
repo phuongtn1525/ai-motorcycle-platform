@@ -1,6 +1,6 @@
 """Validate the hand-entered equipment pilot file and, once enough rows are done, test the idea.
 
-    venv/Scripts/python scripts/equipment_pilot_check.py
+    venv/Scripts/python scripts/equipment/equipment_pilot_check.py
 
 Reads data/equipment/pilot_equipment.xlsx (sheet Entry, the file to type into) when it exists,
 otherwise the CSV template next to it; see docs/equipment_pilot.md for the flags and the
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CSV = ROOT / "data" / "equipment" / "pilot_equipment.csv"
 XLSX = ROOT / "data" / "equipment" / "pilot_equipment.xlsx"   # the entry workbook, read when it exists
 FLAGS = ["riding_modes", "traction_control", "cornering_abs", "quickshifter", "cruise_control", "tft_display",

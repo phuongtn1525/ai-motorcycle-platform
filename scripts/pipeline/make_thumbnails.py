@@ -5,8 +5,8 @@ and 2560 px. Shown as 64 px catalogue thumbnails they made the catalogue load ~4
 scrolling. This script writes one 480 px WebP per model to frontend/public/bike-thumbs/
 (served by the site itself); the bike page keeps the original image.
 
-  venv/Scripts/python scripts/make_thumbnails.py          # new models only
-  venv/Scripts/python scripts/make_thumbnails.py --force  # rebuild every thumbnail
+  venv/Scripts/python scripts/pipeline/make_thumbnails.py          # new models only
+  venv/Scripts/python scripts/pipeline/make_thumbnails.py --force  # rebuild every thumbnail
 
 Reads data/processed/models_ready.csv (output of prepare_for_db.py). A thumbnail whose source
 image cannot be loaded is skipped: the site then falls back to the original URL.
@@ -21,7 +21,7 @@ import pandas as pd
 import requests
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data" / "processed" / "models_ready.csv"
 OUT = ROOT / "frontend" / "public" / "bike-thumbs"
 MAX_SIZE = (480, 300)        # fits the 16:10 frames at 2x for 240 px cards

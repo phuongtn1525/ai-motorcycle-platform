@@ -1,6 +1,6 @@
 """Build the Excel entry workbook of the equipment pilot from the CSV template.
 
-    venv/Scripts/python scripts/make_equipment_workbook.py
+    venv/Scripts/python scripts/equipment/make_equipment_workbook.py
 
 Reads data/equipment/pilot_equipment.csv and writes data/equipment/pilot_equipment.xlsx with:
   Entry   one row per model, flag cells restricted to yes / no / ns by a drop-down, the source
@@ -9,7 +9,7 @@ Reads data/equipment/pilot_equipment.csv and writes data/equipment/pilot_equipme
           Vietnamese), copied from docs/equipment_pilot.md
   Rules   the coding rules in short
 
-The workbook is the file to type into; scripts/equipment_pilot_check.py reads it when it exists
+The workbook is the file to type into; scripts/equipment/equipment_pilot_check.py reads it when it exists
 and falls back to the CSV otherwise. Re-running this script overwrites the workbook, so run it
 only before data entry starts (or after merging entered values back into the CSV).
 """
@@ -21,7 +21,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CSV = ROOT / "data" / "equipment" / "pilot_equipment.csv"
 XLSX = ROOT / "data" / "equipment" / "pilot_equipment.xlsx"
 
@@ -133,7 +133,7 @@ def main() -> None:
             c.alignment = Alignment(wrap_text=True, vertical="top")
     wr.append([])
     wr.append(["", "Full definitions and the decision rule: docs/equipment_pilot.md. Check progress and results: "
-                   "venv/Scripts/python scripts/equipment_pilot_check.py"])
+                   "venv/Scripts/python scripts/equipment/equipment_pilot_check.py"])
 
     wb.save(XLSX)
     print(f"wrote {XLSX.relative_to(ROOT)}: {len(df)} rows, {len(FLAGS)} flags")

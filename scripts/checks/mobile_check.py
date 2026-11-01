@@ -1,6 +1,6 @@
 """Screenshot every page of the site at phone and tablet widths and report horizontal overflow.
 
-    venv/Scripts/python scripts/mobile_check.py [--out docs/mobile_check/after] [--base http://127.0.0.1:3000]
+    venv/Scripts/python scripts/checks/mobile_check.py [--out docs/mobile_check/after] [--base http://127.0.0.1:3000]
 
 Needs the frontend dev server (npm run dev in frontend/) and Playwright with Chromium
 (`pip install playwright` then `python -m playwright install chromium`). The FastAPI backend is
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BIKE = "honda--cb650r--2026"
 PAGES = {
     "home": "/",

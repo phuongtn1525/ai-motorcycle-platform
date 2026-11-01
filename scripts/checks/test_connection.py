@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ (db.py)
 
 PASS, FAIL, WARN = "  [OK]  ", "  [X]   ", "  [!]   "
 failures = 0
@@ -210,7 +210,7 @@ def main() -> int:
     # ---------------------------------------------------------- kết luận
     print("\n" + "=" * 62)
     if failures == 0:
-        print(" TẤT CẢ ĐỀU PASS — chạy được: python scripts/load_to_supabase.py")
+        print(" TẤT CẢ ĐỀU PASS — chạy được: python scripts/pipeline/load_to_supabase.py")
     else:
         print(f" {failures} bước FAIL — sửa theo gợi ý ở trên rồi chạy lại.")
     print("=" * 62)

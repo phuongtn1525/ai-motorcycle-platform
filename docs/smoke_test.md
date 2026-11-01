@@ -1,6 +1,6 @@
 # AI consultant smoke test
 
-Run on 2026-10-14 10:24 against `http://127.0.0.1:3000` with `scripts/smoke_test_consultant.py` (Playwright, headless Chromium, 1280 × 900).
+Run on 2026-10-14 10:24 against `http://127.0.0.1:3000` with `scripts/checks/smoke_test_consultant.py` (Playwright, headless Chromium, 1280 × 900).
 
 `/api/health`: `{"status": "ok", "bikes": 165, "insights_chars": 4841}`
 

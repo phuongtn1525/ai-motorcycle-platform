@@ -9,7 +9,7 @@ the market picture, and ask an AI consultant (Vietnamese) for recommendations gr
 ```
 web_scraper_project (separate repo) ──► canonical_master.csv + price_history.csv
         │
-        ▼  scripts/prepare_for_db.py → scripts/load_to_supabase.py
+        ▼  scripts/pipeline/prepare_for_db.py → scripts/pipeline/load_to_supabase.py
 Supabase (PostgreSQL): models · price_history · views (v_models_analysis = all clean ≥200cc, v_models_market = market set)
         │                          ▲
         │                          └── notebooks 02/03 write price tiers & valuation (sql/06, sql/07)
@@ -61,7 +61,7 @@ venv/Scripts/python -m unittest discover -s backend/tests -t .
 # end-to-end RAG evaluation on 11 Vietnamese scenarios (~22 Gemini requests) -> backend/eval_report.md
 venv/Scripts/python -m backend.eval_rag
 # Gemini key / model smoke test
-venv/Scripts/python scripts/test_gemini.py
+venv/Scripts/python scripts/checks/test_gemini.py
 ```
 
 Gemini free tier: ~20 requests/day per model per project; when a model is out of quota the

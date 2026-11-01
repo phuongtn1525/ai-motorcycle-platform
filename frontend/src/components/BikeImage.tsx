@@ -7,7 +7,7 @@ import { tr } from '@/lib/i18n';
 // name, never another bike's picture. The frame has a fixed ratio so a slow image never moves
 // the layout; the image is fitted inside it (cut-outs and scene photos both stay whole).
 //
-// List views (thumb, card) load a 480 px WebP copy from /bike-thumbs/ (scripts/make_thumbnails.py):
+// List views (thumb, card) load a 480 px WebP copy from /bike-thumbs/ (scripts/pipeline/make_thumbnails.py):
 // the originals are up to 1.7 MB each and made the catalogue load ~49 MB. The bike page (hero)
 // loads the original. If a copy is missing the original is tried, then the placeholder.
 

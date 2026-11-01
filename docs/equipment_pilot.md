@@ -71,7 +71,7 @@ convenience and are not to be edited; the analysis re-reads them from Supabase.
 ## Where to type
 
 `data/equipment/pilot_equipment.xlsx` is the entry workbook, built from the CSV by
-`scripts/make_equipment_workbook.py`: sheet **Entry** has one row per model with the twelve
+`scripts/equipment/make_equipment_workbook.py`: sheet **Entry** has one row per model with the twelve
 flag cells restricted to `yes` / `no` / `ns` by a drop-down, the source page as a clickable
 link, the header and the identity columns frozen, and priority-1 rows tinted; sheet **Flags**
 repeats the definitions with the words to look for on English and Vietnamese pages; sheet
@@ -81,7 +81,7 @@ overwrites the file.
 
 ## Checking and analysing
 
-`scripts/equipment_pilot_check.py` validates the file (allowed values, a source and a date on
+`scripts/equipment/equipment_pilot_check.py` validates the file (allowed values, a source and a date on
 every finished row), prints the progress per priority, and once at least 25 rows are finished
 reports:
 

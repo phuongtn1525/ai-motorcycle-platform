@@ -1,7 +1,7 @@
 # Mobile layout check (2026-10-14)
 
 Every page of the site captured at 375 × 812 (phone) and 768 × 1024 (tablet) with
-`scripts/mobile_check.py` (Playwright, headless Chromium, device scale 2), before and after the
+`scripts/checks/mobile_check.py` (Playwright, headless Chromium, device scale 2), before and after the
 fixes below. The script also measures whether the document is wider than the viewport and
 lists any element that sticks out past the right edge outside a container that scrolls
 sideways on purpose. Both runs reported no page-level overflow; the problems were inside the
@@ -44,7 +44,7 @@ containers and visible only in the pictures.
 
 ```bash
 cd frontend && npm run dev          # http://127.0.0.1:3000
-venv/Scripts/python scripts/mobile_check.py --out docs/mobile_check/after
+venv/Scripts/python scripts/checks/mobile_check.py --out docs/mobile_check/after
 ```
 
 The first run needs `venv/Scripts/python -m pip install playwright` and

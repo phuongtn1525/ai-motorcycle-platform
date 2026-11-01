@@ -1,6 +1,6 @@
 """End-to-end smoke test of the AI consultant page before a demo.
 
-    venv/Scripts/python scripts/smoke_test_consultant.py [--base http://127.0.0.1:3000] [--out docs/smoke_test]
+    venv/Scripts/python scripts/checks/smoke_test_consultant.py [--base http://127.0.0.1:3000] [--out docs/smoke_test]
 
 Needs the frontend (npm run dev) and the FastAPI backend (uvicorn backend.main:app --port 8000)
 running, and Playwright with Chromium in the venv. It asks one English and one Vietnamese
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from playwright.sync_api import TimeoutError as PwTimeout, sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 QUESTIONS = [
     ("en", "I have a budget of 350 million VND. I ride in the city on weekdays and do a 200 km trip "
            "about once a month. Two years on a 150 cc scooter, 1.72 m tall. What should I look at?"),
@@ -61,7 +61,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     log = [f"# AI consultant smoke test", "",
            f"Run on {dt.datetime.now():%Y-%m-%d %H:%M} against `{args.base}` with "
-           f"`scripts/smoke_test_consultant.py` (Playwright, headless Chromium, 1280 × 900).", ""]
+           f"`scripts/checks/smoke_test_consultant.py` (Playwright, headless Chromium, 1280 × 900).", ""]
     h = health(args.base)
     log += [f"`/api/health`: `{json.dumps(h, ensure_ascii=False)}`", ""]
     if "error" in h:

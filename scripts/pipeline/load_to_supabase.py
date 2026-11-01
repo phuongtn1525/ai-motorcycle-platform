@@ -7,10 +7,10 @@ from pathlib import Path
 import pandas as pd
 from supabase import Client
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ (db.py)
 from db import ConfigError, get_admin_client  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MODELS_CSV = ROOT / "data" / "processed" / "models_ready.csv"
 HISTORY_CSV = ROOT / "data" / "processed" / "price_history_ready.csv"
 CHUNK = 200
@@ -43,7 +43,7 @@ def main() -> int:
         sb = get_admin_client()
     except ConfigError as e:
         print(f"ERROR: {e}")
-        print("\nChạy trước: python scripts/test_connection.py")
+        print("\nChạy trước: python scripts/checks/test_connection.py")
         return 1
 
     # ---------- models ----------
