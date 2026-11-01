@@ -4,7 +4,7 @@
 
 Each case runs the full pipeline (2 Gemini calls) and is checked by hard rules. On top of that,
 every number-with-unit in the generated text (cc, HP, Nm, kg, mm, triệu/tỷ) is checked against
-the DB facts of the bike it describes ("grounding"). Results go to backend/eval_report.md.
+the DB facts of the bike it describes ("grounding"). Results go to docs/rag_eval_report.md.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typing import Callable
 from backend.models.schemas import RecommendRequest, RecommendResponse
 from backend.rag.pipeline import LlmError, RateLimited, recommend
 
-REPORT = Path(__file__).with_name("eval_report.md")
+REPORT = Path(__file__).resolve().parents[1] / "docs" / "rag_eval_report.md"
 TR = 1_000_000
 
 

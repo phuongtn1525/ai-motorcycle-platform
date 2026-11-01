@@ -1,37 +1,32 @@
 # Elarus — market intelligence & AI recommendations for big bikes in Vietnam
 
 Capstone project (COMP1682.1). A web platform for motorcycles ≥200cc sold through official
-distributors in Vietnam: browse and compare 180 models with their official listed prices, read
-the market picture, and ask an AI consultant (Vietnamese) for recommendations grounded in real data.
+distributors in Vietnam: browse and compare 212 models with their official listed prices and
+price history, read the market picture (180 models: those on sale and discontinued ones that
+nothing replaces), and ask an AI consultant (English or Vietnamese) for recommendations grounded
+in the data.
 
 ## Architecture
 
-```
-web_scraper_project (separate repo) ──► canonical_master.csv + price_history.csv
-        │
-        ▼  scripts/pipeline/prepare_for_db.py → scripts/pipeline/load_to_supabase.py
-Supabase (PostgreSQL): models · price_history · views (v_models_analysis = all clean ≥200cc, v_models_market = market set)
-        │                          ▲
-        │                          └── notebooks 02/03 write price tiers & valuation (sql/06, sql/07)
-        ├──► React frontend (reads Supabase directly with the publishable key)
-        └──► FastAPI RAG backend (backend/) ◄── /api/* forwarded by frontend/server.ts
-                     │
-                     └──► Gemini (needs extraction → deterministic retrieval → ranking)
-```
+A crawler (separate repository) writes two CSV files; `scripts/pipeline/` cleans and loads them
+into Supabase; the notebooks analyse the data and write back price tiers and valuations; the
+React frontend reads the database views directly; a FastAPI service answers the AI consultant
+with Gemini. The parts, the data flow and the rules between them are described in
+[`docs/architecture.md`](docs/architecture.md); the database schema in [`docs/erd.md`](docs/erd.md).
 
 | Page | What it shows | Data |
 |---|---|---|
-| `/catalog` | filterable, sortable table of all models + charts | `v_models_analysis` |
+| `/` | headline figures and the bikes priced lowest for their specifications | `v_models_market` |
+| `/catalog` | all models as cards or a sortable table, with filters and charts | `v_models_analysis` |
+| `/bike/:model_key` | one model: image, specifications, market position, price history | `v_models_analysis`, `price_history` |
 | `/compare` | up to 3 models side by side (shareable `?bikes=` URL) | `v_models_analysis` |
-| `/market` | segment prices, 4 price–performance tiers, spec-based valuation, price changes | `v_models_market` + `price_history` |
-| `/consultant` | AI consultant: Vietnamese chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
+| `/market` | segment prices, price–performance tiers, spec-based valuation, price changes | `v_models_market`, `price_history` |
+| `/consultant` | AI consultant: chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
 
-The database schema (two tables, six views, keys and constraints) is drawn in `docs/erd.md`
-(Mermaid) and `docs/erd.png`.
-
-Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks), `01_market_intel` (EDA → `market_insights.md`, the RAG's
-background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression`
-(Random Forest valuation, out-of-fold).
+Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks),
+`01_market_intel` (EDA → `market_insights.md`, the consultant's background knowledge),
+`02_ml_modeling` (K-Means price tiers), `03_price_regression` (Random Forest valuation,
+out-of-fold).
 
 ## Setup
 
@@ -58,7 +53,7 @@ npm run dev
 ```bash
 # offline unit tests of retrieval + anti-hallucination guardrails (no API calls)
 venv/Scripts/python -m unittest discover -s backend/tests -t .
-# end-to-end RAG evaluation on 11 Vietnamese scenarios (~22 Gemini requests) -> backend/eval_report.md
+# end-to-end RAG evaluation on 11 Vietnamese scenarios (~22 Gemini requests) -> docs/rag_eval_report.md
 venv/Scripts/python -m backend.eval_rag
 # Gemini key / model smoke test
 venv/Scripts/python scripts/checks/test_gemini.py

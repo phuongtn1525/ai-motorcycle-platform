@@ -1,0 +1,117 @@
+# Architecture
+
+Elarus is built as a chain of small parts that each own one job and hand over to the next
+through a file or a database view. Nothing downstream reaches into the internals of a part
+upstream: the web pages never see the scraper, the AI consultant never queries raw tables, and
+the analysis notebooks write their results to files that are loaded by a separate step. This
+document describes those parts, the direction in which data moves between them, and the rules
+that keep the boundaries in place.
+
+## The parts and their boundaries
+
+| Part | Where | Owns | Hands over |
+|---|---|---|---|
+| Crawler | separate repository `web_scraper_project` | fetching the official Vietnamese pages, one canonical row per model, the quality gate | `canonical_master.csv`, `price_history.csv` |
+| Data preparation | `scripts/pipeline/` | cleaning rules, derived columns, the superseded-model map, the load | rows in table `models` and `price_history` |
+| Database | Supabase (PostgreSQL), `sql/` | storage, the populations as views, read-only access for the public key | views `v_models_clean`, `v_models_analysis`, `v_models_market` |
+| Analysis and models | `notebooks/` | EDA, price tiers (K-Means), valuation (Random Forest) | `market_insights.md`, generated `sql/06`, `sql/07` |
+| Web frontend | `frontend/` | the pages people use | nothing; it only reads |
+| Recommendation API | `backend/` | the AI consultant | JSON answers to `/api/recommend` |
+| Checks | `scripts/checks/`, `backend/tests/` | connection, layout, end-to-end and offline tests | reports in `docs/` |
+
+## How data moves
+
+```mermaid
+flowchart LR
+    subgraph crawl [web_scraper_project]
+        sites[Official VN sites] --> scrapers[Brand scrapers] --> canon[build_canonical + validate]
+    end
+    canon -->|canonical_master.csv<br/>price_history.csv| prep[scripts/pipeline/prepare_for_db.py]
+    prep -->|models_ready.csv| load[scripts/pipeline/load_to_supabase.py]
+    load --> db[(Supabase: models, price_history)]
+    db -->|v_models_analysis| nb[notebooks 02, 03]
+    nb -->|sql/06, sql/07| db
+    db -->|v_models_market| eda[notebook 01] -->|market_insights.md| api
+    db -->|views, publishable key| web[frontend]
+    db -->|v_models_market| api[backend: FastAPI + Gemini]
+    web -->|/api/* via server.ts| api
+```
+
+Every arrow is one of three things: a CSV file, a database view, or an HTTP call. A change on
+one side of an arrow can be checked without running the other side. For example,
+`prepare_for_db.py` can be re-run on the same CSV and must produce the same output byte for byte.
+
+## Dependency rules
+
+- Only the scripts in `scripts/pipeline/` write to the database, with the secret key from the
+  root `.env`. The frontend uses the publishable key, which row-level security limits to reads.
+- Readers use views, never the raw table. Each population (all clean models, models of 200 cc
+  and above, the market without superseded models) is one view, so a rule such as "exclude
+  superseded models" is written once in SQL and not repeated in every reader.
+- The Gemini key exists only on the server. The browser calls `/api/*`, which `frontend/server.ts`
+  forwards to FastAPI; the key is never in the frontend bundle.
+- Generated files (`sql/06`, `sql/07`, `market_insights.md`, `notebooks/spec_crosscheck.md`) are
+  never edited by hand. To change one, change the code that writes it.
+- A value is either crawled from an official page, with its URL, or left empty. No part of the
+  system estimates a price or a specification.
+
+## Inside the recommendation API
+
+The backend follows the same idea at a smaller scale: each layer depends only on the layers
+below it.
+
+| Layer | Files | Role |
+|---|---|---|
+| HTTP | `main.py`, `routers/recommend.py` | request handling, error codes, language of error messages |
+| Contracts | `models/schemas.py` | request and response models, the JSON schemas Gemini must follow |
+| Use case | `rag/pipeline.py` | extract needs, retrieve, rank and explain, validate |
+| Domain logic | `rag/retrieval.py`, `rag/prompts.py` | deterministic filters and scores; the instructions given to the model |
+| Data access | `rag/catalog.py`, `config.py` | the cached catalogue from `v_models_market`, settings from `.env` |
+
+Retrieval is plain Python with no model call, so it is covered by offline tests
+(`backend/tests/`). The language model only ranks the candidates that retrieval returns, and
+every number shown on a recommendation card is read from the database row, not from the
+model's text.
+
+## Inside the frontend
+
+| Layer | Folder | Role |
+|---|---|---|
+| Pages | `src/pages/` | one component per route: home, catalogue, bike, compare, market, consultant |
+| Components | `src/components/` | `layout/` (header, footer), `catalog/` (filters, table, card grid, charts), `BikeImage` |
+| Shared logic | `src/lib/` | Supabase client and cached queries, display vocabulary and number formats, the EN/VN switch |
+
+All source files are TypeScript. Pages may use components and shared logic; components do not
+import pages; `lib/` imports neither.
+
+## Repository map
+
+```
+ai-motorcycle-platform/
+├── backend/                FastAPI recommendation API (see above) and its tests
+├── data/
+│   ├── raw/                hand-off files from the crawler (not in git)
+│   ├── processed/          outputs of the preparation and the notebooks (not in git)
+│   ├── specs/              official spec sheets and the model-year register (checks only)
+│   └── equipment/          equipment pilot workbook
+├── docs/                   architecture, ERD, evaluation and check reports
+├── frontend/               React + Vite + Tailwind v4, served by server.ts
+├── notebooks/              00 preparation, 01 EDA, 02 tiers, 03 valuation, figures
+├── scripts/
+│   ├── db.py               shared Supabase helper
+│   ├── pipeline/           prepare, load, spec cross-check, thumbnails
+│   ├── checks/             connection, Gemini, mobile layout, consultant smoke test
+│   └── equipment/          equipment pilot tools
+└── sql/                    numbered migrations
+```
+
+## Checking that the parts still fit
+
+| Check | Command | Needs |
+|---|---|---|
+| Retrieval and guardrails | `venv/Scripts/python -m unittest discover -s backend/tests -t .` | nothing (offline) |
+| Frontend types and build | `npm run lint` and `npx vite build` in `frontend/` | nothing |
+| Database connection and keys | `venv/Scripts/python scripts/checks/test_connection.py` | `.env` |
+| Pages on phone and tablet widths | `venv/Scripts/python scripts/checks/mobile_check.py` | running site |
+| Consultant end to end | `venv/Scripts/python scripts/checks/smoke_test_consultant.py` | running site, 4 Gemini calls |
+| RAG evaluation | `venv/Scripts/python -m backend.eval_rag` | about 22 Gemini calls |
