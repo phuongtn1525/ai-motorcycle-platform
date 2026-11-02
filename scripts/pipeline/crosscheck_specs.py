@@ -1,14 +1,19 @@
-"""Cross-check the crawled specifications against the hand-saved official spec sheets.
+"""Cross-check the crawled specifications against the user's register.
 
-data/specs/*.pdf are spec pages copied by hand from each brand's official Vietnamese site
-(May 2026). They are NOT a data source for the platform: this script only measures how well the
-crawl (data/processed/models_ready.csv) agrees with them, field by field.
+`data/specs/All Brand Model.docx` is the user's register of the models each brand sells, with
+a specification sheet and the standard equipment under each model heading. Since 2026-11-02 it
+replaces the hand-saved PDF spec sheets of May 2026 as the reference for this check (user
+decision). It is NOT a data source for specifications: this script only measures how well the
+crawl (data/processed/models_ready.csv) agrees with it, field by field. The register supplies
+model years and equipment only (extract_model_years.py, extract_equipment.py).
 
-Prices in the PDFs are ignored on purpose: some were taken from third-party launch coverage,
-and a VN price must come from an official or dealer page (CLAUDE.md section 6).
+Register headings are matched to model_key through data/specs/model_year_register.csv, written
+by extract_model_years.py from the same headings, so run that script first after editing the
+docx. The register describes the model now on sale under each name, so an older row that shares
+the name (a Ducati row of the old site) is not compared.
 
 Outputs:
-  data/processed/spec_crosscheck.csv   one row per (PDF model, DB model, field)
+  data/processed/spec_crosscheck.csv   one row per (register model, field)
   notebooks/spec_crosscheck.md         summary for the report
 
 Usage: venv/Scripts/python scripts/pipeline/crosscheck_specs.py
@@ -18,63 +23,37 @@ from __future__ import annotations
 import re
 import sys
 import unicodedata
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import pandas as pd
-from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
-SPECS_DIR = ROOT / "data" / "specs"
+DOCX = ROOT / "data" / "specs" / "All Brand Model.docx"
+REGISTER_CSV = ROOT / "data" / "specs" / "model_year_register.csv"
 MODELS_CSV = ROOT / "data" / "processed" / "models_ready.csv"
 OUT_CSV = ROOT / "data" / "processed" / "spec_crosscheck.csv"
 OUT_MD = ROOT / "notebooks" / "spec_crosscheck.md"
 
-PDF_BRAND = {
-    "Aprilia": "aprilia", "BMW Motorrad": "bmw", "CFMOTO": "cfmoto", "Ducati": "ducati",
-    "Harley Davidson": "harley_davidson", "Honda": "honda", "Kawasaki": "kawasaki",
-    "Moto Guzzi": "moto_guzzi", "Royal Enfield": "royal_enfield", "Triumph": "triumph",
-    "Yamaha": "yamaha",
-}
-
-# PDF name -> DB name, both normalised with norm_name(), where the two spell a model differently.
-# Only the same model under another spelling; a different trim (Ninja H2 vs H2 Carbon, Z1100 vs
-# Z1100 SE, Panigale V2 vs V2 S, Rebel 1100 DCT) is left unmatched.
-ALIASES = {
-    "aprilia": {"tuonov4factory1100": "tuonov4factory", "tuonov41100": "tuonov4",
-                "rsv41100": "rsv4base", "rsv41100factory": "rsv4factory"},
-    "bmw": {"r1300gsa": "r1300gsadventure"},
-    "ducati": {"monster": "monster937", "supersport950s": "newsupersport950s"},
-    "honda": {"africatwinsport": "africatwinbanadventuresports"},
-    "kawasaki": {"eliminator": "eliminator500"},
-    "moto_guzzi": {"v100mandello": "v100"},
-    "royal_enfield": {"himalayan450": "newhimalayan450"},
-    "triumph": {"scambler400x": "scrambler400x"},   # typo in the PDF header
-    "yamaha": {"r9": "yzfr9", "mt07": "mt07"},
-}
-NAME_NOISE = ["aprilia", "cfmoto", "moto guzzi", "qjmotor", "brixton", "benda", "voge",
-              "e-clutch", "ban tieu chuan"]
-
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 NUM = r"\d+(?:[.,]\d+)*"
-# label regex, value regex (searched in the text that follows the label), tolerance
+# field -> (label regex on the accent-free, lower-case label, tolerance)
 FIELDS = {
-    # a bare number right after the label also counts ("Dung tich 1200")
-    "displacement_cc": (r"displacement|dung tich(?: xi lanh| dong co)?\b(?! binh)|engine capacity",
-                        rf"^\W*\(?(?:cc\)?\W*)?({NUM})(?=\s*(?:cc|cm3|cm³|\s|$))|({NUM})\s*(?:cc|cm3|cm³)", 0.01),
-    "horsepower_hp": (r"maximum power|max(?:imum)? output|horsepower|cong suat(?: cuc dai| toi da)?|\bpower\b",
-                      None, 0.03),
-    "torque_nm": (r"maximum torque|engine torque|\btorque\b|mo-?men xoan(?: cuc dai| toi da)?",
-                  rf"({NUM})\s*n\s*[.•·\-]?\s*m\b", 0.03),
-    "weight_kg": (r"curb mass|kerb weight|wet weight|weight,? in running order|unladen weight|"
-                  r"dry weight|trong luong|khoi luong|\bweight\b|wet volume",
-                  rf"({NUM})\s*kg\b", 0.02),
-    # "820 - 840 mm" (adjustable seat) gives both ends
-    "seat_height_mm": (r"seat height|saddle height|chieu cao yen",
-                       rf"({NUM})(?:\s*[-–]\s*({NUM}))?\s*mm\b", 0.01),
-    "tank_liter": (r"fuel tank capacity|fuel capacity|usable tank volume|tank capacity|"
-                   r"dung tich binh (?:xang|nhien lieu)|binh xang",
-                   rf"({NUM})\s*(?:l|lit|litre|liter|lít)\b(?!\s*/)", 0.03),
+    "displacement_cc": (r"^dung tich(?! binh| thung)", 0.01),
+    "horsepower_hp": (r"^cong suat", 0.03),
+    "torque_nm": (r"^mo[- ]?men", 0.03),
+    "weight_kg": (r"^(trong|khoi) luong", 0.02),
+    "seat_height_mm": (r"^(chieu|do) cao yen", 0.01),
+    "tank_liter": (r"^(dung tich )?binh (xang|nhien lieu)", 0.03),
 }
-WINDOW = 90   # characters after a label in which its value must appear
+VALUE = {
+    "displacement_cc": rf"({NUM})\s*(?:cc|cm3|cm³)",
+    "torque_nm": rf"({NUM})\s*nm\b",
+    "weight_kg": rf"({NUM})\s*kg\b",
+    "seat_height_mm": rf"({NUM})(?:\s*[-–]\s*({NUM}))?\s*mm\b",
+    "tank_liter": rf"({NUM})\s*(?:l|lit|lít)\b",
+}
 
 
 def strip_accents(s: str) -> str:
@@ -82,16 +61,8 @@ def strip_accents(s: str) -> str:
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
 
-def norm_name(name: str) -> str:
-    s = strip_accents(name).lower().replace("’", "'")
-    s = re.sub(r"[™®]|\(\d{4}\)", " ", s)
-    for noise in NAME_NOISE:
-        s = s.replace(noise, " ")
-    return re.sub(r"[^a-z0-9]", "", s)
-
-
 def to_number(raw: str) -> float | None:
-    """VN/EN number: '1.084' or '1,084' (thousands) = 1084, '16,5' = 16.5, '1,474' = 1474."""
+    """VN number: '1.084' = 1084, '16,5' = 16.5."""
     s = raw.strip()
     if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
         return float(re.sub(r"[.,]", "", s))
@@ -101,76 +72,60 @@ def to_number(raw: str) -> float | None:
         return None
 
 
-def parse_power(windows: list[str]) -> float | None:
-    """Published HP/PS wins over every label; kW is converted (x 1.341) only when no sheet line
-    gives HP. Handles Triumph's "57.5/6100 kW/rpm" (power/rpm)."""
-    for text in windows:
-        m = re.search(rf"({NUM})\s*(?:hp|ps|bhp|ma luc)\b", text)
-        if m:
-            return to_number(m.group(1))
-    for text in windows:
-        m = re.search(rf"({NUM})(?:/{NUM})?\s*kw\b", text)
-        if m:
-            return round(to_number(m.group(1)) * 1.341, 1)
-    return None
+def read_register(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """heading -> [(label, value), ...] of every 'label: value' line under it."""
+    body = ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W + "body")
+    blocks, cur = {}, None
+    for p in body.iter(W + "p"):
+        style = p.find(f"{W}pPr/{W}pStyle")
+        style = style.get(W + "val") if style is not None else ""
+        text = "".join(t.text or "" for t in p.iter(W + "t")).strip()
+        if style == "Heading3":
+            cur = blocks.setdefault(text, [])
+        elif cur is not None and ":" in text:
+            label, value = text.split(":", 1)
+            cur.append((strip_accents(label.strip()).lower(), value.strip()))
+    return blocks
 
 
-def weight_type(label: str, after: str) -> str:
-    text = f"{label} {after[:25]}"
-    if re.search(r"dry|\bkho\b", text):
+def weight_type(label: str) -> str:
+    if re.search(r"khong xang|no fuel|without fuel", label):   # Ducati: "ướt (không xăng)"
+        return "wet_no_fuel"
+    if re.search(r"\bkho\b|dry", label):
         return "dry"
-    if re.search(r"wet|curb|kerb|running order|road ready|\buot\b|ready", text):
+    if re.search(r"\but\b|uot|wet|xang|running|ready|van hanh", label):   # "90% xăng" = fuelled
         return "wet"
     return "unspecified"
 
 
-def read_pdf_models(pdf: Path) -> list[dict]:
-    text = "\n".join(page.extract_text() or "" for page in PdfReader(pdf).pages)
-    lines = [l.strip() for l in text.splitlines()]
-    # A header is "<name> (<year>) – <segment> – <price>VND"; a wrapped header puts the price
-    # alone on the next line. The price is discarded (see module docstring).
-    headers = []
-    for i, line in enumerate(lines):
-        if re.search(r"\s[–-]\s", line) and (re.search(r"VND\s*$", line)
-                                             or (i + 1 < len(lines) and re.fullmatch(r"[\d.]+VND", lines[i + 1]))):
-            headers.append(i)
-    models = []
-    for n, start in enumerate(headers):
-        end = headers[n + 1] if n + 1 < len(headers) else len(lines)
-        head = lines[start]
-        name = re.split(r"\s[–-]\s", head)[0]
-        year = re.search(r"\((\d{4})\)", name)
-        body = strip_accents(" ".join(lines[start + 1:end])).lower()
-        models.append({"pdf_name": re.sub(r"\s*\(\d{4}\)", "", name).replace("™", "").replace("®", "").strip(),
-                       "pdf_year": int(year.group(1)) if year else None,
-                       "specs": parse_specs(body)})
-    return models
-
-
-def parse_specs(body: str) -> dict:
-    """field -> list of (value, kind). Most fields keep the first value found; weight keeps one
-    value per definition (dry / wet / unspecified) and seat height every option (standard and
-    low seat), so the crawl is compared with the matching figure."""
+def parse_specs(lines: list[tuple[str, str]]) -> dict:
+    """field -> list of (value, kind). Weight keeps one value per definition (dry / wet /
+    unspecified) and seat height every option (standard and low seat), so the crawl is compared
+    with the matching figure."""
     specs = {}
-    for field, (label_re, value_re, _) in FIELDS.items():
-        hits = list(re.finditer(label_re, body))
-        if field == "horsepower_hp":
-            value = parse_power([body[m.end():m.end() + WINDOW] for m in hits])
-            if value:
-                specs[field] = [(value, None)]
-            continue
+    for field, (label_re, _) in FIELDS.items():
         found = []
-        for m in hits:
-            window = body[m.end():m.end() + WINDOW]
-            values = list(re.finditer(value_re, window))
-            if field == "seat_height_mm":
-                found += [(to_number(g), None) for v in values for g in v.groups() if g]
-            elif values:
-                v = values[0]
-                kind = weight_type(m.group(0), window[v.end():]) if field == "weight_kg" else None
-                found.append((to_number(next(g for g in v.groups() if g)), kind))
-                if field != "weight_kg":
-                    break
+        for label, value in lines:
+            if not re.search(label_re, label):
+                continue
+            low = value.lower()
+            if field == "horsepower_hp":
+                # published HP / PS wins; kW is converted only when the line gives nothing else
+                m = re.search(rf"({NUM})\s*(?:hp|ps|bhp|mã lực)\b", low)
+                if m:
+                    found.append((to_number(m.group(1)), None))
+                else:
+                    m = re.search(rf"({NUM})\s*kw\b", low)
+                    if m:
+                        found.append((round(to_number(m.group(1)) * 1.341, 1), None))
+            elif field == "seat_height_mm":
+                found += [(to_number(g), None) for v in re.finditer(VALUE[field], low) for g in v.groups() if g]
+            else:
+                m = re.search(VALUE[field], low)
+                if m:
+                    found.append((to_number(m.group(1)), weight_type(label) if field == "weight_kg" else None))
+            if found and field not in ("weight_kg", "seat_height_mm"):
+                break
         found = [(v, k) for v, k in found if v]
         if field == "weight_kg":   # first value of each definition
             found = list({k: (v, k) for v, k in reversed(found)}.values())[::-1]
@@ -180,11 +135,11 @@ def parse_specs(body: str) -> dict:
 
 
 def compare(field: str, crawl: float, crawl_wtype, found: list, tol: float):
-    """-> (sheet value used, its kind, status: match / mismatch / different_definition)"""
+    """-> (register value used, its kind, status: match / mismatch / different_definition)"""
     def status(v):
         return "match" if abs(crawl - v) <= tol * max(abs(v), 1) else "mismatch"
     if field == "weight_kg":
-        want = {"wet": "wet", "kerb": "wet", "dry": "dry"}.get(crawl_wtype)
+        want = {"wet": "wet", "kerb": "wet", "dry": "dry", "wet_no_fuel": "wet_no_fuel"}.get(crawl_wtype)
         same = [(v, k) for v, k in found if k == want] if want else []
         if same:
             v, k = same[0]
@@ -193,8 +148,8 @@ def compare(field: str, crawl: float, crawl_wtype, found: list, tol: float):
             if status(v) == "match":
                 return v, k, "match"
         v, k = found[0]
-        # crawl is wet and the sheet gives only dry (or the reverse): not comparable
-        if want and k in ("wet", "dry") and k != want:
+        # crawl is wet and the register gives only dry (or the reverse): not comparable
+        if want and k in ("wet", "dry", "wet_no_fuel") and k != want:
             return v, k, "different_definition"
         return v, k, "mismatch"
     if field == "seat_height_mm":
@@ -205,68 +160,43 @@ def compare(field: str, crawl: float, crawl_wtype, found: list, tol: float):
     return v, k, status(v)
 
 
-def match(brand: str, pdf_name: str, pdf_year, db: pd.DataFrame) -> list[str]:
-    key = norm_name(pdf_name)
-    key = ALIASES.get(brand, {}).get(key, key)
-    cands = db[(db["brand"] == brand) & (db["_norm"] == key)]
-    if len(cands) > 1 and pdf_year is not None:
-        same_year = cands[cands["model_year"] == pdf_year]
-        if len(same_year):
-            cands = same_year
-    return cands["model_key"].tolist()
-
-
 def main() -> None:
-    db = pd.read_csv(MODELS_CSV)
-    # A sheet describes the bikes of the site it was saved from. The Ducati sheets were saved
-    # from ducativietnam.com in May 2026; since 2026-10-30 Ducati is crawled from
-    # ducatiasiapacific.com/vietnam, whose models are newer generations under the same names
-    # (890 cc Multistrada V2 S against the sheet's 937 cc), so only the rows crawled from the old
-    # site are compared with those sheets.
-    old_ducati = db["source_url_crawl"].fillna("").str.contains("ducativietnam.com", regex=False)
-    db = db[(db["brand"] != "ducati") | old_ducati].copy()
-    db["_norm"] = db["model_name"].map(norm_name)
-    rows, unmatched, seen = [], [], set()
-    for pdf in sorted(SPECS_DIR.glob("*.pdf")):
-        brand = PDF_BRAND[pdf.stem.replace(" Motorcycles", "")]
-        for m in read_pdf_models(pdf):
-            keys = match(brand, m["pdf_name"], m["pdf_year"], db)
-            if not keys:
-                unmatched.append((brand, m["pdf_name"]))
-                continue
-            for key in keys:
-                if key in seen:   # the same model listed twice in a PDF: compare once
-                    continue
-                seen.add(key)
-                rec = db.loc[db["model_key"] == key].iloc[0]
-                for field, (_, _, tol) in FIELDS.items():
-                    crawl, found = rec[field], m["specs"].get(field)
-                    sheet = kind = None
-                    if pd.isna(crawl) and not found:
-                        status = "both_missing"
-                    elif not found:
-                        status = "pdf_missing"
-                    elif pd.isna(crawl):
-                        status, (sheet, kind) = "crawl_missing", found[0]
-                    else:
-                        sheet, kind, status = compare(field, crawl, rec["weight_type"], found, tol)
-                    rows.append({"brand": brand, "model_key": key, "pdf_name": m["pdf_name"],
-                                 "ambiguous_year": len(keys) > 1, "field": field,
-                                 "crawl_value": crawl, "pdf_value": sheet,
-                                 "diff_pct": (round(100 * (crawl - sheet) / sheet, 1)
-                                              if sheet is not None and not pd.isna(crawl) else None),
-                                 "crawl_source": rec[f"{field}_source"],
-                                 "crawl_weight_type": rec["weight_type"] if field == "weight_kg" else None,
-                                 "pdf_weight_type": kind if field == "weight_kg" else None,
-                                 "status": status})
+    db = pd.read_csv(MODELS_CSV).set_index("model_key")
+    register = pd.read_csv(REGISTER_CSV)
+    blocks = read_register(DOCX)
+    rows = []
+    for key, heading in zip(register.model_key, register.register_heading):
+        if key not in db.index:
+            continue
+        rec = db.loc[key]
+        specs = parse_specs(blocks[heading])
+        for field, (_, tol) in FIELDS.items():
+            crawl, found = rec[field], specs.get(field)
+            value = kind = None
+            if pd.isna(crawl) and not found:
+                status = "both_missing"
+            elif not found:
+                status = "register_missing"
+            elif pd.isna(crawl):
+                status, (value, kind) = "crawl_missing", found[0]
+            else:
+                value, kind, status = compare(field, crawl, rec["weight_type"], found, tol)
+            rows.append({"brand": rec["brand"], "model_key": key, "register_heading": heading,
+                         "field": field, "crawl_value": crawl, "register_value": value,
+                         "diff_pct": (round(100 * (crawl - value) / value, 1)
+                                      if value is not None and not pd.isna(crawl) else None),
+                         "crawl_source": rec[f"{field}_source"],
+                         "crawl_weight_type": rec["weight_type"] if field == "weight_kg" else None,
+                         "register_weight_type": kind if field == "weight_kg" else None,
+                         "status": status})
     out = pd.DataFrame(rows)
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
-    write_summary(out, unmatched, db)
+    write_summary(out, db, register)
     print(f"Wrote {OUT_CSV.relative_to(ROOT)} ({len(out)} rows) and {OUT_MD.relative_to(ROOT)}")
 
 
-def write_summary(out: pd.DataFrame, unmatched: list, db: pd.DataFrame) -> None:
+def write_summary(out: pd.DataFrame, db: pd.DataFrame, register: pd.DataFrame) -> None:
     compared = out[out["status"].isin(["match", "mismatch"])]
     by_field = (compared.groupby("field")["status"].agg(n="size", match=lambda s: (s == "match").sum())
                 .reindex(list(FIELDS)).fillna(0).astype(int).astype(object))
@@ -274,33 +204,31 @@ def write_summary(out: pd.DataFrame, unmatched: list, db: pd.DataFrame) -> None:
     mism = compared[compared["status"] == "mismatch"].sort_values(["field", "brand", "model_key"])
     n_models = out["model_key"].nunique()
     total, ok = len(compared), int((compared["status"] == "match").sum())
-    brands_db = set(db["brand"])
-    brands_pdf = set(out["brand"])
+    not_in_register = sorted(set(db.index[db["is_big_displacement"] & ~db["is_superseded"]]) - set(out["model_key"]))
 
     md = [
-        "# Crawl vs hand-saved spec sheets",
+        "# Crawl vs the user's register",
         "",
         "*Generated by `scripts/pipeline/crosscheck_specs.py`; do not edit by hand.*",
         "",
-        "The spec sheets in `data/specs/` were copied by hand from each brand's official Vietnamese",
-        "site (May 2026). They are used only to check the crawled specifications, never as a data",
-        "source. Their prices are ignored: some came from third-party launch coverage.",
+        "`data/specs/All Brand Model.docx` is the user's register of current models, with a",
+        "specification sheet per model. It is used only to check the crawled specifications, never",
+        "as a source of them (it supplies model years and equipment). Since 2026-11-02 it replaces",
+        "the PDF spec sheets saved in May 2026 as the reference for this check.",
         "",
-        f"- PDF models matched to the catalogue: **{n_models}** of {len(db)} catalogue models",
-        f"  ({len(brands_pdf)} of {len(brands_db)} brands; no sheet for: "
-        f"{', '.join(sorted(brands_db - brands_pdf))}).",
-        f"- PDF models with no catalogue counterpart (other trims, scooters, models not crawled): "
-        f"{len(unmatched)}.",
+        f"- Register models matched to the catalogue: **{n_models}** of {len(db)} catalogue models.",
+        f"- Market models (>= 200 cc, not superseded) the register does not describe: {len(not_in_register)}"
+        + (f" ({', '.join(not_in_register)})" if not_in_register else "") + ".",
         f"- Field values compared (both sides present): **{total}**; agreeing within tolerance: "
         f"**{ok} ({100 * ok / total:.1f}%)**.",
-        f"- Weights not compared because the two sides use different definitions (crawl wet, sheet "
+        f"- Weights not compared because the two sides use different definitions (crawl wet, register "
         f"dry only, or the reverse): {int((out['status'] == 'different_definition').sum())}.",
         "",
         "| Field | Tolerance | Compared | Agree | Agreement |",
         "|---|---|---|---|---|",
     ]
     for field, r in by_field.iterrows():
-        md.append(f"| {field} | ±{FIELDS[field][2]:.0%} | {r['n']} | {r['match']} | "
+        md.append(f"| {field} | ±{FIELDS[field][1]:.0%} | {r['n']} | {r['match']} | "
                   f"{'' if pd.isna(r['agreement']) else f'{r.agreement:.1f}%'} |")
     by_src = (compared.groupby("crawl_source")["status"]
               .agg(n="size", match=lambda s: (s == "match").sum()).sort_values("n", ascending=False))
@@ -309,21 +237,17 @@ def write_summary(out: pd.DataFrame, unmatched: list, db: pd.DataFrame) -> None:
     for src, r in by_src.iterrows():
         md.append(f"| {src} | {r['n']} | {r['match']} | {100 * r['match'] / r['n']:.1f}% |")
     md += ["", "Tolerances absorb rounding and PS-vs-hp (1 PS = 0.986 hp). Weight is compared with the",
-           "sheet figure of the same definition (dry with dry, wet/kerb with wet) when both are known;",
+           "register figure of the same definition (dry with dry, wet/kerb with wet, wet without fuel",
+           "with wet without fuel) when both are known;",
            "seat height agrees if any listed seat option (standard or low) agrees.",
            "", f"## Mismatches ({len(mism)})", "",
-           "| Brand | Model | Field | Crawl | Sheet | Diff | Weight type (crawl / sheet) |",
+           "| Brand | Model | Field | Crawl | Register | Diff | Weight type (crawl / register) |",
            "|---|---|---|---|---|---|---|"]
     for _, r in mism.iterrows():
-        wt = (f"{r.crawl_weight_type} / {r.pdf_weight_type}" if r.field == "weight_kg" else "")
-        mark = " †" if r.ambiguous_year else ""
-        md.append(f"| {r.brand} | `{r.model_key}`{mark} | {r.field} | {r.crawl_value:g} | {r.pdf_value:g} | "
+        wt = (f"{r.crawl_weight_type} / {r.register_weight_type}" if r.field == "weight_kg" else "")
+        md.append(f"| {r.brand} | `{r.model_key}` | {r.field} | {r.crawl_value:g} | {r.register_value:g} | "
                   f"{r.diff_pct:+.1f}% | {wt} |")
-    if mism["ambiguous_year"].any():
-        md += ["", "† The sheet's model year matches none of the catalogue SKUs, so it was compared with",
-               "every SKU of that name; a difference may be a generation change, not an error."]
-    md += ["", "## PDF models not in the catalogue", "",
-           ", ".join(f"{b}: {n}" for b, n in unmatched), ""]
+    md.append("")
     OUT_MD.write_text("\n".join(md), encoding="utf-8")
 
 

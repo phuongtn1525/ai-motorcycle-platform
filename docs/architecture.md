@@ -40,6 +40,11 @@ flowchart LR
 Model years enter at the preparation step: `scripts/pipeline/extract_model_years.py` matches
 the user's register of current models (`data/specs/All Brand Model.docx`) to the catalogue and
 writes `data/specs/model_year_register.csv`, which `prepare_for_db.py` reads.
+`scripts/pipeline/extract_equipment.py` reads the equipment sections of the same register into
+`data/specs/equipment_register.csv` (14 tri-state flags per model), which `prepare_for_db.py`
+copies into the `equip_*` columns added by `sql/11_add_equipment.sql`. The bike page shows the
+equipment and the AI consultant may cite it, but it is not used in the price valuation or in
+the consultant's retrieval score.
 
 Every arrow is one of three things: a CSV file, a database view, or an HTTP call. A change on
 one side of an arrow can be checked without running the other side. For example,
@@ -96,7 +101,7 @@ ai-motorcycle-platform/
 ├── data/
 │   ├── raw/                hand-off files from the crawler (not in git)
 │   ├── processed/          outputs of the preparation and the notebooks (not in git)
-│   ├── specs/              official spec sheets and the model-year register (checks only)
+│   ├── specs/              the user's register (model years, equipment, spec check)
 │   └── equipment/          equipment pilot workbook
 ├── docs/                   architecture, ERD, evaluation and check reports
 ├── frontend/               React + Vite + Tailwind v4, served by server.ts

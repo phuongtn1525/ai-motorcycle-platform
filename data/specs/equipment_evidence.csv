@@ -1,0 +1,1271 @@
+model_key,flag,value,line
+aprilia--aprilia-rs660--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo 4 piston gắn radial, ABS góc cua"
+aprilia--aprilia-rs660--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS góc cua"
+aprilia--aprilia-rs660--na,connectivity,yes,"Màn hình: TFT màu, kết nối Aprilia MIA"
+aprilia--aprilia-rs660--na,cornering_abs,yes,IMU 6 trục: Yes
+aprilia--aprilia-rs660--na,cornering_abs,yes,ABS góc cua (3 mức): Yes
+aprilia--aprilia-rs660--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-rs660--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
+aprilia--aprilia-rs660--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Commute, Dynamic, Individual, Challenge, Time Attack)"
+aprilia--aprilia-rs660--na,tft_display,yes,"Màn hình: TFT màu, kết nối Aprilia MIA"
+aprilia--aprilia-rs660--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-rsv4-base--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 330 mm, cùm Brembo Stylema 4 piston gắn radial, ABS góc cua"
+aprilia--aprilia-rsv4-base--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS góc cua"
+aprilia--aprilia-rsv4-base--na,cornering_abs,yes,IMU 6 trục: Yes
+aprilia--aprilia-rsv4-base--na,cornering_abs,yes,ABS góc cua: Yes
+aprilia--aprilia-rsv4-base--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-rsv4-base--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
+aprilia--aprilia-rsv4-base--na,riding_modes,yes,"Chế độ lái: 6 chế độ (3 Road, 3 Track)"
+aprilia--aprilia-rsv4-base--na,tft_display,yes,Màn hình: TFT màu
+aprilia--aprilia-rsv4-base--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-rsv4-factory--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 330 mm, cùm Brembo Stylema 4 piston gắn radial, ABS góc cua"
+aprilia--aprilia-rsv4-factory--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS góc cua"
+aprilia--aprilia-rsv4-factory--na,cornering_abs,yes,IMU 6 trục: Yes
+aprilia--aprilia-rsv4-factory--na,cornering_abs,yes,ABS góc cua: Yes
+aprilia--aprilia-rsv4-factory--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-rsv4-factory--na,electronic_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0: Yes
+aprilia--aprilia-rsv4-factory--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX ø43 mm (ống phuộc phủ TiN), bán chủ động Smart EC 2.0, chỉnh nén/hồi/tải trước"
+aprilia--aprilia-rsv4-factory--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX (bình dầu phụ), bán chủ động Smart EC 2.0, chỉnh tải trước, nén & hồi"
+aprilia--aprilia-rsv4-factory--na,ohlins_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0: Yes
+aprilia--aprilia-rsv4-factory--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX ø43 mm (ống phuộc phủ TiN), bán chủ động Smart EC 2.0, chỉnh nén/hồi/tải trước"
+aprilia--aprilia-rsv4-factory--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX (bình dầu phụ), bán chủ động Smart EC 2.0, chỉnh tải trước, nén & hồi"
+aprilia--aprilia-rsv4-factory--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
+aprilia--aprilia-rsv4-factory--na,riding_modes,yes,"Chế độ lái: 6 chế độ (3 Road, 3 Track)"
+aprilia--aprilia-rsv4-factory--na,tft_display,yes,Màn hình: TFT màu
+aprilia--aprilia-rsv4-factory--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-tuareg-660--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 300 mm, cùm Brembo 2 piston, ABS"
+aprilia--aprilia-tuareg-660--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 260 mm, cùm Brembo 1 piston, ABS"
+aprilia--aprilia-tuareg-660--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-tuareg-660--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Urban, Explore, Off-road, Individual)"
+aprilia--aprilia-tuareg-660--na,tft_display,yes,Màn hình: TFT màu 5 inch
+aprilia--aprilia-tuareg-660--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-tuono-660--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo 4 piston gắn radial, ABS đa chế độ"
+aprilia--aprilia-tuono-660--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS đa chế độ"
+aprilia--aprilia-tuono-660--na,connectivity,no,Kết nối smartphone (Aprilia MIA): Tùy chọn
+aprilia--aprilia-tuono-660--na,cornering_abs,no,IMU 6 trục: Tùy chọn
+aprilia--aprilia-tuono-660--na,cornering_abs,no,ABS góc cua: Tùy chọn
+aprilia--aprilia-tuono-660--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-tuono-660--na,quickshifter,no,Sang số nhanh 2 chiều (AQS): Tùy chọn
+aprilia--aprilia-tuono-660--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Commute, Dynamic, Individual, Challenge, Time Attack)"
+aprilia--aprilia-tuono-660--na,tft_display,yes,Màn hình: TFT màu
+aprilia--aprilia-tuono-660--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-tuono-v4--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 330 mm, cùm Brembo M50 nguyên khối 4 piston gắn radial, ABS góc cua"
+aprilia--aprilia-tuono-v4--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS góc cua"
+aprilia--aprilia-tuono-v4--na,cornering_abs,yes,IMU 6 trục: Yes
+aprilia--aprilia-tuono-v4--na,cornering_abs,yes,ABS góc cua: Yes
+aprilia--aprilia-tuono-v4--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-tuono-v4--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
+aprilia--aprilia-tuono-v4--na,riding_modes,yes,"Chế độ lái: 6 chế độ (3 Road, 3 Track)"
+aprilia--aprilia-tuono-v4--na,tft_display,yes,Màn hình: TFT màu 5 inch
+aprilia--aprilia-tuono-v4--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+aprilia--aprilia-tuono-v4-factory--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 330 mm, cùm Brembo M50 nguyên khối 4 piston gắn radial, ABS góc cua"
+aprilia--aprilia-tuono-v4-factory--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, ABS góc cua"
+aprilia--aprilia-tuono-v4-factory--na,cornering_abs,yes,IMU 6 trục: Yes
+aprilia--aprilia-tuono-v4-factory--na,cornering_abs,yes,ABS góc cua: Yes
+aprilia--aprilia-tuono-v4-factory--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-tuono-v4-factory--na,electronic_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0 (ASC): Yes
+aprilia--aprilia-tuono-v4-factory--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX ø43 mm, bán chủ động Smart EC 2.0"
+aprilia--aprilia-tuono-v4-factory--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX, bán chủ động Smart EC 2.0"
+aprilia--aprilia-tuono-v4-factory--na,ohlins_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0 (ASC): Yes
+aprilia--aprilia-tuono-v4-factory--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX ø43 mm, bán chủ động Smart EC 2.0"
+aprilia--aprilia-tuono-v4-factory--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX, bán chủ động Smart EC 2.0"
+aprilia--aprilia-tuono-v4-factory--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
+aprilia--aprilia-tuono-v4-factory--na,riding_modes,yes,"Chế độ lái: 6 chế độ (3 Road, 3 Track)"
+aprilia--aprilia-tuono-v4-factory--na,tft_display,yes,Màn hình: TFT màu 5 inch
+aprilia--aprilia-tuono-v4-factory--na,traction_control,yes,Kiểm soát lực kéo (ATC): Yes
+benda--benda-chinchilla-500--na,tft_display,yes,"Màn hình: TFT màu, dạng tròn"
+benda--benda-chinchilla-500--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+benda--benda-napoleon-250--na,tft_display,yes,Màn hình: TFT dạng tròn
+benda--benda-napoleon-250--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+benda--benda-napoleon-500--na,tft_display,yes,Màn hình: TFT dạng tròn
+benda--benda-napoleon-500--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+bmw--f-450-gs--na,brembo,yes,"Phanh trước: Đĩa đơn bán nổi Ø 310 mm, cùm Brembo 4 piston cố định, ABS Pro"
+bmw--f-450-gs--na,connectivity,yes,"Kết nối smartphone (Bluetooth, BMW Motorrad Connected App): Yes"
+bmw--f-450-gs--na,cornering_abs,yes,ABS Pro: Yes
+bmw--f-450-gs--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--f-450-gs--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--f-450-gs--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Road, Enduro); Riding Modes Pro với chế độ Enduro Pro là tùy chọn"
+bmw--f-450-gs--na,tft_display,yes,"Màn hình: TFT 6,5 inch, giao diện Pure Ride Screen"
+bmw--f-450-gs--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--f-900-r--na,connectivity,yes,"Màn hình: TFT màu, kết nối đa phương tiện"
+bmw--f-900-r--na,cornering_abs,yes,ABS Pro: Yes
+bmw--f-900-r--na,electronic_suspension,yes,Giảm xóc điện tử Dynamic ESA: Yes
+bmw--f-900-r--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Gắp đôi nhôm, giảm xóc trung tâm WAD, Dynamic ESA, chỉnh tải trước & độ hồi"
+bmw--f-900-r--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--f-900-r--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--f-900-r--na,riding_modes,yes,"Chế độ lái: Rain, Road + Riding Modes Pro"
+bmw--f-900-r--na,tft_display,yes,"Màn hình: TFT màu, kết nối đa phương tiện"
+bmw--f-900-r--na,tpms,yes,Cảm biến áp suất lốp (RDC): Yes
+bmw--f-900-r--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--f-900-xr--na,connectivity,yes,"Màn hình: TFT màu 6,5 inch, BMW Motorrad Connectivity"
+bmw--f-900-xr--na,cornering_abs,yes,ABS Pro: Yes
+bmw--f-900-xr--na,electronic_suspension,yes,Giảm xóc điện tử Dynamic ESA: Yes
+bmw--f-900-xr--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Gắp nhôm đúc, giảm xóc trung tâm, Dynamic ESA"
+bmw--f-900-xr--na,keyless,yes,Khóa thông minh: Yes
+bmw--f-900-xr--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--f-900-xr--na,riding_modes,yes,"Chế độ lái: Rain, Road + Riding Modes Pro (Dynamic, Dynamic Pro)"
+bmw--f-900-xr--na,tft_display,yes,"Màn hình: TFT màu 6,5 inch, BMW Motorrad Connectivity"
+bmw--f-900-xr--na,traction_control,yes,Kiểm soát lực kéo: Yes
+bmw--f-900-xr--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--m-1000-r--na,cornering_abs,yes,ABS Pro: Yes
+bmw--m-1000-r--na,cornering_abs,yes,IMU 6 trục: Yes
+bmw--m-1000-r--na,cruise_control,yes,Cruise Control: Yes
+bmw--m-1000-r--na,electronic_suspension,yes,Giảm xóc điện tử DDC: Yes
+bmw--m-1000-r--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--m-1000-r--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--m-1000-r--na,quickshifter,yes,Shift Assistant Pro: Yes
+bmw--m-1000-r--na,riding_modes,yes,"Chế độ lái Pro: Rain, Road, Dynamic, Race, Race Pro 1–3"
+bmw--m-1000-r--na,tft_display,yes,"Màn hình: TFT màu, hiệu ứng khởi động M"
+bmw--m-1000-r--na,tpms,yes,Cảm biến áp suất lốp (TPC): Yes
+bmw--m-1000-r--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-12-g-s--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm Brembo 2 piston, ABS Pro"
+bmw--r-12-g-s--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 265 mm, cùm Brembo 2 piston, ABS Pro"
+bmw--r-12-g-s--na,cornering_abs,yes,ABS Pro (tích hợp một phần): Yes
+bmw--r-12-g-s--na,cruise_control,no,Cruise Control: Tùy chọn
+bmw--r-12-g-s--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+bmw--r-12-g-s--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-12-g-s--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--r-12-g-s--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Road, Enduro)"
+bmw--r-12-g-s--na,riding_modes,no,Riding Modes Pro (chế độ Enduro Pro): Tùy chọn
+bmw--r-12-g-s--na,tpms,no,Cảm biến áp suất lốp (TPC): Tùy chọn
+bmw--r-12-g-s--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-12-ninet--na,cornering_abs,yes,ABS Pro (tích hợp một phần): Yes
+bmw--r-12-ninet--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-12-ninet--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Road, Dynamic)"
+bmw--r-12-ninet--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-12-s--na,cornering_abs,yes,ABS Pro (tích hợp một phần): Yes
+bmw--r-12-s--na,cruise_control,yes,Cruise Control: Yes
+bmw--r-12-s--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--r-12-s--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-12-s--na,quickshifter,yes,Sang số nhanh (Shift Assistant Pro): Yes
+bmw--r-12-s--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Road, Dynamic)"
+bmw--r-12-s--na,tpms,no,Cảm biến áp suất lốp (TPC): Tùy chọn
+bmw--r-12-s--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-1250-rt--na,connectivity,yes,"Màn hình: TFT màu 10,25 inch, BMW Motorrad Connectivity"
+bmw--r-1250-rt--na,cornering_abs,yes,Full Integral ABS Pro (tối ưu vào cua): Yes
+bmw--r-1250-rt--na,cruise_control,yes,Dynamic Cruise Control (DCC): Yes
+bmw--r-1250-rt--na,cruise_control,no,Cruise Control (radar ACC): Tùy chọn
+bmw--r-1250-rt--na,electronic_suspension,no,Giảm xóc điện tử Dynamic ESA (tự bù tải): Tùy chọn
+bmw--r-1250-rt--na,keyless,no,Khóa thông minh (Keyless Ride): Tùy chọn
+bmw--r-1250-rt--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Eco, Rain, Road, Dynamic)"
+bmw--r-1250-rt--na,riding_modes,no,"Riding Modes Pro (HSC Pro, MSR, DBC): Tùy chọn"
+bmw--r-1250-rt--na,tft_display,yes,"Màn hình: TFT màu 10,25 inch, BMW Motorrad Connectivity"
+bmw--r-1250-rt--na,tpms,yes,Cảm biến áp suất lốp (TPC): Yes
+bmw--r-1250-rt--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-1300-gs--na,connectivity,yes,Màn hình: TFT BMW Motorrad Connectivity
+bmw--r-1300-gs--na,cornering_abs,yes,Full Integral ABS Pro (tối ưu vào cua): Yes
+bmw--r-1300-gs--na,cruise_control,yes,Dynamic Cruise Control (DCC): Yes
+bmw--r-1300-gs--na,cruise_control,no,"Cruise Control (radar ACC, gói Riding Assistant): Tùy chọn"
+bmw--r-1300-gs--na,electronic_suspension,no,"Giảm xóc điện tử DSA, tự bù tải: Tùy chọn"
+bmw--r-1300-gs--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--r-1300-gs--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-1300-gs--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--r-1300-gs--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Eco, Rain, Road, Enduro)"
+bmw--r-1300-gs--na,riding_modes,no,Riding Modes Pro: Tùy chọn
+bmw--r-1300-gs--na,tft_display,yes,Màn hình: TFT BMW Motorrad Connectivity
+bmw--r-1300-gs--na,tpms,yes,Cảm biến áp suất lốp (TPC): Yes
+bmw--r-1300-gs--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-1300-gs-adventure--na,connectivity,yes,"Màn hình: TFT màu 6,5 inch, BMW Motorrad Connectivity"
+bmw--r-1300-gs-adventure--na,cornering_abs,yes,Full Integral ABS Pro (tối ưu vào cua): Yes
+bmw--r-1300-gs-adventure--na,cruise_control,yes,Dynamic Cruise Control (DCC): Yes
+bmw--r-1300-gs-adventure--na,cruise_control,no,"Cruise Control (radar ACC, gói Riding Assistant): Tùy chọn"
+bmw--r-1300-gs-adventure--na,electronic_suspension,yes,"Giảm xóc điện tử DSA, tự bù tải: Yes"
+bmw--r-1300-gs-adventure--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--r-1300-gs-adventure--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-1300-gs-adventure--na,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--r-1300-gs-adventure--na,quickshifter,no,Hộp số tự động ASA (Automated Shift Assistant): Tùy chọn
+bmw--r-1300-gs-adventure--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Eco, Rain, Road, Enduro)"
+bmw--r-1300-gs-adventure--na,riding_modes,no,Riding Modes Pro: Tùy chọn
+bmw--r-1300-gs-adventure--na,tft_display,yes,"Màn hình: TFT màu 6,5 inch, BMW Motorrad Connectivity"
+bmw--r-1300-gs-adventure--na,tpms,yes,Cảm biến áp suất lốp (TPM): Yes
+bmw--r-1300-gs-adventure--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--r-18--na,cruise_control,no,Cruise Control: Tùy chọn
+bmw--r-18--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-18--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Roll, Rock)"
+bmw--r-18--na,traction_control,yes,Automatic Stability Control (ASC): Yes
+bmw--r-18-b--na,connectivity,yes,"Kết nối smartphone (BMW Motorrad Connected App, dẫn đường): Yes"
+bmw--r-18-b--na,cruise_control,no,Kiểm soát hành trình thích ứng radar (ACC): Tùy chọn
+bmw--r-18-b--na,cruise_control,yes,Cruise Control: Yes
+bmw--r-18-b--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--r-18-b--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-18-b--na,luggage_included,yes,"Thùng hông: 2 thùng cứng 27 L, cùng màu sơn xe"
+bmw--r-18-b--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Roll, Rock)"
+bmw--r-18-b--na,tft_display,yes,"Màn hình: TFT màu 10,25 inch kèm 4 đồng hồ kim tròn analog"
+bmw--r-18-b--na,tpms,no,Cảm biến áp suất lốp (RDC): Tùy chọn
+bmw--r-18-b--na,traction_control,yes,Automatic Stability Control (ASC): Yes
+bmw--r-18-classic--na,cruise_control,yes,Cruise Control: Yes
+bmw--r-18-classic--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-18-classic--na,luggage_included,yes,"Thùng hông: 2 túi hông giả da, tháo rời được"
+bmw--r-18-classic--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Roll, Rock)"
+bmw--r-18-classic--na,traction_control,yes,Automatic Stability Control (ASC): Yes
+bmw--r-18-transcontinental--na,connectivity,yes,"Kết nối smartphone (BMW Motorrad Connected App, dẫn đường): Yes"
+bmw--r-18-transcontinental--na,cruise_control,no,Kiểm soát hành trình thích ứng radar (ACC): Tùy chọn
+bmw--r-18-transcontinental--na,cruise_control,yes,Cruise Control: Yes
+bmw--r-18-transcontinental--na,heated_grips,yes,Sưởi tay lái: Yes
+bmw--r-18-transcontinental--na,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--r-18-transcontinental--na,luggage_included,yes,"Thùng hông: 2 thùng cứng 27 L, cùng màu sơn xe"
+bmw--r-18-transcontinental--na,luggage_included,yes,"Thùng sau: Top case 48 L, tích hợp tựa lưng"
+bmw--r-18-transcontinental--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Roll, Rock)"
+bmw--r-18-transcontinental--na,tft_display,yes,"Màn hình: TFT màu 10,25 inch kèm 4 đồng hồ kim tròn analog"
+bmw--r-18-transcontinental--na,tpms,no,Cảm biến áp suất lốp (RDC): Tùy chọn
+bmw--r-18-transcontinental--na,traction_control,yes,Automatic Stability Control (ASC): Yes
+bmw--r-ninet-scrambler--na,cornering_abs,yes,ABS Pro: Yes
+bmw--r-ninet-scrambler--na,cruise_control,no,Cruise Control: Tùy chọn
+bmw--r-ninet-scrambler--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+bmw--r-ninet-scrambler--na,riding_modes,yes,Riding Modes Pro (có chế độ Dirt): Yes
+bmw--r-ninet-scrambler--na,traction_control,yes,Automatic Stability Control (ASC): Yes
+bmw--r-ninet-scrambler--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--s-1000-r--2022,connectivity,yes,"Màn hình: TFT 6,5 inch, BMW Motorrad Connectivity"
+bmw--s-1000-r--2022,cornering_abs,yes,IMU 6 trục: Yes
+bmw--s-1000-r--2022,cornering_abs,yes,ABS Pro: Yes
+bmw--s-1000-r--2022,cruise_control,no,Cruise Control: Tùy chọn
+bmw--s-1000-r--2022,electronic_suspension,yes,Giảm xóc điện tử DDC: Yes
+bmw--s-1000-r--2022,heated_grips,no,Sưởi tay lái: Tùy chọn
+bmw--s-1000-r--2022,keyless,yes,Khóa thông minh (Keyless Ride): Yes
+bmw--s-1000-r--2022,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--s-1000-r--2022,riding_modes,yes,"Chế độ lái: Rain, Road, Dynamic, Dynamic Pro"
+bmw--s-1000-r--2022,riding_modes,no,"Riding Modes Pro (Dynamic Pro, HSC Pro): Tùy chọn"
+bmw--s-1000-r--2022,tft_display,yes,"Màn hình: TFT 6,5 inch, BMW Motorrad Connectivity"
+bmw--s-1000-r--2022,tpms,yes,Cảm biến áp suất lốp (TPC): Yes
+bmw--s-1000-r--2022,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--s-1000-r--2025,connectivity,yes,"Màn hình: TFT, BMW Motorrad Connectivity"
+bmw--s-1000-r--2025,cornering_abs,yes,IMU 6 trục: Yes
+bmw--s-1000-r--2025,cornering_abs,yes,ABS Pro: Yes
+bmw--s-1000-r--2025,cruise_control,no,Cruise Control: Tùy chọn
+bmw--s-1000-r--2025,electronic_suspension,no,Giảm xóc điện tử DDC: Tùy chọn
+bmw--s-1000-r--2025,heated_grips,no,Sưởi tay lái: Tùy chọn
+bmw--s-1000-r--2025,keyless,no,Khóa thông minh (Keyless Ride): Tùy chọn
+bmw--s-1000-r--2025,quickshifter,no,Sang số nhanh (Shift Assistant Pro): Tùy chọn
+bmw--s-1000-r--2025,riding_modes,yes,"Chế độ lái: 3 chế độ (Rain, Road, Dynamic)"
+bmw--s-1000-r--2025,riding_modes,no,"Riding Modes Pro (Dynamic Pro, HSC Pro): Tùy chọn"
+bmw--s-1000-r--2025,tft_display,yes,"Màn hình: TFT, BMW Motorrad Connectivity"
+bmw--s-1000-r--2025,tpms,no,Cảm biến áp suất lốp (TPC): Tùy chọn
+bmw--s-1000-r--2025,traction_control,yes,Dynamic Traction Control (DTC): Yes
+bmw--s-1000-rr--na,cornering_abs,yes,Race ABS & ABS Pro: Yes
+bmw--s-1000-rr--na,cruise_control,no,Cruise Control: Tùy chọn
+bmw--s-1000-rr--na,electronic_suspension,no,Giảm xóc điện tử DDC: Tùy chọn
+bmw--s-1000-rr--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+bmw--s-1000-rr--na,quickshifter,yes,Shift Assistant Pro: Yes
+bmw--s-1000-rr--na,riding_modes,yes,"Chế độ lái Pro: Rain, Road, Dynamic, Race, Race Pro 1–3"
+bmw--s-1000-rr--na,tft_display,yes,"Màn hình: TFT 6,5 inch"
+bmw--s-1000-rr--na,traction_control,yes,Dynamic Traction Control (DTC): Yes
+brixton--brixton-cromwell-1200x--na,cruise_control,yes,Cruise Control: Yes
+brixton--brixton-cromwell-1200x--na,riding_modes,yes,"Chế độ lái: 2 chế độ (ECO, Sport)"
+brixton--brixton-cromwell-1200x--na,tft_display,yes,Màn hình: TFT dạng tròn
+brixton--brixton-cromwell-1200x--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+brixton--brixton-storr-500--na,connectivity,yes,"Kết nối smartphone (Bluetooth, thông báo cuộc gọi, phản chiếu màn hình): Yes"
+brixton--brixton-storr-500--na,tft_display,yes,Màn hình: TFT màu 7 inch đặt dọc
+brixton--brixton-storr-500--na,traction_control,yes,"Kiểm soát lực kéo (TCS): Yes, tắt được"
+cfmoto--cfmoto-450mt--na,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối Bluetooth"
+cfmoto--cfmoto-450mt--na,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối Bluetooth"
+cfmoto--cfmoto-450mt--na,traction_control,yes,"Kiểm soát lực kéo (TCS Bosch, tắt được): Yes"
+cfmoto--cfmoto-450sr--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 320 mm, cùm Brembo M40 4 piston gắn radial, ABS"
+cfmoto--cfmoto-450sr--na,connectivity,yes,"Màn hình: TFT màu 5 inch cong, kết nối Bluetooth"
+cfmoto--cfmoto-450sr--na,quickshifter,yes,Sang số nhanh (Quickshifter): Yes
+cfmoto--cfmoto-450sr--na,tft_display,yes,"Màn hình: TFT màu 5 inch cong, kết nối Bluetooth"
+cfmoto--cfmoto-450sr--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+cfmoto--cfmoto-450sr--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+ducati--desertx--2025,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--desertx--2025,brembo,yes,"Phanh sau: Đĩa đơn Ø 265 mm, cùm nổi Brembo 2 piston, Bosch Cornering ABS"
+ducati--desertx--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--desertx--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--desertx--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--desertx--2025,cruise_control,yes,Cruise Control: Yes
+ducati--desertx--2025,heated_grips,no,Sưởi tay lái: Tùy chọn
+ducati--desertx--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--desertx--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--desertx--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--desertx--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--desertx-rally--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--desertx-rally--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 265 mm, cùm nổi Brembo 2 piston, Bosch Cornering ABS"
+ducati--desertx-rally--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--desertx-rally--na,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--desertx-rally--na,cruise_control,yes,Cruise Control: Yes
+ducati--desertx-rally--na,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--desertx-rally--na,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--desertx-rally--na,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--desertx-rally--na,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--diavel-v4--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, Cornering ABS"
+ducati--diavel-v4--2025,brembo,yes,"Phanh sau: Đĩa đơn Ø 265 mm, cùm Brembo 2 piston, Cornering ABS"
+ducati--diavel-v4--2025,connectivity,yes,Ducati Multimedia System (DMS): Yes
+ducati--diavel-v4--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--diavel-v4--2025,cornering_abs,yes,Cornering ABS: Yes
+ducati--diavel-v4--2025,cruise_control,yes,Cruise Control: Yes
+ducati--diavel-v4--2025,keyless,yes,Khóa thông minh (Hands-Free): Yes
+ducati--diavel-v4--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--diavel-v4--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--diavel-v4--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--diavel-v4--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--hypermotard-698-mono--2024,brembo,yes,"Phanh trước: Đĩa đơn Ø 330 mm, cùm Brembo M4.32 gắn radial, Bosch Cornering ABS"
+ducati--hypermotard-698-mono--2024,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--hypermotard-698-mono--2024,quickshifter,no,Ducati Quick Shift (DQS) lên/xuống: Tùy chọn
+ducati--hypermotard-698-mono--2024,riding_modes,yes,"Chế độ lái (Riding Modes): 4 chế độ (Sport, Road, Urban, Wet)"
+ducati--hypermotard-698-mono--2024,riding_modes,yes,Power Modes: Yes
+ducati--hypermotard-698-mono--2024,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--hypermotard-950--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--hypermotard-950--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--hypermotard-950--na,cornering_abs,yes,Bosch Cornering ABS EVO (Slide by Brake): Yes
+ducati--hypermotard-950--na,quickshifter,no,Ducati Quick Shift (DQS) lên/xuống EVO: Tùy chọn
+ducati--hypermotard-950--na,riding_modes,yes,"Chế độ lái (Riding Modes): 3 chế độ (Sport, Touring, Urban)"
+ducati--hypermotard-950--na,riding_modes,yes,Power Modes: Yes
+ducati--hypermotard-950--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--hypermotard-950--na,traction_control,yes,Ducati Traction Control (DTC) EVO: Yes
+ducati--hypermotard-950-rve--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--hypermotard-950-rve--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--hypermotard-950-rve--na,cornering_abs,yes,Bosch Cornering ABS EVO (Slide by Brake): Yes
+ducati--hypermotard-950-rve--na,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống EVO: Yes
+ducati--hypermotard-950-rve--na,riding_modes,yes,"Chế độ lái (Riding Modes): 3 chế độ (Sport, Touring, Urban)"
+ducati--hypermotard-950-rve--na,riding_modes,yes,Power Modes: Yes
+ducati--hypermotard-950-rve--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--hypermotard-950-rve--na,traction_control,yes,Ducati Traction Control (DTC) EVO: Yes
+ducati--hypermotard-950-sp--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--hypermotard-950-sp--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--hypermotard-950-sp--na,cornering_abs,yes,Bosch Cornering ABS EVO (Slide by Brake): Yes
+ducati--hypermotard-950-sp--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 48 mm, tùy chỉnh toàn phần"
+ducati--hypermotard-950-sp--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, liên kết lũy tiến, tùy chỉnh toàn phần"
+ducati--hypermotard-950-sp--na,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống EVO: Yes
+ducati--hypermotard-950-sp--na,riding_modes,yes,"Chế độ lái (Riding Modes): 3 chế độ (Sport, Touring, Urban)"
+ducati--hypermotard-950-sp--na,riding_modes,yes,Power Modes: Yes
+ducati--hypermotard-950-sp--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--hypermotard-950-sp--na,traction_control,yes,Ducati Traction Control (DTC) EVO: Yes
+ducati--monster-937--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M4.32 nguyên khối 4 piston gắn radial, xi-lanh tổng radial, Cornering ABS"
+ducati--monster-937--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 245 mm, cùm nổi Brembo 2 piston, Cornering ABS"
+ducati--monster-937--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--monster-937--na,cornering_abs,yes,Cornering ABS: Yes
+ducati--monster-937--na,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--monster-937--na,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--monster-937--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--monster-937--na,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--multistrada-v2-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M4.32 nguyên khối 4 piston gắn radial, Bosch Cornering ABS"
+ducati--multistrada-v2-s--2025,connectivity,yes,Ducati Multimedia System (DMS): Yes
+ducati--multistrada-v2-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--multistrada-v2-s--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--multistrada-v2-s--2025,cruise_control,yes,Cruise Control: Yes
+ducati--multistrada-v2-s--2025,electronic_suspension,yes,Ducati Skyhook Suspension EVO: Yes
+ducati--multistrada-v2-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD 45 mm, điện tử bán chủ động Ducati Skyhook Suspension EVO"
+ducati--multistrada-v2-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn, điện tử bán chủ động Ducati Skyhook Suspension EVO (chỉnh điện tải trước)"
+ducati--multistrada-v2-s--2025,heated_grips,yes,Sưởi tay lái: Yes
+ducati--multistrada-v2-s--2025,keyless,no,Khóa thông minh (Hands-Free): No
+ducati--multistrada-v2-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--multistrada-v2-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--multistrada-v2-s--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--multistrada-v2-s--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--multistrada-v2-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--multistrada-v4-rs--2026,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, Cornering ABS"
+ducati--multistrada-v4-rs--2026,brembo,yes,"Phanh sau: Đĩa đơn Ø 280 mm, cùm nổi Brembo 2 piston, Cornering ABS"
+ducati--multistrada-v4-rs--2026,connectivity,yes,"Màn hình: TFT 6,5 inch, kết nối Ducati Connect, dẫn đường bản đồ đầy đủ"
+ducati--multistrada-v4-rs--2026,cornering_abs,yes,IMU 6 trục: Yes
+ducati--multistrada-v4-rs--2026,cornering_abs,yes,Cornering ABS: Yes
+ducati--multistrada-v4-rs--2026,cruise_control,yes,Cruise Control (radar ACC): Yes
+ducati--multistrada-v4-rs--2026,electronic_suspension,yes,Öhlins Smart EC 2.0: Yes
+ducati--multistrada-v4-rs--2026,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 48 mm, xử lý TiN, điện tử Öhlins Smart EC 2.0"
+ducati--multistrada-v4-rs--2026,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 2.0, chỉnh điện tải trước"
+ducati--multistrada-v4-rs--2026,heated_grips,no,Sưởi tay lái: Tùy chọn
+ducati--multistrada-v4-rs--2026,keyless,yes,Khóa thông minh (Hands-Free): Yes
+ducati--multistrada-v4-rs--2026,ohlins_suspension,yes,Öhlins Smart EC 2.0: Yes
+ducati--multistrada-v4-rs--2026,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 48 mm, xử lý TiN, điện tử Öhlins Smart EC 2.0"
+ducati--multistrada-v4-rs--2026,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 2.0, chỉnh điện tải trước"
+ducati--multistrada-v4-rs--2026,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--multistrada-v4-rs--2026,riding_modes,yes,"Chế độ lái (Riding Modes): 5 chế độ (Race, Sport, Touring, Urban, Wet)"
+ducati--multistrada-v4-rs--2026,riding_modes,yes,Power Modes: Yes
+ducati--multistrada-v4-rs--2026,tft_display,yes,"Màn hình: TFT 6,5 inch, kết nối Ducati Connect, dẫn đường bản đồ đầy đủ"
+ducati--multistrada-v4-rs--2026,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--multistrada-v4-rs--2026,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--multistrada-v4-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, Cornering ABS"
+ducati--multistrada-v4-s--2025,brembo,yes,"Phanh sau: Đĩa đơn Ø 280 mm, cùm Brembo 2 piston, Cornering ABS"
+ducati--multistrada-v4-s--2025,connectivity,yes,"Màn hình: TFT 6,5 inch, kết nối Ducati Connect, dẫn đường bản đồ đầy đủ"
+ducati--multistrada-v4-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--multistrada-v4-s--2025,cornering_abs,yes,Cornering ABS: Yes
+ducati--multistrada-v4-s--2025,cruise_control,yes,Cruise Control: Yes
+ducati--multistrada-v4-s--2025,cruise_control,no,Cruise Control (ACC): Tùy chọn
+ducati--multistrada-v4-s--2025,electronic_suspension,yes,Ducati Skyhook Suspension EVO: Yes
+ducati--multistrada-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD 50 mm, điện tử bán chủ động Ducati Skyhook Suspension EVO, cảm biến hành trình"
+ducati--multistrada-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn, điện tử bán chủ động Ducati Skyhook Suspension EVO, hạ yên tự động"
+ducati--multistrada-v4-s--2025,keyless,yes,Khóa thông minh (Hands-Free): Yes
+ducati--multistrada-v4-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--multistrada-v4-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--multistrada-v4-s--2025,tft_display,yes,"Màn hình: TFT 6,5 inch, kết nối Ducati Connect, dẫn đường bản đồ đầy đủ"
+ducati--multistrada-v4-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--new-supersport-950-s--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M4.32 nguyên khối 4 piston, Bosch Cornering ABS"
+ducati--new-supersport-950-s--na,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--new-supersport-950-s--na,cornering_abs,yes,IMU 6 trục: Yes
+ducati--new-supersport-950-s--na,cornering_abs,yes,Cornering ABS: Yes
+ducati--new-supersport-950-s--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+ducati--new-supersport-950-s--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 48 mm, xử lý TiN, tùy chỉnh toàn phần"
+ducati--new-supersport-950-s--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, liên kết lũy tiến, tùy chỉnh toàn phần"
+ducati--new-supersport-950-s--na,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--new-supersport-950-s--na,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--new-supersport-950-s--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--new-supersport-950-s--na,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--panigale-v2-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M50 nguyên khối gắn radial, Bosch Cornering ABS"
+ducati--panigale-v2-s--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--panigale-v2-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--panigale-v2-s--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--panigale-v2-s--2025,cruise_control,no,Cruise Control: Tùy chọn
+ducati--panigale-v2-s--2025,heated_grips,no,Sưởi tay lái: Tùy chọn
+ducati--panigale-v2-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX30 43 mm, xử lý TiN, tùy chỉnh toàn phần"
+ducati--panigale-v2-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, tùy chỉnh toàn phần"
+ducati--panigale-v2-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--panigale-v2-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--panigale-v2-s--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--panigale-v2-s--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--panigale-v2-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--panigale-v4--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Hypure nguyên khối 4 piston gắn radial, Race eCBS"
+ducati--panigale-v4--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--panigale-v4--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--panigale-v4--2025,cruise_control,no,Cruise Control: Tùy chọn
+ducati--panigale-v4--2025,electronic_suspension,no,Ducati Electronic Suspension (DES) 3.0: No
+ducati--panigale-v4--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--panigale-v4--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--panigale-v4--2025,tft_display,yes,"Màn hình: TFT 6,9 inch, tỷ lệ 8:3"
+ducati--panigale-v4--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--panigale-v4--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--panigale-v4-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Hypure nguyên khối 4 piston gắn radial, Race eCBS"
+ducati--panigale-v4-s--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--panigale-v4-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--panigale-v4-s--2025,cruise_control,no,Cruise Control: Tùy chọn
+ducati--panigale-v4-s--2025,electronic_suspension,yes,Ducati Electronic Suspension (DES) 3.0: Yes
+ducati--panigale-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NPX 25/30 43 mm, xử lý TiN, điện tử Öhlins Smart EC 3.0"
+ducati--panigale-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 3.0"
+ducati--panigale-v4-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NPX 25/30 43 mm, xử lý TiN, điện tử Öhlins Smart EC 3.0"
+ducati--panigale-v4-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 3.0"
+ducati--panigale-v4-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--panigale-v4-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--panigale-v4-s--2025,tft_display,yes,"Màn hình: TFT 6,9 inch, tỷ lệ 8:3"
+ducati--panigale-v4-s--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--panigale-v4-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--scrambler-full-throttle--2025,brembo,yes,"Phanh trước: Đĩa đơn Ø 330 mm, cùm Brembo 4 piston gắn radial, Bosch Cornering ABS"
+ducati--scrambler-full-throttle--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--scrambler-full-throttle--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--scrambler-full-throttle--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống: Yes
+ducati--scrambler-full-throttle--2025,riding_modes,yes,"Chế độ lái (Riding Modes): 2 chế độ (Road, Sport)"
+ducati--scrambler-full-throttle--2025,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--scrambler-full-throttle--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--scrambler-icon--2026,brembo,yes,"Phanh trước: Đĩa đơn Ø 330 mm, cùm Brembo 4 piston gắn radial, Bosch Cornering ABS"
+ducati--scrambler-icon--2026,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--scrambler-icon--2026,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--scrambler-icon--2026,quickshifter,no,Ducati Quick Shift (DQS) lên/xuống: Tùy chọn
+ducati--scrambler-icon--2026,riding_modes,yes,"Chế độ lái (Riding Modes): 2 chế độ (Road, Sport)"
+ducati--scrambler-icon--2026,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--scrambler-icon--2026,traction_control,yes,"Ducati Traction Control (DTC): 4 mức, có thể tắt"
+ducati--scrambler-icon-dark--2025,brembo,yes,"Phanh trước: Đĩa đơn Ø 330 mm, cùm Brembo 4 piston gắn radial, Bosch Cornering ABS"
+ducati--scrambler-icon-dark--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--scrambler-icon-dark--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--scrambler-icon-dark--2025,quickshifter,no,Ducati Quick Shift (DQS) lên/xuống: Tùy chọn
+ducati--scrambler-icon-dark--2025,riding_modes,yes,"Chế độ lái (Riding Modes): 2 chế độ (Road, Sport)"
+ducati--scrambler-icon-dark--2025,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--scrambler-icon-dark--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--scrambler-nightshift--2025,brembo,yes,"Phanh trước: Đĩa đơn Ø 330 mm, cùm Brembo 4 piston gắn radial, Bosch Cornering ABS"
+ducati--scrambler-nightshift--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--scrambler-nightshift--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--scrambler-nightshift--2025,quickshifter,no,Ducati Quick Shift (DQS) lên/xuống: Tùy chọn
+ducati--scrambler-nightshift--2025,riding_modes,yes,"Chế độ lái (Riding Modes): 2 chế độ (Road, Sport)"
+ducati--scrambler-nightshift--2025,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+ducati--scrambler-nightshift--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--streetfighter-v2--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M50 nguyên khối gắn radial, Bosch Cornering ABS"
+ducati--streetfighter-v2--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--streetfighter-v2--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--streetfighter-v2--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--streetfighter-v2--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--streetfighter-v2--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--streetfighter-v2--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--streetfighter-v2--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--streetfighter-v2-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo M50 nguyên khối gắn radial, Bosch Cornering ABS"
+ducati--streetfighter-v2-s--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--streetfighter-v2-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--streetfighter-v2-s--2025,cornering_abs,yes,Bosch Cornering ABS: Yes
+ducati--streetfighter-v2-s--2025,cruise_control,no,Cruise Control: Tùy chọn
+ducati--streetfighter-v2-s--2025,heated_grips,no,Sưởi tay lái: Tùy chọn
+ducati--streetfighter-v2-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX30 43 mm, xử lý TiN, tùy chỉnh toàn phần"
+ducati--streetfighter-v2-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, tùy chỉnh toàn phần"
+ducati--streetfighter-v2-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--streetfighter-v2-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--streetfighter-v2-s--2025,tft_display,yes,Màn hình: TFT màu 5 inch
+ducati--streetfighter-v2-s--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--streetfighter-v2-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+ducati--streetfighter-v4-s--2025,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 330 mm, cùm Brembo Hypure nguyên khối 4 piston gắn radial, Race eCBS"
+ducati--streetfighter-v4-s--2025,connectivity,no,Ducati Multimedia System (DMS): Tùy chọn
+ducati--streetfighter-v4-s--2025,cornering_abs,yes,IMU 6 trục: Yes
+ducati--streetfighter-v4-s--2025,cruise_control,no,Cruise Control: Tùy chọn
+ducati--streetfighter-v4-s--2025,electronic_suspension,yes,Ducati Electronic Suspension (DES) 3.0: Yes
+ducati--streetfighter-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX30 43 mm, xử lý TiN, điện tử Öhlins Smart EC 3.0"
+ducati--streetfighter-v4-s--2025,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 3.0"
+ducati--streetfighter-v4-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX30 43 mm, xử lý TiN, điện tử Öhlins Smart EC 3.0"
+ducati--streetfighter-v4-s--2025,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, điện tử Öhlins Smart EC 3.0"
+ducati--streetfighter-v4-s--2025,quickshifter,yes,Ducati Quick Shift (DQS) lên/xuống 2.0: Yes
+ducati--streetfighter-v4-s--2025,riding_modes,yes,Riding Modes & Power Modes: Yes
+ducati--streetfighter-v4-s--2025,tft_display,yes,"Màn hình: TFT 6,9 inch, tỷ lệ 8:3"
+ducati--streetfighter-v4-s--2025,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+ducati--streetfighter-v4-s--2025,traction_control,yes,Ducati Traction Control (DTC): Yes
+harley-davidson--breakout--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--breakout--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--breakout--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--breakout--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--breakout--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--breakout--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-road-glide--na,brembo,yes,"Phanh trước: Đĩa đôi nổi, cùm Brembo 4 piston cố định gắn radial, ABS"
+harley-davidson--cvo-road-glide--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-road-glide--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--cvo-road-glide--na,connectivity,yes,Tai nghe: Harley-Davidson Packtalk Edge Bluetooth
+harley-davidson--cvo-road-glide--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--cvo-road-glide--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-road-glide--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--cvo-road-glide--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--cvo-road-glide--na,riding_modes,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-road-glide--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-road-glide--na,tft_display,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-road-glide--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--cvo-road-glide--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-road-glide-st--na,brembo,yes,"Phanh trước: Đĩa đôi nổi dạng sóng (Wave), cùm Brembo 4 piston gắn radial, ABS"
+harley-davidson--cvo-road-glide-st--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-road-glide-st--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--cvo-road-glide-st--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--cvo-road-glide-st--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-road-glide-st--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--cvo-road-glide-st--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--cvo-road-glide-st--na,riding_modes,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-road-glide-st--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-road-glide-st--na,tft_display,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-road-glide-st--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--cvo-road-glide-st--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-street-glide--na,brembo,yes,"Phanh trước: Đĩa đôi nổi, cùm Brembo 4 piston cố định gắn radial, ABS"
+harley-davidson--cvo-street-glide--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-street-glide--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--cvo-street-glide--na,connectivity,yes,Tai nghe: Harley-Davidson Packtalk Edge Bluetooth
+harley-davidson--cvo-street-glide--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--cvo-street-glide--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--cvo-street-glide--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--cvo-street-glide--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--cvo-street-glide--na,riding_modes,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-street-glide--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--cvo-street-glide--na,tft_display,yes,"Chế độ lái: Có, chọn trên màn hình TFT"
+harley-davidson--cvo-street-glide--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--cvo-street-glide--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--fat-boy--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--fat-boy--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--fat-boy--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--fat-boy--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--fat-boy--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--fat-boy--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--fat-boy-gray-ghost--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--fat-boy-gray-ghost--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--fat-boy-gray-ghost--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--fat-boy-gray-ghost--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--fat-boy-gray-ghost--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--fat-boy-gray-ghost--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--heritage-classic--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--heritage-classic--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--heritage-classic--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--heritage-classic--na,luggage_included,yes,Thùng hông: Có
+harley-davidson--heritage-classic--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--heritage-classic--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--heritage-classic--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--low-rider-s--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--low-rider-s--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--low-rider-s--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--low-rider-s--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--low-rider-s--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--low-rider-s--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--low-rider-st--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--low-rider-st--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--low-rider-st--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--low-rider-st--na,luggage_included,yes,Thùng hông: Có
+harley-davidson--low-rider-st--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--low-rider-st--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--low-rider-st--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--nightster--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 320 mm, cùm Brembo 4 piston gắn dọc trục, ABS"
+harley-davidson--nightster--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 260 mm, cùm Brembo 1 piston di động, ABS"
+harley-davidson--nightster--na,riding_modes,yes,"Chế độ lái: Road, Rain, Sport + 2 chế độ tùy chỉnh"
+harley-davidson--nightster--na,tpms,yes,Cảnh báo áp suất lốp: Có
+harley-davidson--nightster--na,traction_control,yes,Kiểm soát lực kéo: Có
+harley-davidson--nightster-special--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 320 mm, cùm Brembo 4 piston gắn dọc trục, ABS"
+harley-davidson--nightster-special--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 260 mm, cùm Brembo 1 piston di động, ABS"
+harley-davidson--nightster-special--na,connectivity,yes,"Màn hình: TFT màu tròn 4 inch, kết nối Bluetooth"
+harley-davidson--nightster-special--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--nightster-special--na,riding_modes,yes,"Chế độ lái: Road, Rain, Sport + 2 chế độ tùy chỉnh"
+harley-davidson--nightster-special--na,tft_display,yes,"Màn hình: TFT màu tròn 4 inch, kết nối Bluetooth"
+harley-davidson--nightster-special--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--nightster-special--na,traction_control,yes,Kiểm soát lực kéo: Có
+harley-davidson--pan-america-1250-special--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo 4 piston nguyên khối gắn radial, ABS vào cua"
+harley-davidson--pan-america-1250-special--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 280 mm, cùm Brembo 1 piston di động, ABS vào cua"
+harley-davidson--pan-america-1250-special--na,connectivity,yes,"Màn hình: TFT màu cảm ứng 6,8 inch, kết nối Bluetooth, dẫn đường qua ứng dụng H-D"
+harley-davidson--pan-america-1250-special--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua: Có, chỉnh được cho đường nhựa/địa hình"
+harley-davidson--pan-america-1250-special--na,cornering_abs,yes,"Kiểm soát lực kéo vào cua (C-TCS): Có, tắt được"
+harley-davidson--pan-america-1250-special--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--pan-america-1250-special--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD 47 mm, điện tử bán chủ động"
+harley-davidson--pan-america-1250-special--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn liên kết, điện tử bán chủ động, tự động chỉnh tải trước"
+harley-davidson--pan-america-1250-special--na,heated_grips,yes,Sưởi tay lái: Có
+harley-davidson--pan-america-1250-special--na,keyless,yes,Khóa thông minh (Keyless): Có
+harley-davidson--pan-america-1250-special--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain, Off-Road, Off-Road Plus và các chế độ tùy chỉnh"
+harley-davidson--pan-america-1250-special--na,tft_display,yes,"Màn hình: TFT màu cảm ứng 6,8 inch, kết nối Bluetooth, dẫn đường qua ứng dụng H-D"
+harley-davidson--pan-america-1250-special--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--pan-america-1250-special--na,traction_control,yes,"Kiểm soát lực kéo vào cua (C-TCS): Có, tắt được"
+harley-davidson--pan-america-1250-st--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo 4 piston nguyên khối gắn radial, ABS vào cua"
+harley-davidson--pan-america-1250-st--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 280 mm, cùm Brembo 1 piston di động, ABS vào cua"
+harley-davidson--pan-america-1250-st--na,connectivity,yes,"Màn hình: TFT màu cảm ứng 6,8 inch, kết nối Bluetooth, dẫn đường qua ứng dụng H-D"
+harley-davidson--pan-america-1250-st--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--pan-america-1250-st--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--pan-america-1250-st--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--pan-america-1250-st--na,heated_grips,yes,Sưởi tay lái: Có
+harley-davidson--pan-america-1250-st--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain + 2 chế độ tùy chỉnh"
+harley-davidson--pan-america-1250-st--na,tft_display,yes,"Màn hình: TFT màu cảm ứng 6,8 inch, kết nối Bluetooth, dẫn đường qua ứng dụng H-D"
+harley-davidson--pan-america-1250-st--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--pan-america-1250-st--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--road-glide--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--road-glide--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--road-glide--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--road-glide--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--road-glide--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--road-glide--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--road-glide--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain + 1 chế độ tùy chỉnh"
+harley-davidson--road-glide--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--road-glide--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--road-glide--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--road-king-special--na,cornering_abs,no,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Tùy chọn"
+harley-davidson--road-king-special--na,cornering_abs,no,Kiểm soát lực kéo vào cua (C-TCS): Tùy chọn
+harley-davidson--road-king-special--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--road-king-special--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--road-king-special--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+harley-davidson--road-king-special--na,traction_control,no,Kiểm soát lực kéo vào cua (C-TCS): Tùy chọn
+harley-davidson--sportster-s--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 320 mm, cùm Brembo 4 piston nguyên khối gắn radial, ABS vào cua"
+harley-davidson--sportster-s--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 260 mm, cùm Brembo 1 piston di động, ABS vào cua"
+harley-davidson--sportster-s--na,connectivity,yes,"Màn hình: TFT màu tròn 4 inch, kết nối Bluetooth"
+harley-davidson--sportster-s--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--sportster-s--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--sportster-s--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--sportster-s--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain + 2 chế độ tùy chỉnh"
+harley-davidson--sportster-s--na,tft_display,yes,"Màn hình: TFT màu tròn 4 inch, kết nối Bluetooth"
+harley-davidson--sportster-s--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--sportster-s--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-bob--na,cornering_abs,yes,ABS vào cua (C-ABS): Có
+harley-davidson--street-bob--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-bob--na,cruise_control,yes,Cruise Control: Yes
+harley-davidson--street-bob--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain"
+harley-davidson--street-bob--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+harley-davidson--street-bob--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-glide--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--street-glide--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--street-glide--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--street-glide--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-glide--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--street-glide--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--street-glide--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain + 1 chế độ tùy chỉnh"
+harley-davidson--street-glide--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--street-glide--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--street-glide--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-glide-ultra--na,connectivity,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--street-glide-ultra--na,connectivity,yes,"Kết nối: Bluetooth (điện thoại, nhạc, tai nghe), USB-C"
+harley-davidson--street-glide-ultra--na,cornering_abs,yes,"ABS & phanh liên kết điện tử vào cua (C-ABS, C-ELB): Có"
+harley-davidson--street-glide-ultra--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+harley-davidson--street-glide-ultra--na,cruise_control,yes,Cruise Control: Có
+harley-davidson--street-glide-ultra--na,heated_grips,yes,Sưởi tay lái: Yes
+harley-davidson--street-glide-ultra--na,luggage_included,yes,"Cốp sau (King Tour-Pak, kèm tựa lưng có tay vịn): Yes"
+harley-davidson--street-glide-ultra--na,luggage_included,yes,Thùng hông (2 bên): Yes
+harley-davidson--street-glide-ultra--na,riding_modes,yes,"Chế độ lái: Road, Sport, Rain + 1 chế độ tùy chỉnh"
+harley-davidson--street-glide-ultra--na,tft_display,yes,"Màn hình: TFT cảm ứng 12,3 inch, hệ điều hành Skyline OS"
+harley-davidson--street-glide-ultra--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+harley-davidson--street-glide-ultra--na,traction_control,yes,Kiểm soát lực kéo vào cua (C-TCS): Có
+honda--africa-twin-ban-adventure-sports--2026,connectivity,yes,"Màn hình: TFT cảm ứng 6,5 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--africa-twin-ban-adventure-sports--2026,cornering_abs,yes,IMU 6 trục: Yes
+honda--africa-twin-ban-adventure-sports--2026,cornering_abs,yes,ABS góc cua (Cornering ABS): Yes
+honda--africa-twin-ban-adventure-sports--2026,cruise_control,yes,Cruise Control: Yes
+honda--africa-twin-ban-adventure-sports--2026,electronic_suspension,yes,Chế độ giảm xóc EERA: SOFT / MID / HARD / OFF-ROAD / USER
+honda--africa-twin-ban-adventure-sports--2026,electronic_suspension,yes,Showa EERA (giảm xóc điện tử): Yes
+honda--africa-twin-ban-adventure-sports--2026,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa EERA 45 mm, điều chỉnh điện tử"
+honda--africa-twin-ban-adventure-sports--2026,electronic_suspension,yes,"Hệ thống giảm xóc sau: Showa EERA Pro-Link, điều chỉnh điện tử"
+honda--africa-twin-ban-adventure-sports--2026,heated_grips,yes,Sưởi tay lái: Yes
+honda--africa-twin-ban-adventure-sports--2026,riding_modes,yes,Chế độ lái: TOUR / URBAN / GRAVEL / OFF-ROAD / USER
+honda--africa-twin-ban-adventure-sports--2026,tft_display,yes,"Màn hình: TFT cảm ứng 6,5 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--africa-twin-ban-adventure-sports--2026,traction_control,yes,Honda Selectable Torque Control (HSTC): Yes
+honda--africa-twin-ban-tieu-chuan--2026,connectivity,yes,"Màn hình: TFT cảm ứng 6,5 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--africa-twin-ban-tieu-chuan--2026,cornering_abs,yes,IMU 6 trục: Yes
+honda--africa-twin-ban-tieu-chuan--2026,cornering_abs,yes,ABS góc cua (Cornering ABS): Yes
+honda--africa-twin-ban-tieu-chuan--2026,cruise_control,yes,Cruise Control: Yes
+honda--africa-twin-ban-tieu-chuan--2026,electronic_suspension,yes,Chế độ giảm xóc EERA: SOFT / MID / HARD / OFF-ROAD
+honda--africa-twin-ban-tieu-chuan--2026,electronic_suspension,yes,Showa EERA (giảm xóc điện tử): Yes
+honda--africa-twin-ban-tieu-chuan--2026,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa EERA 45 mm, điều chỉnh điện tử tải trước, độ nén, độ hồi"
+honda--africa-twin-ban-tieu-chuan--2026,electronic_suspension,yes,"Hệ thống giảm xóc sau: Showa EERA Pro-Link, điều chỉnh điện tử"
+honda--africa-twin-ban-tieu-chuan--2026,quickshifter,no,Sang số nhanh (Quickshifter): Tùy chọn
+honda--africa-twin-ban-tieu-chuan--2026,riding_modes,yes,Chế độ lái: TOUR / URBAN / GRAVEL / OFF-ROAD / USER
+honda--africa-twin-ban-tieu-chuan--2026,tft_display,yes,"Màn hình: TFT cảm ứng 6,5 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--africa-twin-ban-tieu-chuan--2026,traction_control,yes,Honda Selectable Torque Control (HSTC): Yes
+honda--cb1000-hornet--na,brembo,yes,"Phanh trước: Đĩa kép thủy lực nổi, Ø 310 mm, cùm Brembo Stylema 4 piston gắn radial, xi-lanh tổng Brembo radial, ABS"
+honda--cb1000-hornet--na,connectivity,yes,"Màn hình: TFT màu 5 inch, điều khiển bằng nút 4 hướng, kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb1000-hornet--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX36, Pro-Link, tùy chỉnh toàn phần"
+honda--cb1000-hornet--na,quickshifter,yes,Sang số nhanh (Quickshifter) lên/xuống: Yes
+honda--cb1000-hornet--na,riding_modes,yes,Chế độ lái: STANDARD / SPORT / RAIN / USER
+honda--cb1000-hornet--na,tft_display,yes,"Màn hình: TFT màu 5 inch, điều khiển bằng nút 4 hướng, kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb1000-hornet--na,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--cb350-h-ness--na,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--cb500-hornet--2023,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb500-hornet--2023,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb500-hornet--2023,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes (tắt được)
+honda--cb500-hornet--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb500-hornet--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb500-hornet--2026,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes (tắt được)
+honda--cb650r--2024,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb650r--2024,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb650r--2024,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--cb650r--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb650r--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cb650r--2026,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--cbr1000rr-r-fireblade-sp--2024,brembo,yes,"Phanh trước: Đĩa đôi thủy lực Ø 330 mm, cùm Brembo Stylema R 4 piston nguyên khối gắn radial, xi-lanh tổng Brembo, ABS"
+honda--cbr1000rr-r-fireblade-sp--2024,brembo,yes,"Phanh sau: Đĩa đơn thủy lực Ø 220 mm, cùm Brembo 2 piston, ABS"
+honda--cbr1000rr-r-fireblade-sp--2024,cornering_abs,yes,IMU 6 trục: Yes
+honda--cbr1000rr-r-fireblade-sp--2024,cornering_abs,yes,"ABS góc cua (3 chế độ, chế độ Race tắt được ABS sau): Yes"
+honda--cbr1000rr-r-fireblade-sp--2024,electronic_suspension,yes,Giảm xóc bán chủ động Öhlins S-EC3.0: Yes
+honda--cbr1000rr-r-fireblade-sp--2024,keyless,yes,Khóa thông minh (Smart Key): Yes
+honda--cbr1000rr-r-fireblade-sp--2024,ohlins_suspension,yes,Giảm xóc bán chủ động Öhlins S-EC3.0: Yes
+honda--cbr1000rr-r-fireblade-sp--2024,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NPX 43 mm S-EC3.0, điều chỉnh điện tử tải trước, độ nén, độ hồi"
+honda--cbr1000rr-r-fireblade-sp--2024,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX36 S-EC3.0 Pro-Link, điều chỉnh điện tử tải trước, độ nén, độ hồi"
+honda--cbr1000rr-r-fireblade-sp--2024,quickshifter,yes,"Sang số nhanh 2 chiều (Quickshifter, 3 mức): Yes"
+honda--cbr1000rr-r-fireblade-sp--2024,riding_modes,yes,Chế độ lái: 3 chế độ cài sẵn và tùy chỉnh
+honda--cbr1000rr-r-fireblade-sp--2024,tft_display,yes,Màn hình: TFT màu 5 inch
+honda--cbr1000rr-r-fireblade-sp--2024,traction_control,yes,"Honda Selectable Torque Control (HSTC, 9 mức): Yes"
+honda--cbr500r--2024,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr500r--2024,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr500r--2024,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes (tắt được)
+honda--cbr500r--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr500r--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr500r--2026,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes (tắt được)
+honda--cbr650r--2024,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr650r--2024,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr650r--2024,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--cbr650r--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr650r--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--cbr650r--2026,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--gb350s--na,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--gold-wing--2025,connectivity,yes,"Màn hình: TFT màu 7 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--gold-wing--2025,cruise_control,yes,Cruise Control: Yes
+honda--gold-wing--2025,electronic_suspension,yes,Giảm xóc điều chỉnh điện tử theo chế độ lái: Yes
+honda--gold-wing--2025,heated_grips,yes,Sưởi tay lái: Yes
+honda--gold-wing--2025,keyless,yes,Khóa thông minh (Smart Key): Yes
+honda--gold-wing--2025,luggage_included,yes,"Cốp sau: 61 L, chứa vừa 2 mũ fullface, khóa thông minh, giảm chấn thủy lực"
+honda--gold-wing--2025,luggage_included,yes,"Thùng hông: 2 bên, tổng 60 L"
+honda--gold-wing--2025,riding_modes,yes,Chế độ lái: TOUR / SPORT / ECON / RAIN
+honda--gold-wing--2025,tft_display,yes,"Màn hình: TFT màu 7 inch, kết nối Bluetooth, Apple CarPlay, Android Auto"
+honda--gold-wing--2025,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+honda--gold-wing--2025,traction_control,yes,Honda Selectable Torque Control (HSTC): Yes
+honda--nx500--2023,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--nx500--2023,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--nx500--2023,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes (tắt được)
+honda--nx500--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--nx500--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, chống chói (optical bonding), kết nối smartphone Honda RoadSync, dẫn đường"
+honda--nx500--2026,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--rebel-1100--2025,connectivity,yes,"Màn hình: TFT màu 5 inch, nút điều khiển 4 hướng, kết nối smartphone Honda RoadSync"
+honda--rebel-1100--2025,cruise_control,yes,Cruise Control: Yes
+honda--rebel-1100--2025,riding_modes,yes,Chế độ lái: STANDARD / SPORT / RAIN / USER
+honda--rebel-1100--2025,tft_display,yes,"Màn hình: TFT màu 5 inch, nút điều khiển 4 hướng, kết nối smartphone Honda RoadSync"
+honda--rebel-1100--2025,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+honda--transalp--2025,riding_modes,yes,"Chế độ lái: GRAVEL / SPORT / STANDARD / RAIN, USER"
+honda--transalp--2025,tft_display,yes,"Màn hình: TFT màu 5 inch, 4 kiểu hiển thị"
+honda--transalp--2025,traction_control,yes,Kiểm soát lực kéo (HSTC): Yes
+kawasaki--eliminator-500--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--kle500--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--kle500-se--na,connectivity,yes,"Màn hình: TFT màu 4,3 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--kle500-se--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--ninja-500--na,connectivity,yes,"Màn hình: LCD tương phản cao, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--ninja-650--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--ninja-650--na,tft_display,yes,Màn hình: TFT màu
+kawasaki--ninja-650--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--ninja-h2-carbon--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Brembo Ø 330 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, KIBS"
+kawasaki--ninja-h2-carbon--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--ninja-h2-carbon--na,cornering_abs,yes,IMU: Yes
+kawasaki--ninja-h2-carbon--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--ninja-h2-carbon--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Uni-Trak, Öhlins TTX36 nạp khí, bình dầu phụ piggyback, tùy chỉnh toàn phần"
+kawasaki--ninja-h2-carbon--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--ninja-h2-carbon--na,tft_display,yes,Màn hình: TFT
+kawasaki--ninja-h2-carbon--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--ninja-h2r--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Brembo Ø 330 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, KIBS"
+kawasaki--ninja-h2r--na,cornering_abs,yes,IMU: Yes
+kawasaki--ninja-h2r--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--ninja-h2r--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Uni-Trak, Öhlins TTX36 nạp khí, bình dầu phụ piggyback, tùy chỉnh toàn phần"
+kawasaki--ninja-h2r--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--ninja-h2r--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--ninja-zx-10r--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Brembo Ø 330 mm, cùm Brembo M50 nguyên khối 4 piston đối xứng gắn radial, KIBS"
+kawasaki--ninja-zx-10r--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--ninja-zx-10r--na,cornering_abs,yes,IMU 6 trục: Yes
+kawasaki--ninja-zx-10r--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--ninja-zx-10r--na,cruise_control,yes,Cruise Control: Yes
+kawasaki--ninja-zx-10r--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--ninja-zx-10r--na,riding_modes,yes,Chế độ công suất (Power Modes): Yes
+kawasaki--ninja-zx-10r--na,riding_modes,yes,Chế độ lái tích hợp (Integrated Riding Modes): Yes
+kawasaki--ninja-zx-10r--na,tft_display,yes,Màn hình: TFT màu 5 inch
+kawasaki--ninja-zx-10r--na,traction_control,yes,Sport-Kawasaki Traction Control (S-KTRC): Yes
+kawasaki--ninja-zx-4rr--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--ninja-zx-4rr--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--ninja-zx-4rr--na,riding_modes,yes,Chế độ công suất (Power Modes): Yes
+kawasaki--ninja-zx-4rr--na,riding_modes,yes,Chế độ lái tích hợp (Integrated Riding Modes): Yes
+kawasaki--ninja-zx-4rr--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+kawasaki--ninja-zx-4rr--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--ninja-zx-6r--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--ninja-zx-6r--na,quickshifter,yes,"Sang số nhanh (KQS, chỉ lên số): Yes"
+kawasaki--ninja-zx-6r--na,riding_modes,yes,Chế độ công suất (Power Modes): Yes
+kawasaki--ninja-zx-6r--na,riding_modes,yes,Chế độ lái tích hợp (Integrated Riding Modes): Yes
+kawasaki--ninja-zx-6r--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch"
+kawasaki--ninja-zx-6r--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--versys-650--na,connectivity,yes,"Màn hình: TFT màu 4,3 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--versys-650--na,tft_display,yes,"Màn hình: TFT màu 4,3 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--versys-650--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--z-h2-se--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo Stylema 4 piston nguyên khối, ABS"
+kawasaki--z-h2-se--na,connectivity,yes,"Màn hình: TFT màu, kết nối smartphone (Rideology The App)"
+kawasaki--z-h2-se--na,cornering_abs,yes,"Hỗ trợ vào cua (KCMF, cảm biến IMU): Có"
+kawasaki--z-h2-se--na,cruise_control,yes,Cruise Control: Có
+kawasaki--z-h2-se--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD 43 mm, điện tử bán chủ động KECS (Showa Skyhook)"
+kawasaki--z-h2-se--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Uni-Trak liên kết ngang, điện tử bán chủ động KECS"
+kawasaki--z-h2-se--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--z-h2-se--na,riding_modes,yes,Chế độ công suất (3 mức): Yes
+kawasaki--z-h2-se--na,riding_modes,yes,"Chế độ lái tích hợp (Integrated Riding Modes, liên kết KECS): Yes"
+kawasaki--z-h2-se--na,tft_display,yes,"Màn hình: TFT màu, kết nối smartphone (Rideology The App)"
+kawasaki--z-h2-se--na,traction_control,yes,Kiểm soát lực kéo (KTRC): Có
+kawasaki--z1100-se--na,brembo,yes,"Phanh trước: Đĩa đôi Brembo Ø 310 mm, cùm Brembo M4.32 nguyên khối 4 piston đối xứng gắn radial, KIBS"
+kawasaki--z1100-se--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--z1100-se--na,cornering_abs,yes,IMU 6 trục: Yes
+kawasaki--z1100-se--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--z1100-se--na,cruise_control,yes,Cruise Control: Yes
+kawasaki--z1100-se--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Horizontal Back-link, Öhlins S46 nạp khí, chỉnh độ hồi & tải trước từ xa"
+kawasaki--z1100-se--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--z1100-se--na,riding_modes,yes,Chế độ công suất (Power Modes): Yes
+kawasaki--z1100-se--na,riding_modes,yes,Chế độ lái tích hợp (Integrated Riding Modes): Yes
+kawasaki--z1100-se--na,tft_display,yes,Màn hình: TFT màu 5 inch
+kawasaki--z1100-se--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--z500--na,connectivity,yes,"Màn hình: LCD, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--z650--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--z650--na,tft_display,yes,Màn hình: TFT màu
+kawasaki--z650--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--z650rs--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--z900--na,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--z900--na,cornering_abs,yes,IMU 6 trục: Yes
+kawasaki--z900--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--z900--na,cruise_control,yes,Cruise Control: Yes
+kawasaki--z900--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--z900--na,riding_modes,yes,Chế độ công suất (Power Modes): Yes
+kawasaki--z900--na,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone qua RIDEOLOGY THE APP"
+kawasaki--z900--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+kawasaki--z900rs-se--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Brembo Ø 300 mm, cùm Brembo M4.32 nguyên khối 4 piston đối xứng gắn radial, ABS"
+kawasaki--z900rs-se--na,connectivity,yes,Kết nối smartphone (RIDEOLOGY THE APP): Yes
+kawasaki--z900rs-se--na,cornering_abs,yes,IMU 6 trục: Yes
+kawasaki--z900rs-se--na,cornering_abs,yes,Kawasaki Cornering Management Function (KCMF): Yes
+kawasaki--z900rs-se--na,cornering_abs,yes,ABS vào cua nhờ IMU (IMU-enhanced ABS): Yes
+kawasaki--z900rs-se--na,cruise_control,yes,Cruise Control: Yes
+kawasaki--z900rs-se--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Horizontal Back-link, Öhlins S46 nạp khí, chỉnh độ hồi & tải trước (núm chỉnh tải trước rời)"
+kawasaki--z900rs-se--na,quickshifter,yes,Sang số nhanh 2 chiều (KQS): Yes
+kawasaki--z900rs-se--na,traction_control,yes,Kawasaki Traction Control (KTRC): Yes
+moto-guzzi--moto-guzzi-v100--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo nguyên khối 4 piston gắn radial, ABS góc cua"
+moto-guzzi--moto-guzzi-v100--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 280 mm, cùm Brembo 2 piston, ABS góc cua"
+moto-guzzi--moto-guzzi-v100--na,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối Moto Guzzi MIA"
+moto-guzzi--moto-guzzi-v100--na,cornering_abs,yes,IMU 6 trục: Yes
+moto-guzzi--moto-guzzi-v100--na,cornering_abs,yes,ABS góc cua (Cornering ABS): Yes
+moto-guzzi--moto-guzzi-v100--na,cruise_control,yes,Cruise Control: Yes
+moto-guzzi--moto-guzzi-v100--na,electronic_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0: Yes
+moto-guzzi--moto-guzzi-v100--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins Smart EC 2.0 ø43 mm, bán chủ động, tùy chỉnh toàn phần"
+moto-guzzi--moto-guzzi-v100--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX Smart EC 2.0, bán chủ động, tùy chỉnh toàn phần, núm chỉnh tải trước rời"
+moto-guzzi--moto-guzzi-v100--na,heated_grips,yes,Sưởi tay lái: Yes
+moto-guzzi--moto-guzzi-v100--na,ohlins_suspension,yes,Giảm xóc bán chủ động Öhlins Smart EC 2.0: Yes
+moto-guzzi--moto-guzzi-v100--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins Smart EC 2.0 ø43 mm, bán chủ động, tùy chỉnh toàn phần"
+moto-guzzi--moto-guzzi-v100--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Öhlins TTX Smart EC 2.0, bán chủ động, tùy chỉnh toàn phần, núm chỉnh tải trước rời"
+moto-guzzi--moto-guzzi-v100--na,quickshifter,yes,Sang số nhanh 2 chiều (Quickshifter): Yes
+moto-guzzi--moto-guzzi-v100--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Travel, Road, Sport, Rain)"
+moto-guzzi--moto-guzzi-v100--na,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối Moto Guzzi MIA"
+moto-guzzi--moto-guzzi-v100--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+moto-guzzi--moto-guzzi-v100--na,traction_control,yes,Kiểm soát lực kéo (MGCT): Yes
+moto-guzzi--moto-guzzi-v7-special--na,brembo,yes,"Phanh trước: Đĩa bán nổi thép không gỉ Ø 320 mm, cùm Brembo 4 piston đối xứng, ABS"
+moto-guzzi--moto-guzzi-v7-special--na,traction_control,yes,"Kiểm soát lực kéo (MGCT, tắt được): Yes"
+moto-guzzi--moto-guzzi-v7-stone--na,brembo,yes,"Phanh trước: Đĩa bán nổi thép không gỉ Ø 320 mm, cùm Brembo 4 piston đối xứng, ABS"
+moto-guzzi--moto-guzzi-v7-stone--na,traction_control,yes,"Kiểm soát lực kéo (MGCT, tắt được): Yes"
+moto-guzzi--moto-guzzi-v85-tt--na,brembo,yes,"Phanh trước: Đĩa đôi bán nổi Ø 320 mm, cùm Brembo 4 piston gắn radial, ABS"
+moto-guzzi--moto-guzzi-v85-tt--na,cruise_control,yes,Cruise Control: Yes
+moto-guzzi--moto-guzzi-v85-tt--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Road, Rain, Sport, Off-road, Custom)"
+moto-guzzi--moto-guzzi-v85-tt--na,tft_display,yes,Màn hình: TFT màu
+moto-guzzi--moto-guzzi-v85-tt--na,traction_control,yes,Kiểm soát lực kéo (MGCT): Yes
+moto-guzzi--moto-guzzi-v9-bobber--na,traction_control,yes,Moto Guzzi Traction Control (MGCT): Yes
+qj-motor--qjmotor-srv-600--na,connectivity,yes,"Màn hình: TFT, kết nối Bluetooth, dẫn đường"
+qj-motor--qjmotor-srv-600--na,tft_display,yes,"Màn hình: TFT, kết nối Bluetooth, dẫn đường"
+qj-motor--qjmotor-srv-600--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+qj-motor--qjmotor-srv-600--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+royal-enfield--classic-350--na,connectivity,yes,Màn hình dẫn đường Tripper: Yes
+royal-enfield--guerrilla-450--na,connectivity,yes,"Màn hình: TFT Tripper Dash, dẫn đường Google Maps, Wi-Fi"
+royal-enfield--guerrilla-450--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Performance, Eco)"
+royal-enfield--guerrilla-450--na,tft_display,yes,"Màn hình: TFT Tripper Dash, dẫn đường Google Maps, Wi-Fi"
+royal-enfield--hunter-350--na,connectivity,yes,Màn hình dẫn đường Tripper: Yes
+royal-enfield--new-himalayan-450--na,connectivity,yes,"Màn hình: TFT tròn 4 inch, dẫn đường Google Maps"
+royal-enfield--new-himalayan-450--na,riding_modes,yes,Chế độ lái: 4 chế độ
+royal-enfield--new-himalayan-450--na,tft_display,yes,"Màn hình: TFT tròn 4 inch, dẫn đường Google Maps"
+royal-enfield--super-meteor-650--na,connectivity,yes,"Đồng hồ: Analog kết hợp LCD, màn hình dẫn đường Tripper"
+triumph--bonneville-bobber--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm Brembo 2 piston di động, ABS"
+triumph--bonneville-bobber--na,cruise_control,yes,Cruise Control: Có
+triumph--bonneville-bobber--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--bonneville-bobber--na,traction_control,yes,"Kiểm soát lực kéo (TTC): Có, tắt được"
+triumph--bonneville-speedmaster--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm nổi Brembo 2 piston, ABS"
+triumph--bonneville-speedmaster--na,cruise_control,yes,Cruise Control: Yes
+triumph--bonneville-speedmaster--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--bonneville-speedmaster--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--bonneville-t100--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 310 mm, cùm Brembo 2 piston dọc trục (axial), ABS"
+triumph--bonneville-t100--na,cruise_control,no,Cruise Control: Tùy chọn
+triumph--bonneville-t100--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--bonneville-t100--na,riding_modes,no,Chế độ lái: No
+triumph--bonneville-t100--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--bonneville-t120--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm nổi Brembo 2 piston, ABS"
+triumph--bonneville-t120--na,cruise_control,yes,Cruise Control: Yes
+triumph--bonneville-t120--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--bonneville-t120--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--bonneville-t120--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--bonneville-t120-black--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm nổi Brembo 2 piston, ABS"
+triumph--bonneville-t120-black--na,cruise_control,yes,Cruise Control: Yes
+triumph--bonneville-t120-black--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--bonneville-t120-black--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--bonneville-t120-black--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--daytona-660--na,connectivity,no,Kết nối My Triumph (Bluetooth): Tùy chọn
+triumph--daytona-660--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): Tùy chọn
+triumph--daytona-660--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Sport, Road, Rain)"
+triumph--daytona-660--na,tft_display,yes,Màn hình: Đồng hồ đa chức năng tích hợp TFT màu
+triumph--daytona-660--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--rocket-3-gt--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo M4.30 Stylema, ABS vào cua"
+triumph--rocket-3-gt--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 300 mm, cùm Brembo M4.32 4 piston, ABS vào cua"
+triumph--rocket-3-gt--na,connectivity,no,"Màn hình: TFT màu, module kết nối tùy chọn"
+triumph--rocket-3-gt--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua: Có
+triumph--rocket-3-gt--na,cruise_control,yes,Cruise Control: Yes
+triumph--rocket-3-gt--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--rocket-3-gt--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--rocket-3-gt--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): Tùy chọn
+triumph--rocket-3-gt--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Rain, Road, Sport, Rider)"
+triumph--rocket-3-gt--na,tft_display,yes,"Màn hình: TFT màu, module kết nối tùy chọn"
+triumph--rocket-3-gt--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--rocket-3-gt--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua: Có
+triumph--rocket-3-r--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo M4.30 Stylema, ABS vào cua"
+triumph--rocket-3-r--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 300 mm, cùm Brembo M4.32 4 piston, ABS vào cua"
+triumph--rocket-3-r--na,connectivity,no,"Màn hình: TFT màu, module kết nối tùy chọn"
+triumph--rocket-3-r--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua: Có
+triumph--rocket-3-r--na,cruise_control,yes,Cruise Control: Yes
+triumph--rocket-3-r--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--rocket-3-r--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--rocket-3-r--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): Tùy chọn
+triumph--rocket-3-r--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Rain, Road, Sport, Rider)"
+triumph--rocket-3-r--na,tft_display,yes,"Màn hình: TFT màu, module kết nối tùy chọn"
+triumph--rocket-3-r--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--rocket-3-r--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua: Có
+triumph--scrambler-1200-x--na,connectivity,no,"Kết nối smartphone (Bluetooth, My Triumph): Tùy chọn"
+triumph--scrambler-1200-x--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OCABS)
+triumph--scrambler-1200-x--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--scrambler-1200-x--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--scrambler-1200-x--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Road, Rain, Sport, Off-road, Rider)"
+triumph--scrambler-1200-x--na,tft_display,yes,Màn hình: LCD/TFT đa chức năng
+triumph--scrambler-1200-x--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--scrambler-1200-xe--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo Stylema 4 piston, ABS"
+triumph--scrambler-1200-xe--na,connectivity,no,"Kết nối smartphone (Bluetooth, My Triumph): Tùy chọn"
+triumph--scrambler-1200-xe--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OCABS)
+triumph--scrambler-1200-xe--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--scrambler-1200-xe--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--scrambler-1200-xe--na,riding_modes,yes,"Chế độ lái: 6 chế độ (Road, Rain, Sport, Off-road, Off-road Pro, Rider)"
+triumph--scrambler-1200-xe--na,tft_display,yes,Màn hình: TFT màu
+triumph--scrambler-1200-xe--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--scrambler-400-x--na,traction_control,yes,"Kiểm soát lực kéo (TCS): Yes, tắt được"
+triumph--scrambler-900--na,brembo,yes,"Phanh trước: Đĩa đơn nổi Ø 310 mm, cùm Brembo 4 piston, ABS"
+triumph--scrambler-900--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Road, Rain, Off-road)"
+triumph--scrambler-900--na,traction_control,yes,Kiểm soát lực kéo: Yes
+triumph--speed-400--na,traction_control,yes,"Kiểm soát lực kéo (TCS): Yes, tắt được"
+triumph--speed-triple-1200-rs--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo Stylema nguyên khối, OC-ABS"
+triumph--speed-triple-1200-rs--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 2 piston, OC-ABS"
+triumph--speed-triple-1200-rs--na,connectivity,yes,Kết nối My Triumph (Bluetooth): Yes
+triumph--speed-triple-1200-rs--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OC-ABS)
+triumph--speed-triple-1200-rs--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-triple-1200-rs--na,cruise_control,yes,Cruise Control: Yes
+triumph--speed-triple-1200-rs--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--speed-triple-1200-rs--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins NIX30 43 mm, tùy chỉnh toàn phần"
+triumph--speed-triple-1200-rs--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins TTX36, tùy chỉnh toàn phần"
+triumph--speed-triple-1200-rs--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Yes
+triumph--speed-triple-1200-rs--na,riding_modes,yes,Chế độ lái: 5 chế độ
+triumph--speed-triple-1200-rs--na,tft_display,yes,Màn hình: TFT màu 5 inch
+triumph--speed-triple-1200-rs--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--speed-triple-1200-rs--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-twin-1200--na,connectivity,no,"Kết nối smartphone (Bluetooth, My Triumph): Tùy chọn"
+triumph--speed-twin-1200--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OCABS)
+triumph--speed-twin-1200--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-twin-1200--na,cruise_control,no,Cruise Control: Tùy chọn
+triumph--speed-twin-1200--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--speed-twin-1200--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): No
+triumph--speed-twin-1200--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--speed-twin-1200--na,tft_display,yes,Màn hình: LCD đa chức năng tích hợp TFT màu
+triumph--speed-twin-1200--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--speed-twin-1200--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-twin-1200-rs--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo Stylema M4.30 nguyên khối 4 piston gắn radial, OCABS"
+triumph--speed-twin-1200-rs--na,connectivity,no,"Kết nối smartphone (Bluetooth, My Triumph): Tùy chọn"
+triumph--speed-twin-1200-rs--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OCABS)
+triumph--speed-twin-1200-rs--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-twin-1200-rs--na,cruise_control,no,Cruise Control: Tùy chọn
+triumph--speed-twin-1200-rs--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--speed-twin-1200-rs--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đôi Öhlins, bình dầu rời, tùy chỉnh toàn phần (tải trước, nén, hồi)"
+triumph--speed-twin-1200-rs--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Yes
+triumph--speed-twin-1200-rs--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Road, Rain, Sport)"
+triumph--speed-twin-1200-rs--na,tft_display,yes,Màn hình: LCD đa chức năng tích hợp TFT màu
+triumph--speed-twin-1200-rs--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--speed-twin-1200-rs--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--speed-twin-900--na,connectivity,no,"Kết nối smartphone (Bluetooth, My Triumph): Tùy chọn"
+triumph--speed-twin-900--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OCABS)
+triumph--speed-twin-900--na,cornering_abs,yes,Kiểm soát lực kéo vào cua (IMU): Yes
+triumph--speed-twin-900--na,cruise_control,no,Cruise Control: Tùy chọn
+triumph--speed-twin-900--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--speed-twin-900--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--speed-twin-900--na,tft_display,yes,Màn hình: LCD đa chức năng tích hợp TFT màu
+triumph--speed-twin-900--na,traction_control,yes,Kiểm soát lực kéo vào cua (IMU): Yes
+triumph--street-triple-765-r--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 310 mm, cùm Brembo M4.32 4 piston gắn radial, OC-ABS"
+triumph--street-triple-765-r--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 1 piston, OC-ABS"
+triumph--street-triple-765-r--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OC-ABS)
+triumph--street-triple-765-r--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--street-triple-765-r--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Yes
+triumph--street-triple-765-r--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Road, Rain, Sport, Rider)"
+triumph--street-triple-765-r--na,tft_display,yes,Màn hình: TFT màu đa chức năng
+triumph--street-triple-765-r--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--street-triple-765-rs--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 310 mm, cùm Brembo Stylema nguyên khối 4 piston gắn radial, xi-lanh tổng Brembo MCS radial, OC-ABS"
+triumph--street-triple-765-rs--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm Brembo 1 piston, OC-ABS"
+triumph--street-triple-765-rs--na,connectivity,no,Kết nối My Triumph (Bluetooth): Tùy chọn
+triumph--street-triple-765-rs--na,cornering_abs,yes,Phanh ABS: Cornering ABS (OC-ABS)
+triumph--street-triple-765-rs--na,cornering_abs,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--street-triple-765-rs--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins STX40, bình khí nitơ, chỉnh nén, hồi & tải trước"
+triumph--street-triple-765-rs--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Yes
+triumph--street-triple-765-rs--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Road, Rain, Sport, Track, Rider)"
+triumph--street-triple-765-rs--na,tft_display,yes,Màn hình: TFT màu 5 inch
+triumph--street-triple-765-rs--na,traction_control,yes,Kiểm soát lực kéo: Theo góc nghiêng (IMU)
+triumph--tiger-1200-gt-explorer--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo M4.30 Stylema gắn radial, xi-lanh tổng Magura HC1 radial, ABS vào cua"
+triumph--tiger-1200-gt-explorer--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 282 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-1200-gt-explorer--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-gt-explorer--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-gt-explorer--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-1200-gt-explorer--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa 49 mm, bán chủ động"
+triumph--tiger-1200-gt-explorer--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Showa bán chủ động, tự động chỉnh tải trước điện tử"
+triumph--tiger-1200-gt-explorer--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--tiger-1200-gt-explorer--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--tiger-1200-gt-explorer--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-1200-gt-explorer--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Rain, Road, Sport, Off-road, Rider)"
+triumph--tiger-1200-gt-explorer--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-gt-explorer--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+triumph--tiger-1200-gt-explorer--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-gt-pro--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo M4.30 Stylema gắn radial, xi-lanh tổng Magura HC1 radial, ABS vào cua"
+triumph--tiger-1200-gt-pro--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 282 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-1200-gt-pro--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-gt-pro--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-gt-pro--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-1200-gt-pro--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa 49 mm, bán chủ động"
+triumph--tiger-1200-gt-pro--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Showa bán chủ động, tự động chỉnh tải trước điện tử"
+triumph--tiger-1200-gt-pro--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--tiger-1200-gt-pro--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--tiger-1200-gt-pro--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-1200-gt-pro--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Rain, Road, Sport, Off-road, Rider)"
+triumph--tiger-1200-gt-pro--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-gt-pro--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--tiger-1200-gt-pro--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-rally-explorer--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo M4.30 Stylema gắn radial, xi-lanh tổng Magura HC1 radial, ABS vào cua"
+triumph--tiger-1200-rally-explorer--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 282 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-1200-rally-explorer--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-rally-explorer--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-rally-explorer--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-1200-rally-explorer--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa 49 mm, bán chủ động"
+triumph--tiger-1200-rally-explorer--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Showa bán chủ động, tự động chỉnh tải trước điện tử"
+triumph--tiger-1200-rally-explorer--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--tiger-1200-rally-explorer--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--tiger-1200-rally-explorer--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-1200-rally-explorer--na,riding_modes,yes,"Chế độ lái: 6 chế độ (Rain, Road, Sport, Off-road, Off-road Pro, Rider)"
+triumph--tiger-1200-rally-explorer--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-rally-explorer--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+triumph--tiger-1200-rally-explorer--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-rally-pro--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo M4.30 Stylema gắn radial, xi-lanh tổng Magura HC1 radial, ABS vào cua"
+triumph--tiger-1200-rally-pro--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 282 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-1200-rally-pro--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-rally-pro--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-1200-rally-pro--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-1200-rally-pro--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Showa 49 mm, bán chủ động"
+triumph--tiger-1200-rally-pro--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Showa bán chủ động, tự động chỉnh tải trước điện tử"
+triumph--tiger-1200-rally-pro--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--tiger-1200-rally-pro--na,keyless,yes,Khóa thông minh (Keyless): Yes
+triumph--tiger-1200-rally-pro--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-1200-rally-pro--na,riding_modes,yes,"Chế độ lái: 6 chế độ (Rain, Road, Sport, Off-road, Off-road Pro, Rider)"
+triumph--tiger-1200-rally-pro--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-1200-rally-pro--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--tiger-1200-rally-pro--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-850-sport--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 320 mm, cùm Brembo Stylema 4 piston, ABS"
+triumph--tiger-850-sport--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 255 mm, cùm Brembo 1 piston, ABS"
+triumph--tiger-850-sport--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--tiger-850-sport--na,tft_display,yes,Màn hình: TFT 5 inch
+triumph--tiger-850-sport--na,traction_control,yes,"Kiểm soát lực kéo: Có, tắt được"
+triumph--tiger-900-gt--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo Stylema 4 piston nguyên khối, xi-lanh tổng radial, ABS vào cua"
+triumph--tiger-900-gt--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 255 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-900-gt--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-gt--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-900-gt--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-900-gt--na,heated_grips,yes,Sưởi tay lái: Yes
+triumph--tiger-900-gt--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): No
+triumph--tiger-900-gt--na,riding_modes,yes,"Chế độ lái: 4 chế độ (Road, Rain, Sport, Off-road)"
+triumph--tiger-900-gt--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-gt--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--tiger-900-gt--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-900-gt-pro--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo Stylema 4 piston nguyên khối, xi-lanh tổng radial, ABS vào cua"
+triumph--tiger-900-gt-pro--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 255 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-900-gt-pro--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-gt-pro--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-900-gt-pro--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-900-gt-pro--na,heated_grips,yes,Sưởi tay lái & sưởi yên: Có
+triumph--tiger-900-gt-pro--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-900-gt-pro--na,riding_modes,yes,"Chế độ lái: 5 chế độ (Road, Rain, Sport, Off-road, Rider)"
+triumph--tiger-900-gt-pro--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-gt-pro--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+triumph--tiger-900-gt-pro--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-900-rally-pro--na,brembo,yes,"Phanh trước: Đĩa đôi nổi Ø 320 mm, cùm Brembo Stylema 4 piston nguyên khối, xi-lanh tổng radial, ABS vào cua"
+triumph--tiger-900-rally-pro--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 255 mm, cùm Brembo 1 piston, ABS vào cua"
+triumph--tiger-900-rally-pro--na,connectivity,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-rally-pro--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-900-rally-pro--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-900-rally-pro--na,heated_grips,yes,Sưởi tay lái & sưởi yên: Có
+triumph--tiger-900-rally-pro--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-900-rally-pro--na,riding_modes,yes,"Chế độ lái: 6 chế độ (Road, Rain, Sport, Off-road, Off-road Pro, Rider)"
+triumph--tiger-900-rally-pro--na,tft_display,yes,"Màn hình: TFT 7 inch, kết nối My Triumph"
+triumph--tiger-900-rally-pro--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Có
+triumph--tiger-900-rally-pro--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU): Có
+triumph--tiger-sport-660--na,connectivity,no,Kết nối My Triumph (Bluetooth): Tùy chọn
+triumph--tiger-sport-660--na,cornering_abs,no,ABS & kiểm soát lực kéo vào cua (IMU): No
+triumph--tiger-sport-660--na,cruise_control,no,Cruise Control: No
+triumph--tiger-sport-660--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--tiger-sport-660--na,quickshifter,no,Sang số nhanh lên/xuống (Triumph Shift Assist): Tùy chọn
+triumph--tiger-sport-660--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--tiger-sport-660--na,tft_display,yes,Màn hình: LCD kết hợp TFT màu
+triumph--tiger-sport-660--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--tiger-sport-660--na,traction_control,yes,"Kiểm soát lực kéo: Có, tắt được"
+triumph--tiger-sport-660--na,traction_control,no,ABS & kiểm soát lực kéo vào cua (IMU): No
+triumph--tiger-sport-800--na,connectivity,yes,"Màn hình: LCD kết hợp TFT màu, kết nối Bluetooth"
+triumph--tiger-sport-800--na,cornering_abs,yes,ABS & kiểm soát lực kéo vào cua (IMU 6 trục): Có
+triumph--tiger-sport-800--na,cruise_control,yes,Cruise Control: Có
+triumph--tiger-sport-800--na,heated_grips,no,Sưởi tay lái: Tùy chọn
+triumph--tiger-sport-800--na,quickshifter,yes,Sang số nhanh lên/xuống (Triumph Shift Assist): Có
+triumph--tiger-sport-800--na,riding_modes,yes,"Chế độ lái: 3 chế độ (Sport, Road, Rain)"
+triumph--tiger-sport-800--na,tft_display,yes,"Màn hình: LCD kết hợp TFT màu, kết nối Bluetooth"
+triumph--tiger-sport-800--na,tpms,no,Cảm biến áp suất lốp (TPMS): Tùy chọn
+triumph--tiger-sport-800--na,traction_control,yes,ABS & kiểm soát lực kéo vào cua (IMU 6 trục): Có
+triumph--trident-660--na,riding_modes,yes,"Chế độ lái: 2 chế độ (Road, Rain)"
+triumph--trident-660--na,tft_display,yes,Màn hình: TFT
+triumph--trident-660--na,traction_control,yes,"Kiểm soát lực kéo: Yes, tắt được"
+voge--voge-ds900x--na,brembo,yes,"Phanh trước: Đĩa đôi Ø 305 mm, cùm Brembo, ABS"
+voge--voge-ds900x--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 265 mm, cùm Brembo, ABS"
+voge--voge-ds900x--na,connectivity,yes,"Màn hình: TFT màu 7 inch, dẫn đường qua phản chiếu màn hình (Carbit Ride)"
+voge--voge-ds900x--na,cornering_abs,yes,"Phanh ABS: Bosch Cornering ABS (IMU 6 trục), 2 kênh"
+voge--voge-ds900x--na,cruise_control,yes,Cruise Control: Yes
+voge--voge-ds900x--na,heated_grips,yes,Sưởi tay lái (3 mức): Yes
+voge--voge-ds900x--na,keyless,yes,Khóa thông minh (Keyless): Yes
+voge--voge-ds900x--na,luggage_included,yes,Thùng hàng: Thùng sau 45 L + 2 thùng hông 35 L
+voge--voge-ds900x--na,quickshifter,yes,Sang số nhanh (Quickshifter) lên/xuống: Yes
+voge--voge-ds900x--na,riding_modes,yes,"Chế độ lái (Riding Modes): 4 chế độ (Rain, Road, Sport, Enduro)"
+voge--voge-ds900x--na,tft_display,yes,"Màn hình: TFT màu 7 inch, dẫn đường qua phản chiếu màn hình (Carbit Ride)"
+voge--voge-ds900x--na,tpms,yes,Cảm biến áp suất lốp (TPMS): Yes
+voge--voge-ds900x--na,traction_control,yes,Kiểm soát lực kéo (TCS): Yes
+yamaha--mt-07-ban-tieu-chuan--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone"
+yamaha--mt-07-ban-tieu-chuan--2026,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--mt-07-ban-tieu-chuan--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone"
+yamaha--mt-07-ban-tieu-chuan--2026,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-09--2023,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-09--2023,cruise_control,no,Cruise Control: No
+yamaha--mt-09--2023,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--mt-09--2023,riding_modes,yes,Chế độ lái D-MODE: 4 chế độ
+yamaha--mt-09--2023,tft_display,yes,"Màn hình: TFT màu 3,5 inch"
+yamaha--mt-09--2023,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-09--2026,brembo,yes,"Phanh trước: Đĩa đôi thủy lực 298 mm, cùm 4 piston gắn radial, xi-lanh tổng Brembo radial, ABS"
+yamaha--mt-09--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone, tích hợp dẫn đường"
+yamaha--mt-09--2026,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-09--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-09--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-09--2026,keyless,no,Khóa thông minh (Smart Key): No
+yamaha--mt-09--2026,quickshifter,yes,"Sang số nhanh (Quickshifter): Thế hệ 3, lên/xuống"
+yamaha--mt-09--2026,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--mt-09--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone, tích hợp dẫn đường"
+yamaha--mt-09--2026,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-09-sp--2023,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-09-sp--2023,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-09-sp--2023,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, liên kết, tùy chỉnh toàn phần (tải trước chỉnh từ xa, nén, hồi)"
+yamaha--mt-09-sp--2023,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--mt-09-sp--2023,riding_modes,yes,Chế độ lái D-MODE: 4 chế độ
+yamaha--mt-09-sp--2023,tft_display,yes,"Màn hình: TFT màu 3,5 inch"
+yamaha--mt-09-sp--2023,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-09-sp--2026,brembo,yes,"Phanh trước: Đĩa đôi thủy lực 298 mm, cùm Brembo Stylema monoblock, xi-lanh tổng Brembo radial, ABS"
+yamaha--mt-09-sp--2026,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone, tích hợp dẫn đường, giao diện TRACK có bấm giờ vòng (lap timer)"
+yamaha--mt-09-sp--2026,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-09-sp--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-09-sp--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-09-sp--2026,keyless,yes,Khóa thông minh (Smart Key): Yes
+yamaha--mt-09-sp--2026,ohlins_suspension,yes,"Giảm xóc sau: Öhlins Monocross Link-Type, tùy chỉnh toàn phần (nén, hồi, tải trước chỉnh từ xa)"
+yamaha--mt-09-sp--2026,quickshifter,yes,"Sang số nhanh (Quickshifter): Thế hệ 3, lên/xuống"
+yamaha--mt-09-sp--2026,riding_modes,yes,"Chế độ lái: SPORT / STREET / RAIN, 2 chế độ CUSTOM, 4 chế độ TRACK"
+yamaha--mt-09-sp--2026,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--mt-09-sp--2026,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone, tích hợp dẫn đường, giao diện TRACK có bấm giờ vòng (lap timer)"
+yamaha--mt-09-sp--2026,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-10--na,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-10--na,quickshifter,no,"Sang số nhanh (QSS, chỉ lên số): Tùy chọn"
+yamaha--mt-10--na,riding_modes,yes,Chế độ lái D-MODE: 3 chế độ
+yamaha--mt-10--na,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-10-new-model--na,brembo,yes,"Phanh trước: Đĩa kép thủy lực, Ø 320 mm, cùm 4 piston gắn radial, xi-lanh tổng Brembo radial, ABS"
+yamaha--mt-10-new-model--na,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-10-new-model--na,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-10-new-model--na,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--mt-10-new-model--na,riding_modes,yes,Chế độ công suất (PWR): 4 chế độ
+yamaha--mt-10-new-model--na,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--mt-10-new-model--na,tft_display,yes,"Màn hình: TFT màu 4,2 inch"
+yamaha--mt-10-new-model--na,traction_control,yes,Traction Control (TCS): Yes
+yamaha--mt-10-sp--na,brembo,yes,"Phanh trước: Đĩa kép thủy lực, Ø 320 mm, cùm 4 piston gắn radial, xi-lanh tổng Brembo radial, dây dầu bện thép, ABS"
+yamaha--mt-10-sp--na,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--mt-10-sp--na,cruise_control,yes,Cruise Control: Yes
+yamaha--mt-10-sp--na,electronic_suspension,yes,"Chế độ treo Öhlins: 3 bán chủ động (A1–A3), 3 chỉnh tay (M1–M3)"
+yamaha--mt-10-sp--na,electronic_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 43 mm, điện tử bán chủ động (Smart EC 2.0)"
+yamaha--mt-10-sp--na,electronic_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, liên kết, bình dầu phụ, điện tử bán chủ động (Smart EC 2.0)"
+yamaha--mt-10-sp--na,ohlins_suspension,yes,"Chế độ treo Öhlins: 3 bán chủ động (A1–A3), 3 chỉnh tay (M1–M3)"
+yamaha--mt-10-sp--na,ohlins_suspension,yes,"Hệ thống giảm xóc trước: Phuộc USD Öhlins 43 mm, điện tử bán chủ động (Smart EC 2.0)"
+yamaha--mt-10-sp--na,ohlins_suspension,yes,"Hệ thống giảm xóc sau: Giảm xóc đơn Öhlins, liên kết, bình dầu phụ, điện tử bán chủ động (Smart EC 2.0)"
+yamaha--mt-10-sp--na,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--mt-10-sp--na,riding_modes,yes,Chế độ công suất (PWR): 4 chế độ
+yamaha--mt-10-sp--na,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--mt-10-sp--na,tft_display,yes,"Màn hình: TFT màu 4,2 inch"
+yamaha--mt-10-sp--na,traction_control,yes,Traction Control (TCS): Yes
+yamaha--r7--na,brembo,yes,"Phanh trước: Đĩa đôi thủy lực Ø 298 mm, cùm 4 piston gắn radial, xi-lanh tổng Brembo radial, ABS"
+yamaha--r7--na,quickshifter,no,Sang số nhanh (Quickshifter): Tùy chọn
+yamaha--tracer-9--2023,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--tracer-9--2023,cruise_control,yes,Cruise Control: Yes
+yamaha--tracer-9--2023,riding_modes,yes,Chế độ lái D-MODE: 4 chế độ
+yamaha--tracer-9--2023,tft_display,yes,"Màn hình: TFT kép 3,5 inch"
+yamaha--tracer-9--2023,traction_control,yes,Traction Control (TCS): Yes
+yamaha--tracer-9--2026,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--tracer-9--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--tracer-9--2026,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--tracer-9--2026,tft_display,yes,Màn hình: TFT 7 inch
+yamaha--tracer-9--2026,traction_control,yes,Traction Control (TCS): Yes
+yamaha--tracer-9-gt--2023,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--tracer-9-gt--2023,cruise_control,yes,Cruise Control: Yes
+yamaha--tracer-9-gt--2023,electronic_suspension,yes,"Hệ thống treo phía trước: Phuộc USD KYB 41 mm, điện tử bán chủ động"
+yamaha--tracer-9-gt--2023,electronic_suspension,yes,"Hệ thống treo phía sau: Giảm xóc đơn KYB, liên kết, điện tử bán chủ động"
+yamaha--tracer-9-gt--2023,heated_grips,yes,Sưởi tay lái: 10 mức
+yamaha--tracer-9-gt--2023,luggage_included,yes,Thùng hông: Yes
+yamaha--tracer-9-gt--2023,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--tracer-9-gt--2023,riding_modes,yes,Chế độ lái D-MODE: 4 chế độ
+yamaha--tracer-9-gt--2023,tft_display,yes,"Màn hình: TFT kép 3,5 inch"
+yamaha--tracer-9-gt--2023,traction_control,yes,Traction Control (TCS): Yes
+yamaha--tracer-9-gt--2026,connectivity,yes,"Màn hình: TFT 7 inch, kết nối smartphone, tích hợp dẫn đường"
+yamaha--tracer-9-gt--2026,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--tracer-9-gt--2026,cruise_control,yes,Cruise Control: Yes
+yamaha--tracer-9-gt--2026,electronic_suspension,yes,"Giảm xóc trước: Phuộc USD KYB 41 mm, điện tử bán chủ động (KADS)"
+yamaha--tracer-9-gt--2026,electronic_suspension,yes,"Giảm xóc sau: KYB Monocross Link-Type, điện tử bán chủ động (KADS)"
+yamaha--tracer-9-gt--2026,heated_grips,yes,Sưởi tay lái: Yes
+yamaha--tracer-9-gt--2026,keyless,yes,Khóa thông minh (Smart Key): Yes
+yamaha--tracer-9-gt--2026,luggage_included,yes,Thùng hông: Yes
+yamaha--tracer-9-gt--2026,riding_modes,yes,Yamaha Ride Control (YRC): Yes
+yamaha--tracer-9-gt--2026,tft_display,yes,"Màn hình: TFT 7 inch, kết nối smartphone, tích hợp dẫn đường"
+yamaha--tracer-9-gt--2026,traction_control,yes,Traction Control (TCS): Yes
+yamaha--xsr900--na,brembo,yes,"Phanh trước: Đĩa kép thủy lực, Ø 298 mm, cùm 4 piston gắn radial, xi-lanh tổng Brembo radial, ABS"
+yamaha--xsr900--na,cornering_abs,yes,IMU 6 trục: Yes
+yamaha--xsr900--na,cruise_control,yes,Cruise Control: Yes
+yamaha--xsr900--na,quickshifter,yes,Sang số nhanh lên/xuống (QSS): Yes
+yamaha--xsr900--na,riding_modes,yes,Chế độ lái D-MODE: 4 chế độ
+yamaha--xsr900--na,tft_display,yes,"Màn hình: TFT màu 3,5 inch"
+yamaha--xsr900--na,traction_control,yes,Traction Control (TCS): Yes
+yamaha--yzf-r9--na,brembo,yes,"Phanh trước: Đĩa đôi thủy lực 320 mm, cùm Brembo Stylema 4 piston nguyên khối, xi-lanh tổng Brembo radial, ABS"
+yamaha--yzf-r9--na,connectivity,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone Y-Connect"
+yamaha--yzf-r9--na,cornering_abs,yes,IMU 6 trục: Cảm biến quán tính 6 trục kế thừa từ YZF-R1
+yamaha--yzf-r9--na,cruise_control,yes,Cruise Control: Yes
+yamaha--yzf-r9--na,quickshifter,yes,"Sang số nhanh (Quickshifter): Thế hệ 3, lên/xuống"
+yamaha--yzf-r9--na,riding_modes,yes,Power Mode (PWR): 4 mức phân phối công suất
+yamaha--yzf-r9--na,riding_modes,yes,"Yamaha Ride Control (YRC): 3 chế độ Sport/Street/Rain, 2 chế độ tùy chỉnh và 4 chế độ Track"
+yamaha--yzf-r9--na,tft_display,yes,"Màn hình: TFT màu 5 inch, kết nối smartphone Y-Connect"
+yamaha--yzf-r9--na,traction_control,yes,"Traction Control (TCS): 9 mức, nhạy theo góc nghiêng"

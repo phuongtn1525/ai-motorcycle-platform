@@ -2,8 +2,8 @@
 
 The platform stores its data in one Supabase (PostgreSQL) project. The schema is small on
 purpose: **two tables and six views**, built by the migrations `sql/01_schema.sql` to
-`sql/10_add_image_url.sql`. The diagram below was checked against the live database on
-2026-10-14 (`information_schema.columns`, `pg_constraint`, `pg_get_viewdef`), so every column,
+`sql/11_add_equipment.sql`. The diagram below was checked against the live database on
+2026-11-02 (`information_schema.columns`, `pg_constraint`, `pg_get_viewdef`), so every column,
 type, key and view condition is what the database holds, not what the first migration planned.
 
 `docs/erd.png` is rendered from the Mermaid source in this file (see "Re-rendering" at the end).
@@ -91,6 +91,22 @@ erDiagram
         text superseded_by FK "model_key of the successor (logical, no constraint)"
         text image_url "one official product image"
         text image_source_url "official page of the image"
+        text equip_riding_modes "yes / no / ns from the register; null when not described"
+        text equip_traction_control
+        text equip_cornering_abs
+        text equip_quickshifter
+        text equip_cruise_control
+        text equip_tft_display
+        text equip_connectivity
+        text equip_electronic_suspension
+        text equip_heated_grips
+        text equip_keyless
+        text equip_tpms
+        text equip_luggage_included
+        text equip_brembo
+        text equip_ohlins_suspension
+        text equipment_list "the register's equipment lines"
+        text equipment_source "register or null"
     }
 
     price_history["price_history (table, 1 row = 1 observation)"] {
@@ -104,7 +120,7 @@ erDiagram
         timestamptz created_at "default now()"
     }
 
-    v_models_clean["v_models_clean (view): all 62 columns of models"] {
+    v_models_clean["v_models_clean (view): all 78 columns of models"] {
     }
     v_models_analysis["v_models_analysis (view): same columns"] {
     }
@@ -147,14 +163,14 @@ constraint on it.
 ## Why the schema is denormalised
 
 The original project outline described a normalised schema (brands, models, specs, scores,
-user tables). What was built is one wide `models` table with 62 columns, a long-format
+user tables). What was built is one wide `models` table with 78 columns, a long-format
 `price_history` table and views. Three reasons:
 
 - **One row per SKU is the natural unit of the data.** Every value is crawled from one official
   page per model, with its own provenance columns (`*_source`, `price_vnd_url`,
   `source_url_crawl`). Splitting specs from identity would only add a join with no new
   information, since no two models share a specification record.
-- **The dataset is small.** 190 models and 3,807 price observations. The frontend reads the
+- **The dataset is small.** 222 models and 3,991 price observations. The frontend reads the
   views directly through PostgREST; a single table keeps that to one request per page.
 - **The populations are views, not copies.** Each exclusion used in the analysis (review,
   engine size, superseded models) is one readable `WHERE` clause. Nothing is deleted, and the
@@ -180,6 +196,7 @@ identity column.
 | Model outputs | `price_tier` (notebook 02), `price_predicted_vnd`, `price_residual_pct`, `price_value_flag` (notebook 03) |
 | Market population | `is_superseded`, `superseded_by` |
 | Image | `image_url`, `image_source_url` |
+| Equipment (from the user's register) | 14 tri-state `equip_*` flags (`yes` / `no` / `ns` = not stated, never read as `no`), `equipment_list`, `equipment_source` |
 | Provenance | one `<field>_source` per specification, `category_source`, `spec_source`, `spec_source_market`, `spec_is_foreign`, `source_url_crawl`, `match_status`, `backfilled_fields`, `scraped_at` |
 | Quality control | `is_recommendable`, `needs_review`, `flag_price`, `flag_torque`, `flag_range` |
 | Legacy (kept, always null or false) | `price_vnd_estimate`, `price_estimate_basis`, `estimate_is_weak`, `source_url_pdf`, `pdf_notes` |
@@ -202,19 +219,19 @@ per-model price chart.
 All views are created `WITH (security_invoker = true)`: they run with the permissions and
 row-level security of the caller, not of the view owner.
 
-| View | Built from | Condition | Rows (2026-10-13) | Used by |
+| View | Built from | Condition | Rows (2026-11-02) | Used by |
 |---|---|---|---|---|
-| `v_models_clean` | `models` | `is_recommendable AND NOT needs_review` | 190 | notebook 00 |
-| `v_models_analysis` | `v_models_clean` | `is_big_displacement` | 180 | notebooks 02–03, catalogue, bike page, comparison |
-| `v_models_market` | `v_models_analysis` | `NOT is_superseded` | 165 | notebook 01, home page, market page, bike advisor |
-| `v_models_priced` | `v_models_clean` | none; adds `price_effective_vnd`, `price_effective_kind` | 190 | nothing today |
-| `v_segment_positioning` | `v_models_priced` | `price_effective_vnd IS NOT NULL`; adds the price percentile within the segment | 180 | nothing today |
-| `v_price_changes` | `price_history` | `price_vnd IS NOT NULL`; adds the previous price and the difference | 3,461 (6 with a non-zero difference) | notebook 01 (RQ4), market page |
+| `v_models_clean` | `models` | `is_recommendable AND NOT needs_review` | 222 | notebook 00 |
+| `v_models_analysis` | `v_models_clean` | `is_big_displacement` | 212 | notebooks 02–03, catalogue, bike page, comparison |
+| `v_models_market` | `v_models_analysis` | `NOT is_superseded` | 180 | notebook 01, home page, market page, bike advisor |
+| `v_models_priced` | `v_models_clean` | none; adds `price_effective_vnd`, `price_effective_kind` | 222 | nothing today |
+| `v_segment_positioning` | `v_models_priced` | `price_effective_vnd IS NOT NULL`; adds the price percentile within the segment | 188 | nothing today |
+| `v_price_changes` | `price_history` | `price_vnd IS NOT NULL`; adds the previous price and the difference | 3,618 (8 with a non-zero difference) | notebook 01 (RQ4), market page |
 
 `v_models_clean` lists its columns explicitly, so a column added to `models` is invisible to the
 views until it is appended to the end of that list; `v_models_analysis` and `v_models_market`
 are `SELECT *` views whose column list is frozen at creation, so they are re-created in the same
-migration (see `sql/08` and `sql/10`). `v_models_priced` and `v_segment_positioning` were
+migration (see `sql/08`, `sql/10` and `sql/11`). `v_models_priced` and `v_segment_positioning` were
 written in migration 01 and never re-created: they expose only the 49 columns that existed then.
 They are kept for completeness but nothing reads them; the frontend computes segment medians
 from `v_models_market` itself.
@@ -237,6 +254,8 @@ from `v_models_market` itself.
 | `models_model_status_chk` | models | `continued` / `discontinued` |
 | `models_price_tier_chk` | models | `entry` / `mid` / `premium` / `flagship` |
 | `models_price_value_flag_chk` | models | `overpriced` / `fair` / `underpriced` |
+| `models_equip_values_chk` | models | every `equip_*` column null or `yes` / `no` / `ns` |
+| `models_equipment_source_chk` | models | `equipment_source` null or `register` |
 | `price_history_pkey` | price_history | `PRIMARY KEY (id)` |
 | `price_history_uk` | price_history | `UNIQUE (model_key, observed_at)` |
 | `price_history_model_key_fkey` | price_history | `FOREIGN KEY (model_key) REFERENCES models (model_key) ON UPDATE CASCADE ON DELETE CASCADE` |

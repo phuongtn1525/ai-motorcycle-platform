@@ -21,6 +21,12 @@ REGISTER = ROOT / "data" / "specs" / "model_year_register.csv"
 # product images chosen by hand where the crawl found none or a poor one (user, 2026-11-01)
 MANUAL_IMAGES = ROOT / "data" / "images" / "manual_images.csv"
 LOCAL_IMAGES = ROOT / "frontend" / "public" / "bike-images"   # served by the site as /bike-images/
+# standard equipment from the user's register, read by scripts/pipeline/extract_equipment.py
+# (user decisions 2026-11-01); loaded into the equip_* columns of sql/11
+EQUIPMENT = ROOT / "data" / "specs" / "equipment_register.csv"
+EQUIP_FLAGS = ["riding_modes", "traction_control", "cornering_abs", "quickshifter", "cruise_control",
+               "tft_display", "connectivity", "electronic_suspension", "heated_grips", "keyless", "tpms",
+               "luggage_included", "brembo", "ohlins_suspension"]
  
 # ---- ngưỡng sanity (giá niêm yết VN, đã VAT) ----
 PRICE_MIN, PRICE_MAX = 30_000_000, 3_000_000_000
@@ -523,6 +529,22 @@ def main() -> int:
         out.loc[hit, "image_source_url"] = keys.map(page).values
         print(f"  [image] {int(hit.sum())} images chosen by hand ({filled} filled, "
               f"{int(hit.sum()) - filled} replaced, {int(local.sum())} served from a local copy)")
+
+    # Standard equipment from the user's register: yes (listed) / no (optional or "No") / ns (the
+    # register does not mention it; never read as no). A model the register does not describe
+    # gets nulls, not ns, and equipment_source tells the two apart.
+    if EQUIPMENT.exists():
+        eq = pd.read_csv(EQUIPMENT).set_index("model_key")
+        unknown = sorted(set(eq.index) - set(out["model_key"]))
+        assert not unknown, f"{EQUIPMENT.name}: keys not in the catalogue {unknown[:5]}"
+        assert eq[EQUIP_FLAGS].isin(["yes", "no", "ns"]).all().all(), "equipment flags must be yes / no / ns"
+        keys = out["model_key"]
+        for f in EQUIP_FLAGS:
+            out[f"equip_{f}"] = keys.map(eq[f]).values
+        out["equipment_list"] = keys.map(eq["equipment_list"]).values
+        out["equipment_source"] = np.where(keys.isin(eq.index), "register", None)
+        print(f"  [equipment] {int(keys.isin(eq.index).sum())} models with register equipment, "
+              f"{int((~keys.isin(eq.index)).sum())} without")
     out.to_csv(OUT_MODELS, index=False)
  
     hist = build_price_history(df)
