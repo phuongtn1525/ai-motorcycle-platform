@@ -168,5 +168,33 @@ class LanguageTests(unittest.TestCase):
             self.assertNotIn("{", prompt)  # every placeholder filled
 
 
+class EquipmentGroundingTests(unittest.TestCase):
+    def line(self, **equipment):
+        from backend.rag.prompts import _bike_line
+        from backend.rag.retrieval import Candidate
+        b = dict(BIKES[2], **equipment)
+        return _bike_line(Candidate(bike=b, score=0.5, parts={}))
+
+    def test_only_listed_and_optional_items_reach_the_prompt(self):
+        line = self.line(equipment_source="register", equip_quickshifter="yes",
+                         equip_heated_grips="no", equip_cruise_control="ns")
+        self.assertEqual(line["equipment_standard"], ["quickshifter"])
+        self.assertEqual(line["equipment_optional"], ["heated grips"])
+        # 'not stated' is neither fitted nor missing
+        self.assertNotIn("cruise control", line["equipment_standard"] + line["equipment_optional"])
+
+    def test_undescribed_bike_has_no_equipment_lists(self):
+        line = self.line(equipment_source=None, equip_quickshifter=None)
+        self.assertIsNone(line["equipment_standard"])
+        self.assertIsNone(line["equipment_optional"])
+
+    def test_equipment_does_not_change_retrieval(self):
+        needs = UserNeeds(intent="recommend", budget_max_vnd=500 * M, priorities=["comfort", "power"])
+        plain = [(c.bike["model_key"], c.score) for c in retrieve(BIKES, needs, 10)]
+        equipped = [dict(b, equipment_source="register", equip_cruise_control="yes", equip_heated_grips="yes")
+                    if b["brand"] == "kawasaki" else b for b in BIKES]
+        self.assertEqual(plain, [(c.bike["model_key"], c.score) for c in retrieve(equipped, needs, 10)])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+from backend.rag.catalog import EQUIPMENT
+
 EXTRACT_SYSTEM = """\
 You extract a motorcycle buyer's needs from a conversation (Vietnamese or English) for Elarus, a big-bike
 (≥200cc) advisor for the official Vietnamese market. Read the WHOLE conversation: later messages
@@ -64,6 +66,10 @@ candidate list below — and NOTHING else. Hard rules:
    billion" -> premium, not flagship). price_value_flag: "underpriced" = cheap for its specs,
    "overpriced" = paying for brand/rarity (not a bad bike).
 6. A beginner should not be steered to >100 HP bikes; mention seat height when the user is short.
+   Equipment: name an item as fitted ONLY when it is in `equipment_standard`, and as optional
+   or missing ONLY when it is in `equipment_optional`. Any other item (heated grips, cruise
+   control, quickshifter, …) is NOT STATED for that bike: never say it has it or lacks it. If
+   `equipment_standard` is null, the bike's equipment is not described: say nothing about it.
 7. `reply`: 2-4 {language} sentences summarising the advice (do not repeat every number of the
    cards). If key information is missing (budget, purpose or experience), still recommend from
    what is known AND set `follow_up_question` to ONE short {language} question; else null.
@@ -90,6 +96,13 @@ def rank_system(max_picks: int, lang: str = "vi") -> str:
     return RANK_SYSTEM.format(max_picks=max_picks, **_LANG.get(lang, _LANG["vi"]))
 
 
+def _equipment(b: dict, value: str) -> list[str] | None:
+    """Equipment items with the given register value; None when the register does not describe the bike."""
+    if b.get("equipment_source") != "register":
+        return None
+    return [label for col, label in EQUIPMENT.items() if b.get(col) == value]
+
+
 def _bike_line(c) -> dict:
     b = c.bike
     return {
@@ -100,7 +113,9 @@ def _bike_line(c) -> dict:
         "cc": b["displacement_cc"], "hp": b["horsepower_hp"], "nm": b["torque_nm"],
         "kg": b["weight_kg"], "seat_mm": b["seat_height_mm"], "tank_l": b["tank_liter"],
         "tier": b["price_tier"], "value_flag": b["price_value_flag"],
-        "status": b["model_status"], "flags": c.flags,
+        "status": b["model_status"],
+        "equipment_standard": _equipment(b, "yes"), "equipment_optional": _equipment(b, "no"),
+        "flags": c.flags,
         "named_by_user": c.forced, "retrieval_score": c.score,
     }
 

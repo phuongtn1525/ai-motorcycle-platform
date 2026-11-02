@@ -17,8 +17,22 @@ from backend.config import get_settings
 COLUMNS = (
     "model_key,brand,model_name,segment,category,price_vnd,price_status,price_vnd_url,"
     "source_url_crawl,displacement_cc,horsepower_hp,torque_nm,weight_kg,seat_height_mm,"
-    "tank_liter,price_tier,price_value_flag,price_residual_pct,model_status"
+    "tank_liter,price_tier,price_value_flag,price_residual_pct,model_status,equipment_source,"
 )
+# Standard equipment from the user's register (sql/11): 'yes' = listed as standard, 'no' =
+# optional or not fitted, 'ns' = not stated. Used to ground what the answer says about
+# equipment, never to score bikes: brands are described in very different detail.
+EQUIPMENT = {
+    "equip_riding_modes": "riding modes", "equip_traction_control": "traction control",
+    "equip_cornering_abs": "cornering ABS", "equip_quickshifter": "quickshifter",
+    "equip_cruise_control": "cruise control", "equip_tft_display": "TFT display",
+    "equip_connectivity": "smartphone connectivity",
+    "equip_electronic_suspension": "electronic suspension", "equip_heated_grips": "heated grips",
+    "equip_keyless": "keyless ignition", "equip_tpms": "tyre pressure monitoring",
+    "equip_luggage_included": "luggage included", "equip_brembo": "Brembo brakes",
+    "equip_ohlins_suspension": "Öhlins suspension",
+}
+COLUMNS += ",".join(EQUIPMENT)
 NUMERIC = ("price_vnd", "displacement_cc", "horsepower_hp", "torque_nm", "weight_kg",
            "seat_height_mm", "tank_liter", "price_residual_pct")
 
