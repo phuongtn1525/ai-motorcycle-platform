@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Check, Plus } from 'lucide-react';
 import { formatNumber, formatPrice, keepTogether, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import BikeImage from '@/components/BikeImage';
@@ -6,7 +7,7 @@ import BikeImage from '@/components/BikeImage';
 // Card view of the catalogue: one plate per model, image first, then the name, the segment,
 // the four headline specifications and the listed price. Cells sit on a hairline grid (no
 // boxes, no shadows) so the page still reads as a printed price guide. Sorting comes from the
-// page (the same sort state as the table).
+// page (the same sort state as the table). Each card can be picked for the comparison page.
 
 function specLine(row) {
   return [
@@ -19,7 +20,7 @@ function specLine(row) {
     .join(' · ');
 }
 
-export default function BikeGrid({ rows }) {
+export default function BikeGrid({ rows, compare = [], compareFull = false, onToggleCompare = (_key: string) => {} }) {
   if (rows.length === 0) {
     return (
       <div className="py-16 text-center border-y border-surface-border">
@@ -64,7 +65,28 @@ export default function BikeGrid({ rows }) {
                   {marker && <span className="text-primary"> · {marker}</span>}
                 </span>
               </div>
-              <p className="mt-auto pt-2 border-t border-surface-border text-xs num text-on-surface-variant">{specLine(row)}</p>
+              <div className="mt-auto pt-2 border-t border-surface-border flex items-baseline justify-between gap-3">
+                <p className="text-xs num text-on-surface-variant min-w-0">{specLine(row)}</p>
+                {(() => {
+                  const picked = compare.includes(row.model_key);
+                  return (
+                    <button
+                      type="button"
+                      aria-pressed={picked}
+                      disabled={!picked && compareFull}
+                      onClick={() => onToggleCompare(row.model_key)}
+                      title={!picked && compareFull ? tr('Three bikes are already picked', 'Đã chọn đủ 3 xe') : undefined}
+                      className={
+                        'inline-flex items-center gap-1 text-xs shrink-0 whitespace-nowrap py-1 -my-1 ' +
+                        (picked ? 'text-accent font-semibold' : 'text-on-surface-variant hover:text-accent disabled:opacity-40 disabled:hover:text-on-surface-variant')
+                      }
+                    >
+                      {picked ? <Check size={13} aria-hidden="true" /> : <Plus size={13} aria-hidden="true" />}
+                      {picked ? tr('Picked', 'Đã chọn') : tr('Compare', 'So sánh')}
+                    </button>
+                  );
+                })()}
+              </div>
             </li>
           );
         })}

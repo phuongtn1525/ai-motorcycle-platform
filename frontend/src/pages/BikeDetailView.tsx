@@ -4,6 +4,7 @@ import { AlertTriangle, ExternalLink, Loader2 } from "lucide-react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fetchCached, supabase } from "@/lib/supabase";
 import {
+  EQUIPMENT,
   formatDate,
   formatNumber,
   formatPct,
@@ -13,11 +14,13 @@ import {
   normalizeRow,
   onRequestLabel,
   priceNote,
+  priceSourceLabel,
   segmentLabel,
   styleOf,
   TIERS,
   tierLabel,
   valueFlag,
+  weightTypeLabel,
 } from "@/lib/motoData";
 import { usePageTitle } from "@/lib/usePageTitle";
 import BikeImage, { sourceHost } from "@/components/BikeImage";
@@ -37,22 +40,23 @@ interface PricePoint {
   price_status: string | null;
 }
 
-const priceSourceLabel = (src: string): string =>
-  src === "oem_vn"
-    ? tr("official distributor's website", "website nhà phân phối chính hãng")
-    : src === "dealer_vn"
-      ? tr("official dealer's website", "website đại lý chính hãng")
-      : tr("manufacturer's page", "trang của hãng");
-
 const unit = (u: string, digits = 0) => (v: number | null) => (v === null || v === undefined ? "—" : `${formatNumber(v, digits)} ${u}`.trim());
 
 // a function so the labels follow the site language
-const SPECS = (): { label: string; key: string; format: (v: any) => string }[] => [
+const SPECS = (): { label: string; key: string; format: (v: any, bike: Bike) => string }[] => [
   { label: tr("Displacement", "Dung tích"), key: "displacement_cc", format: unit("cc") },
   { label: tr("Cylinders", "Số xi-lanh"), key: "cylinders", format: unit("") },
   { label: tr("Power", "Công suất"), key: "horsepower_hp", format: unit("HP", 1) },
   { label: tr("Torque", "Mô-men xoắn"), key: "torque_nm", format: unit("Nm", 1) },
-  { label: tr("Weight", "Khối lượng"), key: "weight_kg", format: unit("kg") },
+  {
+    label: tr("Weight", "Khối lượng"),
+    key: "weight_kg",
+    // the brands measure weight differently (with or without fuel), so say how when they do
+    format: (v, bike) => {
+      const t = weightTypeLabel(bike.weight_type);
+      return `${unit("kg")(v)}${t && v !== null ? ` (${t})` : ""}`;
+    },
+  },
   { label: tr("Seat height", "Chiều cao yên"), key: "seat_height_mm", format: unit("mm") },
   { label: tr("Fuel tank", "Bình xăng"), key: "tank_liter", format: unit(tr("litres", "lít"), 1) },
   { label: tr("Power-to-weight", "Công suất / khối lượng"), key: "power_to_weight", format: unit("HP/kg", 3) },
@@ -68,6 +72,57 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
     <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-surface-border last:border-b-0">
       <dt className="text-sm text-on-surface-variant">{label}</dt>
       <dd className="text-sm num text-primary text-right">{children}</dd>
+    </div>
+  );
+}
+
+/** Standard equipment from the register: listed and optional items, then what the register does
+ *  not mention, which is never presented as missing from the bike. */
+function Equipment({ bike }: { bike: Bike }) {
+  if (bike.equipment_source !== "register") {
+    return <p className="text-sm text-on-surface-variant">{tr("The equipment register does not describe this model yet.", "Sổ trang bị chưa mô tả mẫu xe này.")}</p>;
+  }
+  const listed = EQUIPMENT.filter((e) => bike[e.key] === "yes");
+  const optional = EQUIPMENT.filter((e) => bike[e.key] === "no");
+  const unstated = EQUIPMENT.filter((e) => bike[e.key] !== "yes" && bike[e.key] !== "no");
+  const lines: string[] = bike.equipment_list ? String(bike.equipment_list).split(" | ") : [];
+
+  return (
+    <div className="space-y-4">
+      <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+        <div>
+          <dt className="label mb-1">{tr("Standard", "Tiêu chuẩn")}</dt>
+          <dd className="text-sm text-primary">
+            {listed.length > 0 ? listed.map((e) => e.label).join(", ") : tr("None of the tracked items is listed.", "Không mục nào trong danh sách theo dõi được ghi.")}
+          </dd>
+        </div>
+        {optional.length > 0 && (
+          <div className="mt-4 md:mt-0">
+            <dt className="label mb-1">{tr("Optional or not fitted", "Tùy chọn hoặc không có")}</dt>
+            <dd className="text-sm text-primary">{optional.map((e) => e.label).join(", ")}</dd>
+          </div>
+        )}
+      </dl>
+      {unstated.length > 0 && (
+        <p className="text-xs text-on-surface-variant">
+          {tr("Not mentioned in the register", "Sổ trang bị không nhắc tới")}: {unstated.map((e) => e.label).join(", ")}.{" "}
+          {tr("The bike may still have them.", "Xe vẫn có thể có các trang bị này.")}
+        </p>
+      )}
+      {lines.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-accent hover:underline underline-offset-4 w-fit">
+            {tr(`Full list as written in the register (${lines.length} lines, in Vietnamese)`, `Danh sách đầy đủ trong sổ trang bị (${lines.length} dòng)`)}
+          </summary>
+          <ul className="mt-3 max-w-3xl border-y border-surface-border">
+            {lines.map((l, i) => (
+              <li key={i} className="py-2 border-t border-surface-border first:border-t-0 text-primary">
+                {l}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -334,7 +389,7 @@ export default function BikeDetailView() {
             <h2 className="sr-only">{tr("Specifications", "Thông số")}</h2>
             <dl>
               {SPECS().map((s) => (
-                <Fact key={s.key} label={s.label}>{s.format(bike[s.key])}</Fact>
+                <Fact key={s.key} label={s.label}>{s.format(bike[s.key], bike)}</Fact>
               ))}
             </dl>
             {bike.spec_is_foreign && (
@@ -359,6 +414,12 @@ export default function BikeDetailView() {
         </div>
       </header>
 
+      {/* what the bike is (specs above, equipment here), then where it sits in the market, then alternatives */}
+      <section className="pt-8 pb-10 border-b border-surface-border">
+        <h2 className="font-serif text-xl font-semibold text-primary mb-3">{tr("Standard equipment", "Trang bị tiêu chuẩn")}</h2>
+        <Equipment bike={bike} />
+      </section>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
         {/* Market position */}
         <section className="lg:col-span-5">
@@ -378,8 +439,8 @@ export default function BikeDetailView() {
           </dl>
           <p className="text-xs text-on-surface-variant mt-3">
             {tr(
-              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(98)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
-              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(98)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
+              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(94)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
+              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(94)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
             )}
           </p>
         </section>

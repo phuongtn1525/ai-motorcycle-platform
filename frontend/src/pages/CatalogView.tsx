@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AlertTriangle, LayoutGrid, Loader2, Rows3 } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, ArrowRight, LayoutGrid, Loader2, Rows3 } from 'lucide-react';
 import { fetchCached } from '@/lib/supabase';
-import { brandLabel, normalizeRow, priceNote } from '@/lib/motoData';
+import { brandLabel, fullName, normalizeRow, priceNote } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
 import FilterBar from '@/components/catalog/FilterBar';
@@ -13,8 +13,10 @@ import InsightPanel from '@/components/catalog/InsightPanel';
 const EMPTY_FILTERS = { segments: [], bands: [], brand: 'all', search: '' };
 const DEFAULT_SORT = { key: 'price_vnd', dir: 'asc' };
 const DEFAULT_VIEW = 'cards'; // 'cards' (one plate per bike) | 'table' (sortable columns)
+const MAX_COMPARE = 3; // as on the comparison page
 
-// Filters, sort and view live in the URL (?seg=naked,sport&band=..&brand=..&q=..&sort=price_vnd.desc&view=table)
+// Filters, sort, view and the bikes picked for comparison live in the URL
+// (?seg=naked,sport&band=..&brand=..&q=..&sort=price_vnd.desc&view=table&cmp=key1,key2)
 // so a filtered catalogue can be shared, bookmarked, and survives the back button.
 const list = (v) => (v ? v.split(',').filter(Boolean) : []);
 
@@ -29,10 +31,11 @@ function readParams(params) {
     },
     sort: key ? { key, dir: dir === 'desc' ? 'desc' : 'asc' } : DEFAULT_SORT,
     view: params.get('view') === 'table' ? 'table' : DEFAULT_VIEW,
+    compare: list(params.get('cmp')).slice(0, MAX_COMPARE),
   };
 }
 
-function writeParams(filters, sort, view) {
+function writeParams(filters, sort, view, compare) {
   const out: Record<string, string> = {};
   if (filters.segments.length) out.seg = filters.segments.join(',');
   if (filters.bands.length) out.band = filters.bands.join(',');
@@ -40,6 +43,7 @@ function writeParams(filters, sort, view) {
   if (filters.search) out.q = filters.search;
   if (sort.key !== DEFAULT_SORT.key || sort.dir !== DEFAULT_SORT.dir) out.sort = `${sort.key}.${sort.dir}`;
   if (view !== DEFAULT_VIEW) out.view = view;
+  if (compare.length) out.cmp = compare.join(',');
   return out;
 }
 
@@ -120,10 +124,20 @@ export default function CatalogView() {
   usePageTitle(tr('Bike catalogue', 'Danh mục xe'));
   // ?q= also comes from the header search box
   const [searchParams, setSearchParams] = useSearchParams();
-  const { filters, sort, view } = useMemo(() => readParams(searchParams), [searchParams]);
-  const setFilters = (f) => setSearchParams(writeParams(f, sort, view), { replace: true });
-  const setSort = (s) => setSearchParams(writeParams(filters, s, view), { replace: true });
-  const setView = (v) => setSearchParams(writeParams(filters, sort, v), { replace: true });
+  const { filters, sort, view, compare } = useMemo(() => readParams(searchParams), [searchParams]);
+  const setFilters = (f) => setSearchParams(writeParams(f, sort, view, compare), { replace: true });
+  const setSort = (s) => setSearchParams(writeParams(filters, s, view, compare), { replace: true });
+  const setView = (v) => setSearchParams(writeParams(filters, sort, v, compare), { replace: true });
+  const setCompare = (keys) => setSearchParams(writeParams(filters, sort, view, keys), { replace: true });
+  // reads the address bar itself (updated at once by replace), not the params of the last render,
+  // so two quick clicks never overwrite each other
+  const toggleCompare = (key) => {
+    const cur = readParams(new URLSearchParams(window.location.search));
+    const keys = cur.compare.includes(key)
+      ? cur.compare.filter((k) => k !== key)
+      : cur.compare.length < MAX_COMPARE ? [...cur.compare, key] : cur.compare;
+    setSearchParams(writeParams(cur.filters, cur.sort, cur.view, keys), { replace: true });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -235,7 +249,37 @@ export default function CatalogView() {
         <ViewSwitch view={view} onChange={setView} />
       </div>
 
-      {view === 'cards' ? <BikeGrid rows={sorted} /> : <DataTable rows={sorted} sort={sort} onSortChange={setSort} />}
+      {view === 'cards' ? (
+        <BikeGrid rows={sorted} compare={compare} compareFull={compare.length >= MAX_COMPARE} onToggleCompare={toggleCompare} />
+      ) : (
+        <DataTable rows={sorted} sort={sort} onSortChange={setSort} />
+      )}
+
+      {/* the bikes picked for comparison, kept in view at the bottom of the screen */}
+      {compare.length > 0 && (
+        <div className="sticky bottom-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-3 bg-background border-t border-primary flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="text-sm text-primary min-w-0">
+            <span className="font-semibold">{tr(`${compare.length} of ${MAX_COMPARE} picked:`, `Đã chọn ${compare.length}/${MAX_COMPARE}:`)}</span>{' '}
+            {compare
+              .map((k) => rows.find((r) => r.model_key === k))
+              .filter(Boolean)
+              .map((r) => fullName(r.brand_label, r.model_name))
+              .join(', ')}
+          </p>
+          <div className="flex items-center gap-5 text-sm shrink-0">
+            <button type="button" onClick={() => setCompare([])} className="text-on-surface-variant hover:text-primary">
+              {tr('Clear', 'Bỏ chọn')}
+            </button>
+            <Link
+              to={`/compare?bikes=${compare.join(',')}`}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-primary text-white font-medium hover:bg-accent transition-colors"
+            >
+              {compare.length === 1 ? tr('Open in Compare', 'Mở trang so sánh') : tr(`Compare ${compare.length} bikes`, `So sánh ${compare.length} xe`)}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      )}
 
       <section className="mt-8">
         <h2 className="font-serif text-2xl font-semibold text-primary mb-1">{tr('Charts', 'Biểu đồ')}</h2>

@@ -54,6 +54,12 @@ export default function CreditsView() {
               'Khi trang Việt Nam thiếu một thông số, giá trị được lấy từ website của chính hãng đó ở thị trường khác (ví dụ ducati.com) và được ghi chú. Mỗi giá trị đều được lưu kèm địa chỉ trang nguồn.'
             )}
           </p>
+          <p>
+            {tr(
+              "Model years and the lists of standard equipment come from a register of model specification sheets compiled by hand for this project. Brands are described in very different detail, so an item the register does not mention is shown as not mentioned, never as missing.",
+              'Đời xe và danh sách trang bị tiêu chuẩn lấy từ một sổ tổng hợp bảng thông số các mẫu xe, được biên soạn thủ công cho dự án này. Mức độ chi tiết rất khác nhau giữa các hãng, nên một trang bị mà sổ không nhắc tới được ghi là "không nhắc tới", không bao giờ là "không có".'
+            )}
+          </p>
         </>
       ),
     },

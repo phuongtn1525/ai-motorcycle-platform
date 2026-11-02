@@ -173,6 +173,53 @@ export const VALUE_FLAGS = [
 const FLAG_MAP = Object.fromEntries(VALUE_FLAGS.map((f) => [f.value, f]));
 export const valueFlag = (f) => (f ? FLAG_MAP[f] ?? null : null);
 
+/** standard equipment from the register (sql/11): each column holds 'yes' (listed as standard),
+ *  'no' (optional or not fitted) or 'ns' (not stated: never shown as absent) */
+const equip = (key, en, vi) => ({ key, get label() { return tr(en, vi); } });
+export const EQUIPMENT = [
+  equip('equip_riding_modes', 'Riding modes', 'Chế độ lái'),
+  equip('equip_traction_control', 'Traction control', 'Kiểm soát lực kéo'),
+  equip('equip_cornering_abs', 'Cornering ABS', 'ABS khi vào cua'),
+  equip('equip_quickshifter', 'Quickshifter', 'Sang số nhanh (quickshifter)'),
+  equip('equip_cruise_control', 'Cruise control', 'Ga tự động (cruise control)'),
+  equip('equip_tft_display', 'TFT display', 'Màn hình TFT'),
+  equip('equip_connectivity', 'Smartphone connectivity', 'Kết nối điện thoại'),
+  equip('equip_electronic_suspension', 'Electronic suspension', 'Phuộc điện tử'),
+  equip('equip_heated_grips', 'Heated grips', 'Tay nắm sưởi'),
+  equip('equip_keyless', 'Keyless ignition', 'Khóa thông minh'),
+  equip('equip_tpms', 'Tyre pressure monitoring', 'Cảm biến áp suất lốp'),
+  equip('equip_luggage_included', 'Luggage included', 'Kèm hành lý (thùng, túi)'),
+  equip('equip_brembo', 'Brembo brakes', 'Phanh Brembo'),
+  equip('equip_ohlins_suspension', 'Öhlins suspension', 'Phuộc Öhlins'),
+];
+
+/** how a register value reads in a list or a comparison cell */
+export const equipStatus = (v) =>
+  v === 'yes'
+    ? tr('Standard', 'Tiêu chuẩn')
+    : v === 'no'
+      ? tr('Optional or not fitted', 'Tùy chọn hoặc không có')
+      : v === 'ns'
+        ? tr('Not mentioned', 'Không nhắc tới')
+        : tr('Not described', 'Chưa mô tả');
+
+/** how the brand measured the weight; null when it does not say */
+export const weightTypeLabel = (t) =>
+  ({
+    wet: tr('wet', 'ướt'),
+    wet_no_fuel: tr('wet, without fuel', 'ướt, không xăng'),
+    dry: tr('dry', 'khô'),
+    kerb: tr('kerb', 'vận hành'),
+  })[t] ?? null;
+
+/** where the price was read: the page type stored in price_vnd_source */
+export const priceSourceLabel = (src) =>
+  src === 'oem_vn'
+    ? tr("official distributor's website", 'website nhà phân phối chính hãng')
+    : src === 'dealer_vn'
+      ? tr("official dealer's website", 'website đại lý chính hãng')
+      : tr("manufacturer's page", 'trang của hãng');
+
 /** "+12%" / "−8%" for price_residual_pct */
 export const formatPct = (v, digits = 0) =>
   v === null || v === undefined ? '—' : `${v > 0 ? '+' : ''}${formatNumber(v, digits)}%`;
