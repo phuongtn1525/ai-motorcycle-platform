@@ -143,6 +143,23 @@ class QuotaTests(unittest.TestCase):
         _, model = self.run_models([self.DAILY, ok])
         self.assertEqual(model, "m2")
 
+    def overloaded(self):
+        from google.genai import errors as genai_errors
+        return genai_errors.ServerError(503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "high demand"}})
+
+    def test_overloaded_model_falls_back_after_its_retries(self):
+        ok = mock.Mock(parsed=UserNeeds(intent="chitchat"))
+        busy = self.overloaded()
+        with mock.patch.object(pipeline.time, "sleep"):
+            _, model = self.run_models([busy, busy, busy, ok])   # m1: 3 attempts, then m2
+        self.assertEqual(model, "m2")
+
+    def test_overloaded_everywhere_is_a_service_error_not_a_quota_error(self):
+        busy = self.overloaded()
+        with mock.patch.object(pipeline.time, "sleep"), self.assertRaises(pipeline.LlmError) as ctx:
+            self.run_models([busy, busy, busy, self.DAILY])
+        self.assertNotIsInstance(ctx.exception, pipeline.RateLimited)
+
 
 
 class LanguageTests(unittest.TestCase):

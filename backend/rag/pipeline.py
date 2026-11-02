@@ -32,6 +32,11 @@ class RateLimited(LlmError):
         self.daily = daily
 
 
+class Overloaded(LlmError):
+    """The model kept answering 5xx (e.g. 503 "high demand") through every retry. Another model
+    may well be up, so the caller moves on to the next one."""
+
+
 @lru_cache(maxsize=1)
 def _client() -> genai.Client:
     return genai.Client(api_key=get_settings().gemini_api_key)
@@ -41,16 +46,22 @@ RETRY_DELAYS = (2, 5)   # seconds before the 2nd and 3rd attempt on a 5xx
 
 
 def _generate_any(models: list[str], system: str, contents: str, schema, thinking_budget: int | None):
-    """Try each model in turn, moving on only when one is out of quota. Returns (parsed, model).
-    When every model is out of quota the error is daily only if every model hit its daily
-    quota — one per-minute limit means a retry soon can succeed."""
-    daily = []
+    """Try each model in turn, moving on when one is out of quota or overloaded. Returns
+    (parsed, model). When every model is out of quota the error is daily only if every model hit
+    its daily quota — one per-minute limit means a retry soon can succeed. When at least one model
+    was overloaded rather than out of quota, the request fails as a service error."""
+    daily, overloaded = [], False
     for i, model in enumerate(models):
         try:
             return _generate(model, system, contents, schema, thinking_budget), model
-        except RateLimited as e:
-            daily.append(e.daily)
+        except (RateLimited, Overloaded) as e:
+            if isinstance(e, RateLimited):
+                daily.append(e.daily)
+            else:
+                overloaded = True
             if i == len(models) - 1:
+                if overloaded:
+                    raise LlmError(f"no model available (overloaded or out of quota): {', '.join(models)}") from e
                 raise RateLimited(f"all models out of quota: {', '.join(models)}", daily=all(daily)) from e
             log.warning("%s, falling back to %s", e, models[i + 1])
 
@@ -74,11 +85,14 @@ def _generate(model: str, system: str, contents: str, schema, thinking_budget: i
                 daily = "PerDay" in str(e)
                 raise RateLimited(f"{model}: {'daily' if daily else 'per-minute'} quota exhausted",
                                   daily=daily) from e
-            if attempt < len(RETRY_DELAYS) and isinstance(e, genai_errors.ServerError):
-                log.warning("Gemini %s transient error (attempt %d): %s %s", model, attempt + 1,
-                            getattr(e, "code", "?"), getattr(e, "status", ""))
-                time.sleep(RETRY_DELAYS[attempt])
-                continue
+            if isinstance(e, genai_errors.ServerError):
+                if attempt < len(RETRY_DELAYS):
+                    log.warning("Gemini %s transient error (attempt %d): %s %s", model, attempt + 1,
+                                getattr(e, "code", "?"), getattr(e, "status", ""))
+                    time.sleep(RETRY_DELAYS[attempt])
+                    continue
+                raise Overloaded(f"{model}: {getattr(e, 'code', '?')} {getattr(e, 'status', '')} after "
+                                 f"{len(RETRY_DELAYS) + 1} attempts") from e
             raise LlmError(f"Gemini call failed ({model}): {e}") from e
         if resp.parsed is not None:
             return resp.parsed
