@@ -12,29 +12,15 @@ from google.genai import types
 from backend.config import get_settings
 from backend.models.schemas import (BikeCard, LlmAnswer, Recommendation, RecommendRequest,
                                     RecommendResponse, UserNeeds)
-from backend.rag import prompts
+from backend.rag import llm_anthropic, prompts
 from backend.rag.catalog import get_catalog
+from backend.rag.errors import LlmError, Overloaded, RateLimited
 from backend.rag.retrieval import retrieve
 
 log = logging.getLogger("elarus.rag")
 
 
-class LlmError(RuntimeError):
-    pass
-
-
-class RateLimited(LlmError):
-    """Gemini quota exhausted (HTTP 429). Retrying within the same request is pointless.
-    `daily` = the per-day quota is gone (wait until tomorrow), else the per-minute one is."""
-
-    def __init__(self, message: str, daily: bool = False):
-        super().__init__(message)
-        self.daily = daily
-
-
-class Overloaded(LlmError):
-    """The model kept answering 5xx (e.g. 503 "high demand") through every retry. Another model
-    may well be up, so the caller moves on to the next one."""
+__all__ = ["LlmError", "Overloaded", "RateLimited", "recommend"]   # errors live in errors.py
 
 
 @lru_cache(maxsize=1)
@@ -121,18 +107,24 @@ def recommend(req: RecommendRequest) -> RecommendResponse:
     messages = [m.model_dump() for m in req.messages]
 
     # 1. needs
-    needs, _ = _generate_any([s.extract_model, *s.fallback_models], prompts.EXTRACT_SYSTEM,
-                             prompts.extract_contents(messages), UserNeeds, thinking_budget=None)
+    if s.llm_provider == "anthropic":
+        needs, _ = llm_anthropic.generate(s.anthropic_extract_model, prompts.EXTRACT_SYSTEM,
+                                          prompts.extract_contents(messages), UserNeeds, effort="low")
+    else:
+        needs, _ = _generate_any([s.extract_model, *s.fallback_models], prompts.EXTRACT_SYSTEM,
+                                 prompts.extract_contents(messages), UserNeeds, thinking_budget=None)
 
     # 2. retrieval (skipped for small talk)
     candidates = [] if needs.intent == "chitchat" else retrieve(catalog.bikes, needs, s.candidate_count)
 
     # 3. ranking + explanation
-    answer, rank_model = _generate_any(
-        [s.gemini_model, *s.fallback_models], prompts.rank_system(s.max_picks, req.lang),
-        prompts.rank_contents(messages, needs, candidates, catalog.insights),
-        LlmAnswer, thinking_budget=s.rank_thinking_budget,
-    )
+    rank_args = (prompts.rank_system(s.max_picks, req.lang),
+                 prompts.rank_contents(messages, needs, candidates, catalog.insights), LlmAnswer)
+    if s.llm_provider == "anthropic":
+        answer, rank_model = llm_anthropic.generate(s.anthropic_model, *rank_args, effort="medium")
+    else:
+        answer, rank_model = _generate_any([s.gemini_model, *s.fallback_models], *rank_args,
+                                           thinking_budget=s.rank_thinking_budget)
 
     # 4. validation: only candidates, no duplicates, facts from the DB
     by_key = {c.bike["model_key"]: c for c in candidates}

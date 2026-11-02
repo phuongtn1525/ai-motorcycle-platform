@@ -1,5 +1,6 @@
 annotated-doc==0.0.4
 annotated-types==0.7.0
+anthropic==2.3.0
 anyio==4.13.0
 argon2-cffi==25.1.0
 argon2-cffi-bindings==25.1.0
@@ -24,6 +25,7 @@ debugpy==1.8.20
 decorator==5.2.1
 defusedxml==0.7.1
 deprecation==2.1.0
+docstring-parser==0.18.0
 durationpy==0.10
 et_xmlfile==2.0.0
 executing==2.2.1
@@ -48,13 +50,15 @@ h11==0.16.0
 h2==4.4.0
 hf-xet==1.5.0
 hpack==4.2.0
+httpcore2==2.16.0
 httpcore==1.0.9
 httplib2==0.31.2
 httptools==0.7.1
+httpx2==2.16.0
 httpx==0.28.1
 huggingface_hub==1.14.0
 hyperframe==6.1.0
-idna==3.14
+idna==3.20
 importlib_metadata==8.7.1
 importlib_resources==7.1.0
 ipykernel==7.2.0
@@ -64,6 +68,7 @@ ipywidgets==8.1.8
 isoduration==20.11.0
 jedi==0.20.0
 Jinja2==3.1.6
+jiter==0.18.0
 joblib==1.5.3
 json5==0.14.0
 jsonpointer==3.1.1
@@ -174,6 +179,7 @@ tokenizers==0.23.1
 tornado==6.5.5
 tqdm==4.67.3
 traitlets==5.15.0
+truststore==0.10.5
 typer==0.25.1
 typing_extensions==4.15.0
 typing-inspection==0.4.2

@@ -20,7 +20,11 @@ from backend.models.schemas import RecommendRequest, RecommendResponse
 from backend.rag.catalog import get_catalog
 from backend.rag.pipeline import LlmError, RateLimited, recommend
 
-REPORT = Path(__file__).resolve().parents[1] / "docs" / "rag_eval_report.md"
+from backend.config import get_settings
+
+# one report per provider, so a run on Claude does not overwrite the Gemini one
+REPORT = Path(__file__).resolve().parents[1] / "docs" / (
+    "rag_eval_report.md" if get_settings().llm_provider == "gemini" else "rag_eval_report_anthropic.md")
 TR = 1_000_000
 
 
@@ -207,7 +211,8 @@ def main() -> None:
     for case in CASES:
         # free tier: 5 requests/minute on gemini-2.5-flash -> one case every ~13 s; on a 429
         # wait out the minute window once and retry
-        time.sleep(13)
+        if get_settings().llm_provider == "gemini":
+            time.sleep(13)
         t = time.time()
         try:
             try:
