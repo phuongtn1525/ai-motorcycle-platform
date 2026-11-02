@@ -3,28 +3,32 @@ ELARUS — SPEC-BASED PRICE VALUATION (Random Forest, out-of-fold)
 Trained on 178 of 212 models with five specifications and a price; 34 models have no valuation.
 
 Model performance (5-fold, out-of-fold)
-  Linear Regression  R² 0.742  MAE  131.3 M VND
-  Random Forest      R² 0.833  MAE   95.5 M VND  (model used)
+  Linear Regression  R² 0.743  MAE  130.9 M VND
+  Random Forest      R² 0.835  MAE   94.4 M VND  (model used)
   Random Forest R² over five fold splits: 0.69–0.83; lower MAE than Linear on every split.
   MAE is 21% of the median price: enough to rank bikes, not to price one.
 
-Importance: Torque 68%, Weight 14%, Displacement 8%, Power 7%, Seat height 2%
+Importance: Torque 69%, Weight 14%, Displacement 7%, Power 7%, Seat height 2%
 
-Flags (±20%): Above its specs 25, Fair 127, Below its specs 26
+Equipment from the register (172 described models, mean of 5 fold splits): MAE 101.0 M VND with specifications only,
+  97.2 with equipment (permutation p = 0.010); 5 flags would change. Kept out of the flags:
+  the register describes some brands in far more detail than others.
+
+Flags (±20%): Above its specs 26, Fair 125, Below its specs 27
 
 Furthest above their specs:
   +126%  BMW F 450 GS  (419 M, predicted 185 M)
-  +72%  BMW M 1000 R  (1,269 M, predicted 736 M)
-  +64%  Ducati Multistrada V2 S  (679 M, predicted 414 M)
-  +54%  Kawasaki NINJA H2R  (1,875 M, predicted 1,217 M)
+  +75%  BMW M 1000 R  (1,269 M, predicted 726 M)
+  +62%  Ducati Multistrada V2 S (2025)  (679 M, predicted 420 M)
+  +54%  Kawasaki NINJA H2R  (1,875 M, predicted 1,216 M)
   +53%  Harley-Davidson CVO Street Glide  (2,700 M, predicted 1,768 M)
 
 Furthest below their specs:
-  −55%  Kawasaki Z1100 SE  (409 M, predicted 904 M)
-  −53%  Brixton Cromwell 1200X  (288 M, predicted 609 M)
-  −42%  Voge DS900X  (320 M, predicted 551 M)
-  −42%  Kawasaki Z900  (299 M, predicted 512 M)
-  −39%  Honda CB1000 Hornet  (340 M, predicted 556 M)
+  −55%  Kawasaki Z1100 SE  (409 M, predicted 905 M)
+  −53%  Brixton Cromwell 1200X  (288 M, predicted 608 M)
+  −43%  Voge DS900X  (320 M, predicted 564 M)
+  −40%  Kawasaki Z900  (299 M, predicted 501 M)
+  −39%  Honda CB1000 Hornet  (340 M, predicted 560 M)
 
 A positive deviation is not a verdict on the bike: it is the part of the price that the five
 specifications do not explain (brand, equipment, finish, rarity).

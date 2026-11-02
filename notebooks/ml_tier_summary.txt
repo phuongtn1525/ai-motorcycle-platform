@@ -25,5 +25,5 @@ Flagship: 19 models (11%)
 Findings
   1. Premium and flagship are different products: premium has the most power (172 HP), flagship the largest engines and mass (1,923 cc, 365 kg) with less power (98 HP).
   2. Tiers cut across segments: they are not a relabelling of body style.
-  3. k = 4 follows the inertia bend and keeps premium and flagship apart; k = 3 has the highest silhouette (0.480).
+  3. k = 4 follows the inertia bend and keeps premium and flagship apart; k = 3 has the highest silhouette (0.482).
   4. Labels are identical under four other seeds (clusters are named by ascending median price).

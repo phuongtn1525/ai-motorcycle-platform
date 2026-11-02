@@ -19,10 +19,10 @@ level; the budget must be known before a price range is given.
 
 ## 2. Specifications associated with price
 Torque (Spearman ρ = +0.93) and displacement (ρ = +0.89) have the strongest
-association with price; peak power is weaker (ρ = +0.77) and power-to-weight weaker still
-(ρ = +0.54). Torque and displacement are nearly collinear (r = 0.97). Holding
-displacement constant, torque keeps a partial association with price (partial ρ = +0.58, p < 0.001),
-whereas displacement adds little once torque is known (partial ρ = +0.03, p = 0.741).
+association with price; peak power is weaker (ρ = +0.76) and power-to-weight weaker still
+(ρ = +0.53). Torque and displacement are nearly collinear (r = 0.97). Holding
+displacement constant, torque keeps a partial association with price (partial ρ = +0.61, p < 0.001),
+whereas displacement adds little once torque is known (partial ρ = -0.08, p = 0.313).
 Torque alone accounts for 82% of the variance of log price. For advice, engine
 size and torque are a better guide to the price class than peak horsepower.
 
@@ -34,12 +34,12 @@ buyer who wants the largest engine for the budget.
 ## 4. Brand profiles after adjusting for segment
 Values are mean within-segment z-scores (0 = segment level) for the 6 brands with at least
 15 models.
-- Ducati has the highest raw median power (120 HP) and also the highest power relative to its segments, +0.58 [+0.30, +0.87]; its lead is not only a matter of catalogue composition.
+- Ducati has the highest raw median power (120 HP) and also the highest power relative to its segments, +0.58 [+0.30, +0.88]; its lead is not only a matter of catalogue composition.
 - Harley-Davidson has the highest torque, +0.63 [+0.37, +0.88], and weight +0.36 [+0.02, +0.69]
   relative to its segments, with power +0.18 [-0.08, +0.44, interval includes 0].
-- Ducati combines power above segment level, +0.58 [+0.30, +0.87], with weight below it,
+- Ducati combines power above segment level, +0.58 [+0.30, +0.88], with weight below it,
   -0.45 [-0.66, -0.24].
-- Kawasaki has the lowest combined profile (power -0.52 [-0.99, -0.02], torque -0.59 [-1.06, -0.09],
+- Kawasaki has the lowest combined profile (power -0.52 [-0.99, -0.01], torque -0.60 [-1.07, -0.09],
   weight -0.29 [-0.92, +0.36, interval includes 0]) and the lowest median price (231 M VND).
   Its range is suited to riders moving up to a first big bike.
 

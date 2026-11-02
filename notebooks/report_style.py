@@ -133,13 +133,18 @@ def save(fig, name: str) -> None:
 
 # ---------------------------------------------------------------- tables
 
+# Every part of a table gets a white background and ink text, so the tables stay readable when
+# the notebook is opened in a dark editor theme (VS Code, JupyterLab dark).
 _TABLE_CSS = [
     {"selector": "", "props": [("border-collapse", "collapse"), ("font-size", "12.5px"),
                                ("font-family", "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif"),
-                               ("color", INK), ("margin", "4px 0 18px 0")]},
+                               ("color", INK), ("background", "white"), ("margin", "4px 0 18px 0")]},
     {"selector": "caption", "props": [("caption-side", "top"), ("text-align", "left"),
                                       ("font-weight", "600"), ("font-size", "13px"),
-                                      ("padding", "0 0 6px 0"), ("color", INK)]},
+                                      ("padding", "6px 10px 6px 10px"), ("color", INK),
+                                      ("background", "white")]},
+    {"selector": "td", "props": [("background", "white"), ("color", INK)]},
+    {"selector": "th", "props": [("background", "white"), ("color", INK)]},
     {"selector": "thead th", "props": [("border-top", f"1.5px solid {INK}"),
                                        ("border-bottom", f"1px solid {INK}"),
                                        ("font-weight", "600"), ("padding", "5px 10px"),
@@ -185,7 +190,8 @@ def table(df: pd.DataFrame, caption: str, formats: dict | None = None, note: str
         sty = sty.hide(axis="index")
     display(sty)
     if note:
-        display(HTML(f'<div style="font-size:11.5px;color:{MUTED};margin:0 0 18px 0;'
+        display(HTML(f'<div style="font-size:11.5px;color:{MUTED};background:white;padding:4px 10px;'
+                     f"display:inline-block;margin:0 0 18px 0;"
                      f"font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif\">{escape(note)}</div>"))
 
 
