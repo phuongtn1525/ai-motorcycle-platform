@@ -19,6 +19,8 @@ import {
   statusMarker,
   styleOf,
   TIERS,
+  formatMillions,
+  VALUATION_MAE_M,
   valueFlag,
   weightTypeLabel,
 } from "@/lib/motoData";
@@ -176,8 +178,8 @@ const SECTIONS = (ctx: Context): Section[] => [
     note: (bikes) =>
       bikes.some((b) => b.price_value_flag)
         ? tr(
-            "The estimate comes from a Random Forest model on five specifications only (mean error ≈ 94 million VND). It ignores brand and equipment: use it to compare, not to price a single bike.",
-            "Giá ước tính từ mô hình Random Forest chỉ dựa trên năm thông số (sai số trung bình ≈ 94 triệu). Mô hình không tính thương hiệu hay trang bị: dùng để so sánh, không để định giá một chiếc xe."
+            `The estimate comes from a Random Forest model on five specifications only (mean error ≈ ${formatMillions(VALUATION_MAE_M)} VND). It ignores brand and equipment: use it to compare, not to price a single bike.`,
+            `Giá ước tính từ mô hình Random Forest chỉ dựa trên năm thông số (sai số trung bình ≈ ${formatMillions(VALUATION_MAE_M)}). Mô hình không tính thương hiệu hay trang bị: dùng để so sánh, không để định giá một chiếc xe.`
           )
         : null,
   },

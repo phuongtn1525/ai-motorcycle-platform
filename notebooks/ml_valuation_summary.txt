@@ -14,21 +14,22 @@ Equipment from the register (172 described models, mean of 5 fold splits): MAE 1
   97.2 with equipment (permutation p = 0.010); 5 flags would change. Kept out of the flags:
   the register describes some brands in far more detail than others.
 
-Flags (±20%): Above its specs 26, Fair 125, Below its specs 27
+Flags from the mean of the out-of-fold predictions over 5 fold splits (MAE 99.4 M VND); 141 of 178 models keep their flag under every single split.
+Flags (±20%): Above its specs 29, Fair 127, Below its specs 22
 
 Furthest above their specs:
-  +126%  BMW F 450 GS  (419 M, predicted 185 M)
-  +75%  BMW M 1000 R  (1,269 M, predicted 726 M)
-  +62%  Ducati Multistrada V2 S (2025)  (679 M, predicted 420 M)
-  +54%  Kawasaki NINJA H2R  (1,875 M, predicted 1,216 M)
-  +53%  Harley-Davidson CVO Street Glide  (2,700 M, predicted 1,768 M)
+  +130%  BMW F 450 GS  (419 M, predicted 182 M)
+  +77%  Harley-Davidson CVO Street Glide  (2,700 M, predicted 1,521 M)
+  +72%  BMW M 1000 R  (1,269 M, predicted 736 M)
+  +70%  Kawasaki NINJA H2R  (1,875 M, predicted 1,102 M)
+  +66%  Ducati Panigale V2 S (2025)  (759 M, predicted 458 M)
 
 Furthest below their specs:
-  −55%  Kawasaki Z1100 SE  (409 M, predicted 905 M)
   −53%  Brixton Cromwell 1200X  (288 M, predicted 608 M)
-  −43%  Voge DS900X  (320 M, predicted 564 M)
-  −40%  Kawasaki Z900  (299 M, predicted 501 M)
-  −39%  Honda CB1000 Hornet  (340 M, predicted 560 M)
+  −47%  Kawasaki Z1100 SE  (409 M, predicted 779 M)
+  −42%  Voge DS900X  (320 M, predicted 548 M)
+  −39%  Triumph ROCKET 3 R  (869 M, predicted 1,421 M)
+  −38%  Honda CB1000 Hornet  (340 M, predicted 551 M)
 
 A positive deviation is not a verdict on the bike: it is the part of the price that the five
 specifications do not explain (brand, equipment, finish, rarity).

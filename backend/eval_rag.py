@@ -114,6 +114,10 @@ CASES = [
 UNIT_FIELDS = {"cc": "displacement_cc", "hp": "horsepower_hp", "mã lực": "horsepower_hp",
                "nm": "torque_nm", "kg": "weight_kg", "mm": "seat_height_mm"}
 NUM_UNIT = re.compile(r"(\d+(?:[.,]\d+)*)\s*(cc|hp|mã lực|nm|kg|mm|triệu|tỷ)\b", re.IGNORECASE)
+# a number right after one of these words is a threshold ("dưới 100 mã lực", "over 200 HP"): it
+# is grounded when the bike's own value satisfies the comparison, not when it equals the number
+ABOVE = re.compile(r"(?:hơn|trên|over|above|more than|at least)\s*$", re.IGNORECASE)
+BELOW = re.compile(r"(?:dưới|under|below|less than)\s*$", re.IGNORECASE)
 
 
 def _vn_number(s: str, unit: str) -> float:
@@ -132,28 +136,42 @@ def grounding(r: RecommendResponse) -> tuple[int, int, list[str]]:
     diffs = {f: {abs(getattr(a, f) - getattr(c, f)) for a in bikes for c in bikes
                  if a is not c and getattr(a, f) is not None and getattr(c, f) is not None}
              for f in set(UNIT_FIELDS.values())}
+    # price gaps between two recommended bikes ("20 M more than the MT-09") are derived too
+    prices = [x.price_vnd for x in bikes if x.price_vnd]
+    price_gaps = {abs(a - c) for a in prices for c in prices if a != c}
     ok = total = 0
     bad = []
     for rec in r.recommendations:
         b = rec.bike
         for text in [rec.headline, *rec.reasons, *rec.caveats]:
-            for num, unit in NUM_UNIT.findall(text):
+            for m in NUM_UNIT.finditer(text):
+                num, unit = m.group(1), m.group(2)
                 unit_l = unit.lower()
                 try:
                     v = _vn_number(num, unit_l)
                 except ValueError:
                     continue
                 total += 1
+                before = text[:m.start()]
                 if unit_l in ("triệu", "tỷ"):
                     vnd = v * (1e9 if unit_l == "tỷ" else 1e6)
                     refs = [x for x in [b.price_vnd, *budgets] if x]
-                    # "saves ~25 M vs the budget" = budget − price, also derived from facts
-                    refs += [bud - b.price_vnd for bud in budgets if b.price_vnd and bud > b.price_vnd]
+                    if b.price_vnd:
+                        # "saves ~25 M vs the budget" (budget − price) and "31 M over the budget"
+                        # (price − budget) are both derived from facts
+                        refs += [abs(bud - b.price_vnd) for bud in budgets if bud != b.price_vnd]
+                    refs += list(price_gaps)
                     good = any(abs(vnd - ref) <= max(0.03 * ref, 1e6) for ref in refs)
                 else:
                     field_ = UNIT_FIELDS[unit_l]
                     ref = getattr(b, field_)
-                    good = (ref is not None and abs(v - ref) <= max(0.02 * ref, 1.0)) or                         any(abs(v - d) <= 1.0 for d in diffs[field_])
+                    if ref is not None and ABOVE.search(before):
+                        good = ref > v
+                    elif ref is not None and BELOW.search(before):
+                        good = ref < v
+                    else:
+                        good = (ref is not None and abs(v - ref) <= max(0.02 * ref, 1.0)) or \
+                            any(abs(v - d) <= 1.0 for d in diffs[field_])
                 ok += good
                 if not good:
                     bad.append(f"{b.brand_label} {b.model_name}: '{num} {unit}' in “{text}”")

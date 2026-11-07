@@ -213,5 +213,39 @@ class EquipmentGroundingTests(unittest.TestCase):
         self.assertEqual(plain, [(c.bike["model_key"], c.score) for c in retrieve(equipped, needs, 10)])
 
 
+class GraderTests(unittest.TestCase):
+    """The eval's grounding check: derived figures count as grounded, invented ones do not."""
+
+    @staticmethod
+    def grade(recs, budget_max=None):
+        from types import SimpleNamespace as N
+        from backend.eval_rag import grounding
+
+        def card(name, **kw):
+            d = dict(brand_label="X", model_name=name, price_vnd=None, displacement_cc=None,
+                     horsepower_hp=None, torque_nm=None, weight_kg=None, seat_height_mm=None)
+            return N(**{**d, **kw})
+        r = N(needs=N(budget_min_vnd=None, budget_max_vnd=budget_max),
+              recommendations=[N(bike=card(n, **kw), headline="", reasons=[t], caveats=[]) for n, kw, t in recs])
+        ok, total, _ = grounding(r)
+        return ok, total
+
+    def test_amount_over_budget_is_grounded(self):
+        self.assertEqual(self.grade([("Gold Wing", {"price_vnd": 1_231_500_000},
+                                      "Giá 1,23 tỷ, vượt ngân sách khoảng 31 triệu.")], 1200 * M), (2, 2))
+
+    def test_price_gap_between_picks_is_grounded(self):
+        self.assertEqual(self.grade([("MT-09 SP", {"price_vnd": 319 * M}, "Chỉ hơn bản tiêu chuẩn 20 triệu."),
+                                     ("MT-09", {"price_vnd": 299 * M}, "Giá 299 triệu.")]), (2, 2))
+
+    def test_threshold_is_checked_against_the_bike(self):
+        self.assertEqual(self.grade([("Trident", {"horsepower_hp": 81}, "81 mã lực, vẫn dưới 100 mã lực.")]), (2, 2))
+        self.assertEqual(self.grade([("MT-09", {"horsepower_hp": 117}, "Hơn 100 mã lực.")]), (1, 1))
+        self.assertEqual(self.grade([("Rebel", {"horsepower_hp": 45}, "Hơn 100 mã lực.")]), (0, 1))
+
+    def test_invented_number_is_not_grounded(self):
+        self.assertEqual(self.grade([("Z900", {"horsepower_hp": 124}, "Mạnh 150 HP.")]), (0, 1))
+
+
 if __name__ == "__main__":
     unittest.main()

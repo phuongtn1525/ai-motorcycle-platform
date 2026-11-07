@@ -19,6 +19,7 @@ import {
   styleOf,
   TIERS,
   tierLabel,
+  VALUATION_MAE_M,
   valueFlag,
   weightTypeLabel,
 } from "@/lib/motoData";
@@ -439,8 +440,8 @@ export default function BikeDetailView() {
           </dl>
           <p className="text-xs text-on-surface-variant mt-3">
             {tr(
-              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(94)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
-              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(94)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
+              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(VALUATION_MAE_M)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
+              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(VALUATION_MAE_M)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
             )}
           </p>
         </section>
