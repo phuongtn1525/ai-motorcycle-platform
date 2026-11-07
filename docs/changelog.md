@@ -233,3 +233,14 @@ current numbers.
   touring/cruiser heavyweights or superbikes). RQ1–RQ4 are now Sections 3–6, summary 7, market
   summary 8; every Figure/Table/Section number was renumbered. The RQ4 intro explains why the
   price series starts on 2026-06-11 (first kept Yamaha crawl; all brands from 21–22 June).
+- ✅ **Methodology review** (2026-11-08, user request: close the gaps an examiner would find).
+  Notebook 03: the 24 models in 12 identical-spec-sheet pairs (Bonneville T120 / T120 Black,
+  Tuono V4 / V4 Factory...) leaked through ordinary KFold (twins MAE 41 M with KFold, 65 M with
+  GroupKFold); every score now uses grouped folds. Eight candidates compared under them (median
+  baseline, linear, linear on log price, RF, RF on log price, gradient boosting, nested-tuned RF
+  and GB); by a rule fixed before the run (better than the earlier RF on all 5 splits) the RF on
+  log price replaced the RF (MAE 99.7 vs 105.6). Folds grouped by engine instead: MAE 122.0.
+  Permutation importance on held-out folds added to Section 4. Flags 29 / 130 / 19 (13 changed),
+  sql/07 re-applied, `VALUATION_MAE_M` 99 → 96. Section 6 re-run on grouped folds: the equipment
+  gain holds on 5/5 splits (permutation p 0.020) but Wilcoxon p 0.076; still out of the flags.
+  Backup `data/backup/2026-11-08_grouped_cv/`.

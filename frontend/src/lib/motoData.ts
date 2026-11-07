@@ -164,8 +164,8 @@ const TIER_MAP = Object.fromEntries(TIERS.map((t) => [t.value, t]));
 export const tierLabel = (t) => (t ? TIER_MAP[t]?.label ?? t : null);
 
 /** mean absolute error of the valuation behind the flags, million VND (notebook 03: mean of the
- *  out-of-fold predictions over five fold splits). Update it when notebook 03 is re-run. */
-export const VALUATION_MAE_M = 99;
+ *  grouped out-of-fold predictions over five fold splits). Update it when notebook 03 is re-run. */
+export const VALUATION_MAE_M = 96;
 
 /** spec-based valuation flag (notebook 03, ±20% threshold). `bg` for bars, `text` for values. */
 const flag = (value, en, vi, text, bg) => ({ value, get label() { return tr(en, vi); }, text, bg });

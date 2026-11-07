@@ -29,7 +29,8 @@ with Gemini. The parts, the data flow and the rules between them are described i
 Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks),
 `01_market_intel` (EDA with four research questions → `market_insights.md`, the consultant's
 background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression` (Random
-Forest valuation, out-of-fold; Section 6 tests standard equipment).
+Forest valuation chosen from eight candidates under grouped out-of-fold scoring; Section 6 tests
+standard equipment).
 
 ## Results at a glance
 
@@ -39,7 +40,7 @@ Forest valuation, out-of-fold; Section 6 tests standard equipment).
 | Spec cross-check | 1,090 crawled values against the author's register: 96.6 % agree | notebook 00 §2.4 |
 | Market analysis | touring is the only segment priced apart (Kruskal–Wallis ε² 0.21); torque tracks price most closely (ρ 0.93); 7 of 145 tracked models changed price, all up | notebook 01 |
 | Price tiers | K-Means, k = 4: entry 57 / mainstream 68 / performance 34 / heavyweight 19 | notebook 02 |
-| Valuation | Random Forest, out-of-fold MAE 94–115 M VND over 5 fold splits (R² 0.69–0.83); flags from the mean of the 5: 29 high / 127 in line / 22 low for their specs | notebook 03 |
+| Valuation | Random Forest on log price, chosen from 8 candidates (median baseline 288 M VND, linear 139 M); out-of-fold MAE 95–104 M VND over 5 fold splits, with models sharing a specification sheet kept in one fold; flags from the mean of the 5: 29 high / 130 in line / 19 low for their specs | notebook 03 |
 | AI consultant | 12 scenarios: 34/35 rule checks, 0 invented bikes, 194/194 numbers match the database, 107/107 equipment mentions backed by the register (Gemini, 7 Nov 2026) | `docs/rag_eval_report.md` |
 | Website | 13 pages × 4 widths × 2 languages: 0 layout overflow, 0 script errors, 0 broken images | `docs/site_check.md` |
 
