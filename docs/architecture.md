@@ -76,12 +76,13 @@ below it.
 | Contracts | `models/schemas.py` | request and response models, the JSON schemas Gemini must follow |
 | Use case | `rag/pipeline.py` | extract needs, retrieve, rank and explain, validate; Gemini calls with the fallback chain |
 | LLM providers | `rag/llm_anthropic.py`, `rag/errors.py` | Claude for test and evaluation runs (`LLM_PROVIDER=anthropic`); errors shared by both providers |
-| Domain logic | `rag/retrieval.py`, `rag/prompts.py` | deterministic filters and scores; the instructions given to the model |
+| Domain logic | `rag/retrieval.py`, `rag/prompts.py`, `rag/equipment_guard.py` | deterministic filters and scores; the instructions given to the model; which equipment claims the register backs |
 | Data access | `rag/catalog.py`, `config.py` | the cached catalogue from `v_models_market`, settings from `.env` |
 
 Retrieval is plain Python with no model call, so it is covered by offline tests
 (`backend/tests/`). The language model only ranks the candidates that retrieval returns, may
-name only the equipment the register lists for each candidate, and every number shown on a
+name only the equipment the register lists for each candidate (a sentence that claims any other
+tracked item is removed before the answer leaves the server), and every number shown on a
 recommendation card is read from the database row, not from the model's text.
 
 ## Inside the frontend
@@ -120,7 +121,7 @@ ai-motorcycle-platform/
 
 | Check | Command | Needs |
 |---|---|---|
-| Retrieval, guardrails, fallback, eval grader | `venv/Scripts/python -m unittest discover -s backend/tests -t .` | nothing (offline, 27 tests) |
+| Retrieval, guardrails, fallback, eval grader | `venv/Scripts/python -m unittest discover -s backend/tests -t .` | nothing (offline, 29 tests) |
 | Frontend types and build | `npm run lint` and `npx vite build` in `frontend/` | nothing |
 | Database connection and keys | `venv/Scripts/python scripts/checks/test_connection.py` | `.env` |
 | Whole site: overflow, script errors, failed requests, broken images | `venv/Scripts/python scripts/checks/site_check.py` | running site and backend |
@@ -129,3 +130,4 @@ ai-motorcycle-platform/
 | Retrieval weight sensitivity | `venv/Scripts/python -m backend.sensitivity_retrieval` | database only, no LLM call |
 | RAG evaluation | `venv/Scripts/python -m backend.eval_rag` | about 24 Gemini calls |
 | RAG evaluation on Claude | `LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag` | Claude key, about USD 1 |
+| RAG ablation (retrieval only / full / no database) | `LLM_PROVIDER=anthropic venv/Scripts/python -m backend.ablation_rag` | Claude key, about USD 2 |

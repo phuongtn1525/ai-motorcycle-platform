@@ -103,6 +103,24 @@ class PipelineGuardrailTests(unittest.TestCase):
         self.assertEqual(r.dropped_picks, ["made-up--bike--na", "bmw--s-1000-rr--na", "yamaha--mt-03--na"])
         self.assertEqual(r.model, "rank-model")
 
+    def test_equipment_claims_outside_the_register_are_removed(self):
+        global BIKES
+        saved = BIKES
+        BIKES = [dict(b, equipment_source="register", equip_heated_grips="yes", equip_cruise_control="ns")
+                 if b["model_key"] == "yamaha--mt-03--na" else b for b in saved]
+        try:
+            r = self.run_pipeline([LlmPick(
+                model_key="yamaha--mt-03--na", match_score=90, headline="Nhẹ, dễ lái",
+                reasons=["Có sưởi tay lái.", "Có cruise control.", "Dữ liệu không ghi rõ cruise control."],
+                caveats=["Không có kiểm soát lực kéo."])])
+        finally:
+            BIKES = saved
+        rec = r.recommendations[0]
+        self.assertEqual(rec.reasons, ["Có sưởi tay lái.", "Dữ liệu không ghi rõ cruise control."])
+        self.assertEqual(rec.caveats, [])
+        self.assertEqual(rec.headline, "Nhẹ, dễ lái")
+        self.assertEqual(r.removed_claims, ["Có cruise control.", "Không có kiểm soát lực kéo."])
+
     def test_card_facts_come_from_the_db(self):
         r = self.run_pipeline([LlmPick(model_key="honda--cb500--na", match_score=150, headline="h",
                                        reasons=["a", "b", "c", "d", "e"], caveats=["x", "y", "z"])])
@@ -152,6 +170,14 @@ class QuotaTests(unittest.TestCase):
         busy = self.overloaded()
         with mock.patch.object(pipeline.time, "sleep"):
             _, model = self.run_models([busy, busy, busy, ok])   # m1: 3 attempts, then m2
+        self.assertEqual(model, "m2")
+
+    def test_dropped_connection_falls_back_like_an_overload(self):
+        import httpx
+        ok = mock.Mock(parsed=UserNeeds(intent="chitchat"))
+        gone = httpx.RemoteProtocolError("Server disconnected without sending a response.")
+        with mock.patch.object(pipeline.time, "sleep"):
+            _, model = self.run_models([gone, gone, gone, ok])
         self.assertEqual(model, "m2")
 
     def test_overloaded_everywhere_is_a_service_error_not_a_quota_error(self):

@@ -5,6 +5,7 @@ import logging
 import time
 from functools import lru_cache
 
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -14,13 +15,14 @@ from backend.models.schemas import (BikeCard, LlmAnswer, Recommendation, Recomme
                                     RecommendResponse, UserNeeds)
 from backend.rag import llm_anthropic, prompts
 from backend.rag.catalog import get_catalog
+from backend.rag.equipment_guard import unsupported
 from backend.rag.errors import LlmError, Overloaded, RateLimited
 from backend.rag.retrieval import retrieve
 
 log = logging.getLogger("elarus.rag")
 
 
-__all__ = ["LlmError", "Overloaded", "RateLimited", "recommend"]   # errors live in errors.py
+__all__ = ["LlmError", "Overloaded", "RateLimited", "extract_needs", "recommend"]   # errors live in errors.py
 
 
 @lru_cache(maxsize=1)
@@ -71,13 +73,15 @@ def _generate(model: str, system: str, contents: str, schema, thinking_budget: i
                 daily = "PerDay" in str(e)
                 raise RateLimited(f"{model}: {'daily' if daily else 'per-minute'} quota exhausted",
                                   daily=daily) from e
-            if isinstance(e, genai_errors.ServerError):
+            # 5xx, and a connection dropped mid-request ("Server disconnected without sending a
+            # response"), are transient: retry, then let the caller fall back to the next model
+            if isinstance(e, (genai_errors.ServerError, httpx.TransportError)):
                 if attempt < len(RETRY_DELAYS):
                     log.warning("Gemini %s transient error (attempt %d): %s %s", model, attempt + 1,
                                 getattr(e, "code", "?"), getattr(e, "status", ""))
                     time.sleep(RETRY_DELAYS[attempt])
                     continue
-                raise Overloaded(f"{model}: {getattr(e, 'code', '?')} {getattr(e, 'status', '')} after "
+                raise Overloaded(f"{model}: {getattr(e, 'code', type(e).__name__)} {getattr(e, 'status', '')} after "
                                  f"{len(RETRY_DELAYS) + 1} attempts") from e
             raise LlmError(f"Gemini call failed ({model}): {e}") from e
         if resp.parsed is not None:
@@ -101,18 +105,28 @@ def _card(b: dict) -> BikeCard:
     )
 
 
-def recommend(req: RecommendRequest) -> RecommendResponse:
+def extract_needs(messages: list[dict]) -> UserNeeds:
+    """Step 1: structured needs from the whole conversation."""
     s = get_settings()
-    catalog = get_catalog()
-    messages = [m.model_dump() for m in req.messages]
-
-    # 1. needs
     if s.llm_provider == "anthropic":
         needs, _ = llm_anthropic.generate(s.anthropic_extract_model, prompts.EXTRACT_SYSTEM,
                                           prompts.extract_contents(messages), UserNeeds, effort="low")
     else:
         needs, _ = _generate_any([s.extract_model, *s.fallback_models], prompts.EXTRACT_SYSTEM,
                                  prompts.extract_contents(messages), UserNeeds, thinking_budget=None)
+    return needs
+
+
+def recommend(req: RecommendRequest, needs: UserNeeds | None = None) -> RecommendResponse:
+    """`needs` skips step 1 with needs extracted earlier (the ablation study gives every
+    configuration the same needs, so that only the ranking differs)."""
+    s = get_settings()
+    catalog = get_catalog()
+    messages = [m.model_dump() for m in req.messages]
+
+    # 1. needs
+    if needs is None:
+        needs = extract_needs(messages)
 
     # 2. retrieval (skipped for small talk)
     candidates = [] if needs.intent == "chitchat" else retrieve(catalog.bikes, needs, s.candidate_count)
@@ -126,9 +140,15 @@ def recommend(req: RecommendRequest) -> RecommendResponse:
         answer, rank_model = _generate_any([s.gemini_model, *s.fallback_models], *rank_args,
                                            thinking_budget=s.rank_thinking_budget)
 
-    # 4. validation: only candidates, no duplicates, facts from the DB
+    # 4. validation: only candidates, no duplicates, facts from the DB, equipment from the register
     by_key = {c.bike["model_key"]: c for c in candidates}
-    recs, dropped, seen = [], [], set()
+    recs, dropped, seen, removed = [], [], set(), []
+
+    def backed(texts: list[str], row: dict) -> list[str]:
+        keep = [t for t in texts if not unsupported(t, row)]
+        removed.extend(t for t in texts if t not in keep)
+        return keep
+
     for p in answer.picks:
         c = by_key.get(p.model_key)
         if c is None or p.model_key in seen:
@@ -137,16 +157,19 @@ def recommend(req: RecommendRequest) -> RecommendResponse:
         seen.add(p.model_key)
         recs.append(Recommendation(
             bike=_card(c.bike), match_score=max(0, min(100, p.match_score)),
-            headline=p.headline, reasons=p.reasons[:4], caveats=p.caveats[:2],
+            headline=(backed([p.headline], c.bike) or [""])[0],
+            reasons=backed(p.reasons[:4], c.bike), caveats=backed(p.caveats[:2], c.bike),
             retrieval_score=c.score,
         ))
         if len(recs) == s.max_picks:
             break
     if dropped:
         log.warning("dropped picks not in the candidate list: %s", dropped)
+    if removed:
+        log.warning("removed %d sentence(s) with equipment the register does not list: %s", len(removed), removed)
 
     return RecommendResponse(
         reply=answer.reply, recommendations=recs, follow_up_question=answer.follow_up_question,
         needs=needs, candidates_considered=len(candidates), dropped_picks=dropped,
-        model=rank_model,
+        model=rank_model, removed_claims=removed,
     )

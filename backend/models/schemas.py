@@ -69,6 +69,8 @@ class RecommendResponse(BaseModel):
     candidates_considered: int
     dropped_picks: list[str]
     model: str
+    # sentences removed because they claim equipment the register does not list for the bike
+    removed_claims: list[str] = []
 
 
 # ---------------------------------------------------------------- Gemini schemas

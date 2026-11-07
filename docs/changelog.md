@@ -254,3 +254,8 @@ current numbers.
   `backend/sensitivity_retrieval.py` (no API call) measures how much the consultant's 15
   candidates depend on the hand-set retrieval weights, over 504 synthetic buyer profiles →
   `docs/retrieval_sensitivity.md`.
+  RAG layer: equipment guard in the validation step (`backend/rag/equipment_guard.py`, shared
+  with the grader) after a Gemini run showed three equipment claims outside the register; a
+  dropped connection now retries and falls back like a 503; `recommend()` accepts pre-extracted
+  needs. `backend/ablation_rag.py` compares retrieval only, the full pipeline and Claude without
+  the database on the 12 scenarios → `docs/rag_ablation.md`. 29 offline tests.

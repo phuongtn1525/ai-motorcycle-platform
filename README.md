@@ -41,7 +41,9 @@ standard equipment).
 | Market analysis | touring is the only segment priced apart (Kruskal–Wallis ε² 0.21); torque tracks price most closely (ρ 0.93); 7 of 145 tracked models changed price, all up | notebook 01 |
 | Price tiers | K-Means, k = 4: entry 57 / mainstream 68 / performance 34 / heavyweight 19 | notebook 02 |
 | Valuation | Random Forest on log price, chosen from 8 candidates (median baseline 288 M VND, linear 139 M); out-of-fold MAE 95–104 M VND over 5 fold splits, with models sharing a specification sheet kept in one fold; flags from the mean of the 5: 29 high / 130 in line / 19 low for their specs | notebook 03 |
-| AI consultant | 12 scenarios: 34/35 rule checks, 0 invented bikes, 194/194 numbers match the database, 107/107 equipment mentions backed by the register (Gemini, 7 Nov 2026) | `docs/rag_eval_report.md` |
+| AI consultant | 12 scenarios, Claude with the equipment guard (8 Nov 2026): 34/35 rule checks, 0 invented bikes, 272/280 numbers match the database, 148/148 equipment mentions backed by the register. Gemini, the website's model, 8 Nov, before the guard: 11/12 answered (one dropped connection, now retried), 187/188 numbers, 88/91 equipment mentions (the three misses led to the guard) | `docs/rag_eval_report*.md` |
+| What each part adds | same scenarios and needs: retrieval alone passes 22/24 pick checks, the full pipeline 23/24; Claude without the database names 3 bikes not sold here, states a price for 4 of 33 picks, gets 84 % of its numbers and 83 % of its equipment claims right | `docs/rag_ablation.md` |
+| Retrieval weights | halving or raising any weight by half keeps 85–97 % of the 15 candidates; the top 3 stay candidates in 99–100 % of 504 profiles | `docs/retrieval_sensitivity.md` |
 | Website | 13 pages × 4 widths × 2 languages: 0 layout overflow, 0 script errors, 0 broken images | `docs/site_check.md` |
 
 ## Setup
@@ -72,12 +74,14 @@ each question uses 2). Do not run the evaluation on Gemini that day.
 ## Tests
 
 ```bash
-# offline unit tests: retrieval, anti-hallucination guardrails, model fallback, eval grader (no API calls)
+# offline unit tests: retrieval, anti-hallucination guardrails (invented bikes, unsupported equipment), model fallback, eval grader (no API calls)
 venv/Scripts/python -m unittest discover -s backend/tests -t .
 # end-to-end evaluation, 12 Vietnamese scenarios -> docs/rag_eval_report.md (~24 Gemini requests)
 venv/Scripts/python -m backend.eval_rag
 # the same on Claude, spending no Gemini quota (about USD 1) -> docs/rag_eval_report_anthropic.md
 LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag
+# what retrieval and the language model each add: retrieval only / full pipeline / LLM without the database (Claude, ~USD 2) -> docs/rag_ablation.md
+LLM_PROVIDER=anthropic venv/Scripts/python -m backend.ablation_rag
 # how much the consultant's candidates depend on the hand-set retrieval weights (no API call) -> docs/retrieval_sensitivity.md
 venv/Scripts/python -m backend.sensitivity_retrieval
 # whole site in a real browser (dev server and backend running) -> docs/site_check.md
