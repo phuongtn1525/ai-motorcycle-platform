@@ -259,3 +259,8 @@ current numbers.
   dropped connection now retries and falls back like a 503; `recommend()` accepts pre-extracted
   needs. `backend/ablation_rag.py` compares retrieval only, the full pipeline and Claude without
   the database on the 12 scenarios → `docs/rag_ablation.md`. 29 offline tests.
+- ✅ **Specification verification** (2026-11-08, read-only, user decision: keep the published
+  figures). 32 doubtful models checked against the manufacturers' pages; 15 Vietnamese pages
+  differ from the maker in at least one figure and 2 mix models or generations. Kept as published
+  and documented in `docs/spec_verification.md`, notebook 00 §2.4 and the limitations of notebooks
+  01 and 03. The Ninja H2R stays flagged above its specifications with the maker's figures.
