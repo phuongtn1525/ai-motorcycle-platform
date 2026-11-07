@@ -1,10 +1,12 @@
 # Elarus — market intelligence & AI recommendations for big bikes in Vietnam
 
 Capstone project (COMP1682.1). A web platform for motorcycles ≥200cc sold through official
-distributors in Vietnam: browse and compare 212 models with their official listed prices and
-price history, read the market picture (180 models: those on sale and discontinued ones that
-nothing replaces), and ask an AI consultant (English or Vietnamese) for recommendations grounded
-in the data.
+distributors in Vietnam: browse and compare 212 models with their official listed prices, price
+history and standard equipment, read the market picture (180 models: those on sale and
+discontinued ones that nothing replaces), and ask an AI consultant (English or Vietnamese) for
+recommendations grounded in the data.
+
+The data are frozen at the crawl of 30 October 2026. The site runs locally; it is not deployed.
 
 ## Architecture
 
@@ -17,29 +19,43 @@ with Gemini. The parts, the data flow and the rules between them are described i
 | Page | What it shows | Data |
 |---|---|---|
 | `/` | headline figures and the bikes priced lowest for their specifications | `v_models_market` |
-| `/catalog` | all models as cards or a sortable table, with filters and charts | `v_models_analysis` |
-| `/bike/:model_key` | one model: image, specifications, market position, price history | `v_models_analysis`, `price_history` |
-| `/compare` | up to 3 models side by side (shareable `?bikes=` URL) | `v_models_analysis` |
+| `/catalog` | all models as cards or a sortable table, filters, charts; pick up to 3 bikes to compare | `v_models_analysis` |
+| `/bike/:model_key` | one model: image, specifications, standard equipment, market position, price history, similar bikes | `v_models_analysis`, `price_history` |
+| `/compare` | up to 3 models side by side: price and its history, valuation, specifications, equipment, sources; shareable `?bikes=` URL, `&diff=1` for differing rows only | `v_models_analysis`, `price_history` |
 | `/market` | segment prices, price–performance tiers, spec-based valuation, price changes | `v_models_market`, `price_history` |
 | `/consultant` | AI consultant: chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
+| `/privacy`, `/terms`, `/credits` | what is collected, terms of use, data and image sources | — |
 
 Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks),
-`01_market_intel` (EDA → `market_insights.md`, the consultant's background knowledge),
-`02_ml_modeling` (K-Means price tiers), `03_price_regression` (Random Forest valuation,
-out-of-fold).
+`01_market_intel` (EDA with four research questions → `market_insights.md`, the consultant's
+background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression` (Random
+Forest valuation, out-of-fold; Section 6 tests standard equipment).
+
+## Results at a glance
+
+| Part | Result | Where |
+|---|---|---|
+| Dataset | 222 models from 15 brands, every value with its source page; 3,991 price observations on 28 dates (11 Jun – 30 Oct 2026) | notebook 00 |
+| Spec cross-check | 1,090 crawled values against the author's register: 96.6 % agree | notebook 00 §2.4 |
+| Market analysis | touring is the only segment priced apart (Kruskal–Wallis ε² 0.21); torque tracks price most closely (ρ 0.93); 7 of 145 tracked models changed price, all up | notebook 01 |
+| Price tiers | K-Means, k = 4: entry 57 / mainstream 68 / performance 34 / heavyweight 19 | notebook 02 |
+| Valuation | Random Forest, out-of-fold MAE 94–115 M VND over 5 fold splits (R² 0.69–0.83); flags from the mean of the 5: 29 high / 127 in line / 22 low for their specs | notebook 03 |
+| AI consultant | 12 scenarios: 34/35 rule checks, 0 invented bikes, 194/194 numbers match the database, 107/107 equipment mentions backed by the register (Gemini, 7 Nov 2026) | `docs/rag_eval_report.md` |
+| Website | 13 pages × 4 widths × 2 languages: 0 layout overflow, 0 script errors, 0 broken images | `docs/site_check.md` |
 
 ## Setup
 
 1. Python venv at the repo root: `python -m venv venv` then
    `venv/Scripts/python -m pip install -r requirements.txt`
 2. Root `.env` (see `.env.example`): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
-   `SUPABASE_SECRET_KEY` (scripts only), `GEMINI_API_KEY` (backend only).
+   `SUPABASE_SECRET_KEY` (scripts only), `GEMINI_API_KEY` (backend only). `ANTHROPIC_API_KEY` is
+   only needed to run the evaluation on Claude (see Tests); the website always uses Gemini.
 3. `frontend/.env.local` (see `frontend/.env.example`): `VITE_SUPABASE_URL`,
-   `VITE_SUPABASE_PUBLISHABLE_KEY`. **Never put the Gemini key or a secret key here** — anything
-   in the frontend bundle is public.
+   `VITE_SUPABASE_PUBLISHABLE_KEY`. **Never put an LLM key or a secret key here**: anything in the
+   frontend bundle is public.
 4. `cd frontend && npm install`
 
-## Run
+## Run (and demo)
 
 ```bash
 # 1. RAG backend (repo root)
@@ -48,23 +64,34 @@ venv/Scripts/python -m uvicorn backend.main:app --port 8000
 npm run dev
 ```
 
+Before a demo: open `http://127.0.0.1:8000/api/health` (should report 180 bikes), and keep the
+day's Gemini quota for the live questions (about 20 requests per model per day on the free tier;
+each question uses 2). Do not run the evaluation on Gemini that day.
+
 ## Tests
 
 ```bash
-# offline unit tests of retrieval + anti-hallucination guardrails (no API calls)
+# offline unit tests: retrieval, anti-hallucination guardrails, model fallback, eval grader (no API calls)
 venv/Scripts/python -m unittest discover -s backend/tests -t .
-# end-to-end RAG evaluation on 11 Vietnamese scenarios (~22 Gemini requests) -> docs/rag_eval_report.md
+# end-to-end evaluation, 12 Vietnamese scenarios -> docs/rag_eval_report.md (~24 Gemini requests)
 venv/Scripts/python -m backend.eval_rag
-# Gemini key / model smoke test
-venv/Scripts/python scripts/checks/test_gemini.py
+# the same on Claude, spending no Gemini quota (about USD 1) -> docs/rag_eval_report_anthropic.md
+LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag
+# whole site in a real browser (dev server and backend running) -> docs/site_check.md
+venv/Scripts/python scripts/checks/site_check.py
+# phone and tablet screenshots -> docs/mobile_check/
+venv/Scripts/python scripts/checks/mobile_check.py
+# frontend types and build (frontend/)
+npx tsc --noEmit && npx vite build
 ```
 
-Gemini free tier: ~20 requests/day per model per project; when a model is out of quota the
-backend falls back through `GEMINI_FALLBACK_MODELS` (gemini-3.5-flash → gemini-flash-latest →
-gemini-3-flash-preview → gemini-3.5-flash-lite).
+Gemini free tier: ~20 requests/day per model per project; when a model is out of quota or
+overloaded the backend falls back through `GEMINI_FALLBACK_MODELS` (gemini-3.5-flash →
+gemini-flash-latest → gemini-3-flash-preview → gemini-3.5-flash-lite).
 
 ## Data rules
 
 Prices are official listed prices (VAT included, before registration fees and promotions).
 "On request" (`Liên hệ`) is an answer, not a missing value. Unparseable values stay null —
-nothing is estimated or invented. See `CLAUDE.md` for the full project context and decisions.
+nothing is estimated or invented. Equipment the register does not mention is "not stated",
+never "absent". See `CLAUDE.md` for the full project context and decisions.

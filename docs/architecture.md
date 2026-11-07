@@ -33,7 +33,7 @@ flowchart LR
     nb -->|sql/06, sql/07| db
     db -->|v_models_market| eda[notebook 01] -->|market_insights.md| api
     db -->|views, publishable key| web[frontend]
-    db -->|v_models_market| api[backend: FastAPI + Gemini]
+    db -->|v_models_market| api[backend: FastAPI + Gemini<br/>Claude for test runs only]
     web -->|/api/* via server.ts| api
 ```
 
@@ -57,8 +57,9 @@ one side of an arrow can be checked without running the other side. For example,
 - Readers use views, never the raw table. Each population (all clean models, models of 200 cc
   and above, the market without superseded models) is one view, so a rule such as "exclude
   superseded models" is written once in SQL and not repeated in every reader.
-- The Gemini key exists only on the server. The browser calls `/api/*`, which `frontend/server.ts`
-  forwards to FastAPI; the key is never in the frontend bundle.
+- The LLM keys (Gemini for the website, Claude for test runs) exist only on the server. The
+  browser calls `/api/*`, which `frontend/server.ts` forwards to FastAPI; no key is ever in the
+  frontend bundle.
 - Generated files (`sql/06`, `sql/07`, `market_insights.md`, `notebooks/spec_crosscheck.md`) are
   never edited by hand. To change one, change the code that writes it.
 - A value is either crawled from an official page, with its URL, or left empty. No part of the
@@ -73,21 +74,22 @@ below it.
 |---|---|---|
 | HTTP | `main.py`, `routers/recommend.py` | request handling, error codes, language of error messages |
 | Contracts | `models/schemas.py` | request and response models, the JSON schemas Gemini must follow |
-| Use case | `rag/pipeline.py` | extract needs, retrieve, rank and explain, validate |
+| Use case | `rag/pipeline.py` | extract needs, retrieve, rank and explain, validate; Gemini calls with the fallback chain |
+| LLM providers | `rag/llm_anthropic.py`, `rag/errors.py` | Claude for test and evaluation runs (`LLM_PROVIDER=anthropic`); errors shared by both providers |
 | Domain logic | `rag/retrieval.py`, `rag/prompts.py` | deterministic filters and scores; the instructions given to the model |
 | Data access | `rag/catalog.py`, `config.py` | the cached catalogue from `v_models_market`, settings from `.env` |
 
 Retrieval is plain Python with no model call, so it is covered by offline tests
-(`backend/tests/`). The language model only ranks the candidates that retrieval returns, and
-every number shown on a recommendation card is read from the database row, not from the
-model's text.
+(`backend/tests/`). The language model only ranks the candidates that retrieval returns, may
+name only the equipment the register lists for each candidate, and every number shown on a
+recommendation card is read from the database row, not from the model's text.
 
 ## Inside the frontend
 
 | Layer | Folder | Role |
 |---|---|---|
 | Pages | `src/pages/` | one component per route: home, catalogue, bike, compare, market, consultant; `legal/` holds privacy, terms and sources and credits |
-| Components | `src/components/` | `layout/` (header, footer), `catalog/` (filters, table, card grid, charts), `BikeImage` |
+| Components | `src/components/` | `layout/` (header, footer), `catalog/` (filters, table, card grid, charts, compare toggle), `BikeImage`, `LegalPage` |
 | Shared logic | `src/lib/` | Supabase client and cached queries, display vocabulary and number formats, the EN/VN switch |
 
 All source files are TypeScript. Pages may use components and shared logic; components do not
@@ -109,7 +111,7 @@ ai-motorcycle-platform/
 ├── scripts/
 │   ├── db.py               shared Supabase helper
 │   ├── pipeline/           prepare, load, spec cross-check, thumbnails
-│   ├── checks/             connection, Gemini, mobile layout, consultant smoke test
+│   ├── checks/             connection, Gemini, whole-site check, mobile layout, consultant smoke test
 │   └── equipment/          equipment pilot tools
 └── sql/                    numbered migrations
 ```
@@ -118,9 +120,11 @@ ai-motorcycle-platform/
 
 | Check | Command | Needs |
 |---|---|---|
-| Retrieval and guardrails | `venv/Scripts/python -m unittest discover -s backend/tests -t .` | nothing (offline) |
+| Retrieval, guardrails, fallback, eval grader | `venv/Scripts/python -m unittest discover -s backend/tests -t .` | nothing (offline, 27 tests) |
 | Frontend types and build | `npm run lint` and `npx vite build` in `frontend/` | nothing |
 | Database connection and keys | `venv/Scripts/python scripts/checks/test_connection.py` | `.env` |
-| Pages on phone and tablet widths | `venv/Scripts/python scripts/checks/mobile_check.py` | running site |
+| Whole site: overflow, script errors, failed requests, broken images | `venv/Scripts/python scripts/checks/site_check.py` | running site and backend |
+| Pages on phone and tablet widths (screenshots) | `venv/Scripts/python scripts/checks/mobile_check.py` | running site |
 | Consultant end to end | `venv/Scripts/python scripts/checks/smoke_test_consultant.py` | running site, 4 Gemini calls |
-| RAG evaluation | `venv/Scripts/python -m backend.eval_rag` | about 22 Gemini calls |
+| RAG evaluation | `venv/Scripts/python -m backend.eval_rag` | about 24 Gemini calls |
+| RAG evaluation on Claude | `LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag` | Claude key, about USD 1 |
