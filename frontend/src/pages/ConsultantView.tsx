@@ -374,12 +374,12 @@ export default function ConsultantView() {
                 [
                   "A language model (Gemini) reads the question and extracts budget, riding purpose, experience and height.",
                   "The catalogue is filtered and scored on those criteria with fixed rules, without a model.",
-                  "The model ranks and explains the filtered bikes; any bike outside the list is dropped.",
+                  "The model ranks and explains the filtered bikes; any bike outside the list is dropped, and it may name only the equipment the register lists.",
                 ],
                 [
                   "Mô hình ngôn ngữ (Gemini) đọc câu hỏi và trích ra ngân sách, mục đích, kinh nghiệm, chiều cao.",
                   "Danh mục xe được lọc và chấm điểm theo các tiêu chí đó bằng quy tắc cố định, không dùng mô hình.",
-                  "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ.",
+                  "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ, và chỉ được nhắc tới trang bị có trong sổ trang bị.",
                 ]
               ).map((t: string, i: number) => (
                 <li key={i} className="flex gap-3">

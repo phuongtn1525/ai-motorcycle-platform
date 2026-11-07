@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { formatNumber, formatPriceTrieu, onRequestLabel, segmentColor, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import BikeImage from '@/components/BikeImage';
+import CompareToggle from '@/components/catalog/CompareToggle';
 
 /** align: 'l' | 'r'. numeric=true sorts as numbers, false as text. A function so labels follow the language. */
 const COLUMNS = () => [
@@ -41,7 +42,7 @@ function PriceCell({ row }) {
   );
 }
 
-export default function DataTable({ rows, sort, onSortChange }) {
+export default function DataTable({ rows, sort, onSortChange, compare = [], compareFull = false, onToggleCompare = (_key: string) => {} }) {
   const handleSort = (col) => {
     if (sort.key === col.key) {
       onSortChange({ key: col.key, dir: sort.dir === 'asc' ? 'desc' : 'asc' });
@@ -53,9 +54,11 @@ export default function DataTable({ rows, sort, onSortChange }) {
 
   return (
     <div className="border-y border-surface-border bg-white overflow-hidden">
-      {/* mobile: scroll sideways instead of squeezing the text */}
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[980px] text-sm border-collapse num">
+      {/* mobile: scroll sideways instead of squeezing the text. `relative` makes this box the
+          containing block of the absolutely positioned sr-only labels in the header, which would
+          otherwise escape the scroll box and widen the whole page */}
+      <div className="relative overflow-x-auto">
+        <table className="w-full min-w-[1060px] text-sm border-collapse num">
           <thead>
             <tr className="bg-surface border-b border-surface-border">
               <th scope="col" className="pl-4 pr-0 py-2.5 w-20">
@@ -88,6 +91,9 @@ export default function DataTable({ rows, sort, onSortChange }) {
                   </th>
                 );
               })}
+              <th scope="col" className="pl-2 pr-4 py-2.5 w-24">
+                <span className="sr-only">{tr('Pick for comparison', 'Chọn để so sánh')}</span>
+              </th>
             </tr>
           </thead>
 
@@ -126,6 +132,9 @@ export default function DataTable({ rows, sort, onSortChange }) {
                 <td className="px-4 py-3 text-right tabular-nums text-primary">{formatNumber(row.weight_kg)}</td>
                 <td className="px-4 py-3 text-right">
                   <PriceCell row={row} />
+                </td>
+                <td className="pl-2 pr-4 py-3 text-right">
+                  <CompareToggle picked={compare.includes(row.model_key)} full={compareFull} onToggle={() => onToggleCompare(row.model_key)} />
                 </td>
               </tr>
             ))}

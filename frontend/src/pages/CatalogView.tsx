@@ -252,7 +252,7 @@ export default function CatalogView() {
       {view === 'cards' ? (
         <BikeGrid rows={sorted} compare={compare} compareFull={compare.length >= MAX_COMPARE} onToggleCompare={toggleCompare} />
       ) : (
-        <DataTable rows={sorted} sort={sort} onSortChange={setSort} />
+        <DataTable rows={sorted} sort={sort} onSortChange={setSort} compare={compare} compareFull={compare.length >= MAX_COMPARE} onToggleCompare={toggleCompare} />
       )}
 
       {/* the bikes picked for comparison, kept in view at the bottom of the screen */}

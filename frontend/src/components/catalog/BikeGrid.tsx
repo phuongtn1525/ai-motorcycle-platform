@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Check, Plus } from 'lucide-react';
 import { formatNumber, formatPrice, keepTogether, segmentLabel, statusMarker, styleOf } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import BikeImage from '@/components/BikeImage';
+import CompareToggle from '@/components/catalog/CompareToggle';
 
 // Card view of the catalogue: one plate per model, image first, then the name, the segment,
 // the four headline specifications and the listed price. Cells sit on a hairline grid (no
@@ -67,25 +67,7 @@ export default function BikeGrid({ rows, compare = [], compareFull = false, onTo
               </div>
               <div className="mt-auto pt-2 border-t border-surface-border flex items-baseline justify-between gap-3">
                 <p className="text-xs num text-on-surface-variant min-w-0">{specLine(row)}</p>
-                {(() => {
-                  const picked = compare.includes(row.model_key);
-                  return (
-                    <button
-                      type="button"
-                      aria-pressed={picked}
-                      disabled={!picked && compareFull}
-                      onClick={() => onToggleCompare(row.model_key)}
-                      title={!picked && compareFull ? tr('Three bikes are already picked', 'Đã chọn đủ 3 xe') : undefined}
-                      className={
-                        'inline-flex items-center gap-1 text-xs shrink-0 whitespace-nowrap py-1 -my-1 ' +
-                        (picked ? 'text-accent font-semibold' : 'text-on-surface-variant hover:text-accent disabled:opacity-40 disabled:hover:text-on-surface-variant')
-                      }
-                    >
-                      {picked ? <Check size={13} aria-hidden="true" /> : <Plus size={13} aria-hidden="true" />}
-                      {picked ? tr('Picked', 'Đã chọn') : tr('Compare', 'So sánh')}
-                    </button>
-                  );
-                })()}
+                <CompareToggle picked={compare.includes(row.model_key)} full={compareFull} onToggle={() => onToggleCompare(row.model_key)} />
               </div>
             </li>
           );

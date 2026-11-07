@@ -236,8 +236,8 @@ export default function HomeView() {
               to: "/compare",
               title: tr("Compare", "So sánh"),
               text: tr(
-                "Put up to 3 models side by side. The best value in each row is highlighted, and the comparison link can be shared.",
-                "Đặt tối đa 3 mẫu cạnh nhau. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác."
+                "Put up to 3 models side by side: price and its history, specifications and standard equipment. The best value in each row is highlighted, and the comparison link can be shared.",
+                "Đặt tối đa 3 mẫu cạnh nhau: giá và lịch sử giá, thông số và trang bị tiêu chuẩn. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác."
               ),
             },
             {

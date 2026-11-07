@@ -200,10 +200,16 @@ EQUIP_WORDS = {
 }
 
 
-def equipment_claims(r: RecommendResponse) -> tuple[int, int, list[str]]:
+# saying that the data are silent is what the prompt asks for, not a claim about the bike
+NOT_STATED = ("không ghi rõ", "không nêu", "chưa rõ", "chưa có thông tin", "không có thông tin",
+              "cần xác nhận", "not stated", "not listed", "not mentioned", "does not say", "check with")
+
+
+def equipment_claims(r: RecommendResponse, rows: dict | None = None) -> tuple[int, int, list[str]]:
     """A mention is backed when the register lists the item for that bike, as standard or as
-    optional; 'not stated' or a bike the register does not describe backs nothing."""
-    rows = get_catalog().by_key()
+    optional, or when the sentence says the data do not state it; 'not stated' or a bike the
+    register does not describe backs no claim that the bike has or lacks the item."""
+    rows = get_catalog().by_key() if rows is None else rows
     ok = total = 0
     bad = []
     for rec in r.recommendations:
@@ -214,7 +220,7 @@ def equipment_claims(r: RecommendResponse) -> tuple[int, int, list[str]]:
             for col, words in EQUIP_WORDS.items():
                 if any(w in low for w in words):
                     total += 1
-                    good = described and row.get(col) in ("yes", "no")
+                    good = (described and row.get(col) in ("yes", "no")) or any(w in low for w in NOT_STATED)
                     ok += good
                     if not good:
                         bad.append(f"{rec.bike.brand_label} {rec.bike.model_name}: {col.removeprefix('equip_')} "

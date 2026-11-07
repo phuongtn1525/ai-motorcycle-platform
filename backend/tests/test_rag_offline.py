@@ -243,6 +243,22 @@ class GraderTests(unittest.TestCase):
         self.assertEqual(self.grade([("MT-09", {"horsepower_hp": 117}, "Hơn 100 mã lực.")]), (1, 1))
         self.assertEqual(self.grade([("Rebel", {"horsepower_hp": 45}, "Hơn 100 mã lực.")]), (0, 1))
 
+    @staticmethod
+    def claims(text, value):
+        from types import SimpleNamespace as N
+        from backend.eval_rag import equipment_claims
+        r = N(recommendations=[N(bike=N(model_key="k", brand_label="BMW", model_name="R 1250 RT"),
+                                 headline="", reasons=[text], caveats=[])])
+        rows = {"k": {"equipment_source": "register", "equip_heated_grips": value}}
+        return equipment_claims(r, rows)[:2]
+
+    def test_equipment_claim_needs_the_register(self):
+        self.assertEqual(self.claims("Có sưởi tay lái.", "yes"), (1, 1))
+        self.assertEqual(self.claims("Không có sưởi tay lái.", "ns"), (0, 1))
+
+    def test_saying_the_data_are_silent_is_allowed(self):
+        self.assertEqual(self.claims("Dữ liệu không ghi rõ xe có sưởi tay lái hay không, cần xác nhận với đại lý.", "ns"), (1, 1))
+
     def test_invented_number_is_not_grounded(self):
         self.assertEqual(self.grade([("Z900", {"horsepower_hp": 124}, "Mạnh 150 HP.")]), (0, 1))
 
