@@ -244,3 +244,7 @@ current numbers.
   sql/07 re-applied, `VALUATION_MAE_M` 99 → 96. Section 6 re-run on grouped folds: the equipment
   gain holds on 5/5 splits (permutation p 0.020) but Wilcoxon p 0.076; still out of the flags.
   Backup `data/backup/2026-11-08_grouped_cv/`.
+  Notebook 00 gained Section 2.5 on standard equipment: the coding rules (yes / no / ns, with
+  register examples), the fourteen items (Table 2.6), detail by brand (Table 2.7), the 39
+  undescribed models (Table 2.8: every one on sale above 200 cc is a Ducati) and the checks from
+  the register to Supabase (Table 2.9).
