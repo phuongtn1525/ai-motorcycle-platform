@@ -264,3 +264,10 @@ current numbers.
   differ from the maker in at least one figure and 2 mix models or generations. Kept as published
   and documented in `docs/spec_verification.md`, notebook 00 §2.4 and the limitations of notebooks
   01 and 03. The Ninja H2R stays flagged above its specifications with the maker's figures.
+- ✅ **Register corrections** (2026-11-08, user request, backup `data/backup/2026-11-08_register/`):
+  Heritage Classic 2025 power, torque and running-order weight set to Harley-Davidson Vietnam's
+  figures; Tuono V4 (base) given the line "ASC: No" (Sachs suspension, official sheet), so its
+  Öhlins and electronic-suspension flags are `no`. Re-extracted (model years unchanged), cross-check
+  still 1,053 / 1,090 (power 95.1 %, torque 97.3 %), loaded, notebooks 00 / 01 / 03 re-run (only
+  the equipment and cross-check tables changed; tiers and valuation identical). Notebook 00 §2.4
+  also corrected: the Speed Twin 1200 page's 97 PS and 73.6 kW do not agree with each other.

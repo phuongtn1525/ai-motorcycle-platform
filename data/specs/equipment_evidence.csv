@@ -54,6 +54,8 @@ aprilia--aprilia-tuono-v4--na,brembo,yes,"Phanh sau: Đĩa đơn Ø 220 mm, cùm
 aprilia--aprilia-tuono-v4--na,cornering_abs,yes,IMU 6 trục: Yes
 aprilia--aprilia-tuono-v4--na,cornering_abs,yes,ABS góc cua: Yes
 aprilia--aprilia-tuono-v4--na,cruise_control,yes,Cruise Control (ACC): Yes
+aprilia--aprilia-tuono-v4--na,electronic_suspension,no,Giảm xóc bán chủ động Öhlins Smart EC 2.0 (ASC): No
+aprilia--aprilia-tuono-v4--na,ohlins_suspension,no,Giảm xóc bán chủ động Öhlins Smart EC 2.0 (ASC): No
 aprilia--aprilia-tuono-v4--na,quickshifter,yes,Sang số nhanh 2 chiều (AQS): Yes
 aprilia--aprilia-tuono-v4--na,riding_modes,yes,"Chế độ lái: 6 chế độ (3 Road, 3 Track)"
 aprilia--aprilia-tuono-v4--na,tft_display,yes,Màn hình: TFT màu 5 inch

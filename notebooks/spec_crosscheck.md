@@ -15,8 +15,8 @@ the PDF spec sheets saved in May 2026 as the reference for this check.
 | Field | Tolerance | Compared | Agree | Agreement |
 |---|---|---|---|---|
 | displacement_cc | ±1% | 183 | 182 | 99.5% |
-| horsepower_hp | ±3% | 183 | 173 | 94.5% |
-| torque_nm | ±3% | 183 | 179 | 97.8% |
+| horsepower_hp | ±3% | 183 | 174 | 95.1% |
+| torque_nm | ±3% | 183 | 178 | 97.3% |
 | weight_kg | ±2% | 178 | 168 | 94.4% |
 | seat_height_mm | ±1% | 180 | 170 | 94.4% |
 | tank_liter | ±3% | 183 | 181 | 98.9% |
@@ -44,7 +44,6 @@ seat height agrees if any listed seat option (standard or low) agrees.
 | harley_davidson | `harley-davidson--breakout--na` | horsepower_hp | 94 | 105 | -10.5% |  |
 | harley_davidson | `harley-davidson--fat-boy--na` | horsepower_hp | 94 | 105 | -10.5% |  |
 | harley_davidson | `harley-davidson--fat-boy-gray-ghost--na` | horsepower_hp | 94 | 102 | -7.8% |  |
-| harley_davidson | `harley-davidson--heritage-classic--na` | horsepower_hp | 94 | 99 | -5.1% |  |
 | harley_davidson | `harley-davidson--low-rider-st--na` | horsepower_hp | 97 | 116 | -16.4% |  |
 | honda | `honda--nx500--2023` | horsepower_hp | 50 | 47.6 | +5.0% |  |
 | moto_guzzi | `moto-guzzi--moto-guzzi-v85-tt--na` | horsepower_hp | 80 | 76 | +5.3% |  |
@@ -64,6 +63,7 @@ seat height agrees if any listed seat option (standard or low) agrees.
 | triumph | `triumph--tiger-1200-rally-pro--na` | tank_liter | 30 | 20 | +50.0% |  |
 | bmw | `bmw--r-18-transcontinental--na` | torque_nm | 158 | 163 | -3.1% |  |
 | cfmoto | `cfmoto--cfmoto-450mt--na` | torque_nm | 42 | 44 | -4.5% |  |
+| harley_davidson | `harley-davidson--heritage-classic--na` | torque_nm | 163 | 156 | +4.5% |  |
 | kawasaki | `kawasaki--ninja-h2r--na` | torque_nm | 141.7 | 165 | -14.1% |  |
 | triumph | `triumph--tiger-900-gt-pro--na` | torque_nm | 87 | 90 | -3.3% |  |
 | bmw | `bmw--f-900-xr--na` | weight_kg | 211 | 219 | -3.7% | unspecified / wet |

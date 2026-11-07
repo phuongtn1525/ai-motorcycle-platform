@@ -75,9 +75,21 @@ specifications.
 ## 5. The register
 
 The user's register agrees with the manufacturers for the Ninja H2R, KLX230R, Tiger 1200 Rally
-Pro, Speed Twin 1200, Low Rider ST, Breakout, Fat Boy and Fat Boy Gray Ghost. One difference
-remains unexplained: the register gives 99 PS for the 2025 Heritage Classic, Harley-Davidson
-68 kW (about 92 PS).
+Pro, Speed Twin 1200, Low Rider ST, Breakout, Fat Boy and Fat Boy Gray Ghost. Two entries were
+corrected in the register on 8 November 2026, at the user's request:
+
+- Heritage Classic 2025: 73 kW (99 PS) at 4,600 rpm, 163 Nm at 2,500 rpm and 330 kg running
+  order became 68 kW (92 PS) at 5,020 rpm, 156 Nm at 2,750 rpm and 326 kg, as on
+  harley-davidson.com/vn/vi (2025 Heritage Classic, read on 8 November).
+- Tuono V4 2021 (base): the line "Giảm xóc bán chủ động Öhlins Smart EC 2.0 (ASC): No" was added
+  next to the Factory's "Yes", because the official Aprilia sheet gives the base model Sachs
+  suspension adjusted by hand. Its Öhlins and electronic-suspension flags are now `no` instead
+  of `ns`.
+
+The register is the reference for model years and equipment and a check on specifications, never
+their source, so the first correction changes only the cross-check (Heritage Classic power now
+agrees, torque no longer does; 1,053 of 1,090 values still agree) and the second only the two
+equipment flags. Backup of the register before the edit: `data/backup/2026-11-08_register/`.
 
 ## Sources read
 
