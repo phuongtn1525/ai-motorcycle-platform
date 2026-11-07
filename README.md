@@ -78,6 +78,8 @@ venv/Scripts/python -m unittest discover -s backend/tests -t .
 venv/Scripts/python -m backend.eval_rag
 # the same on Claude, spending no Gemini quota (about USD 1) -> docs/rag_eval_report_anthropic.md
 LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag
+# how much the consultant's candidates depend on the hand-set retrieval weights (no API call) -> docs/retrieval_sensitivity.md
+venv/Scripts/python -m backend.sensitivity_retrieval
 # whole site in a real browser (dev server and backend running) -> docs/site_check.md
 venv/Scripts/python scripts/checks/site_check.py
 # phone and tablet screenshots -> docs/mobile_check/

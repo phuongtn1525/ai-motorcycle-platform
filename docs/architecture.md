@@ -126,5 +126,6 @@ ai-motorcycle-platform/
 | Whole site: overflow, script errors, failed requests, broken images | `venv/Scripts/python scripts/checks/site_check.py` | running site and backend |
 | Pages on phone and tablet widths (screenshots) | `venv/Scripts/python scripts/checks/mobile_check.py` | running site |
 | Consultant end to end | `venv/Scripts/python scripts/checks/smoke_test_consultant.py` | running site, 4 Gemini calls |
+| Retrieval weight sensitivity | `venv/Scripts/python -m backend.sensitivity_retrieval` | database only, no LLM call |
 | RAG evaluation | `venv/Scripts/python -m backend.eval_rag` | about 24 Gemini calls |
 | RAG evaluation on Claude | `LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag` | Claude key, about USD 1 |
