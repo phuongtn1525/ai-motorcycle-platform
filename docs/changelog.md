@@ -1,9 +1,8 @@
 # Elarus — project log
 
-The detailed status history that used to live in section 2 of `CLAUDE.md`, moved here on
-2026-11-02 so that file stays short. Entries are kept as written at the time: the numbers in
-each one are those of its own run, and later runs may have changed them. `CLAUDE.md` holds the
-current numbers.
+The detailed status history of the project. Entries are kept as written at the time: the
+numbers in each one are those of its own run, and later runs may have changed them. The README
+holds the current numbers.
 
 - ✅ **Data engineering** — CLOSED. Since 2026-10-10 the dataset is **crawl-only** (from
   `web_scraper_project/export_platform.py`): local PDF values and price estimates are gone.

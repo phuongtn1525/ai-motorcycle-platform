@@ -5,6 +5,8 @@ __pycache__/
 .venv/
 venv/
 
+.gitignore
+
 # Data (regenerable or private)
 data/raw/
 data/backup/
@@ -18,6 +20,7 @@ project_scope*
 
 # Private notes and local AI-assistant tooling
 CLAUDE.local.md
+CLAUDE.md
 .claude/
 
 # Editors, OS and temporary files
