@@ -248,3 +248,6 @@ current numbers.
   register examples), the fourteen items (Table 2.6), detail by brand (Table 2.7), the 39
   undescribed models (Table 2.8: every one on sale above 200 cc is a Ducati) and the checks from
   the register to Supabase (Table 2.9).
+  Notebook 02 Section 3 now tests the tiers against Ward's hierarchical clustering, a Gaussian
+  mixture and K-Means on the log price (87–98 % same tier, identical flagships) and over 200
+  bootstrap samples for k = 3 to 6 (k = 4 highly stable, k = 5 dissolves); tiers unchanged.
