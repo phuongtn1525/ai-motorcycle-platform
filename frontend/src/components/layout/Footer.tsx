@@ -12,8 +12,8 @@ export default function Footer() {
           <span className="font-serif text-xl font-semibold text-primary">{SITE.name}</span>
           <p className="text-sm text-on-surface-variant leading-relaxed">
             {tr(
-              "Listed prices and specifications of big bikes sold through official distributors in Vietnam. A non-commercial student project, not affiliated with any manufacturer or distributor.",
-              "Giá niêm yết và thông số mô tô phân khối lớn chính hãng tại Việt Nam. Đồ án sinh viên phi thương mại, không liên kết với hãng xe hay nhà phân phối nào."
+              "Prices and specs of the big bikes sold officially in Vietnam. A student project, not tied to any brand or dealer.",
+              "Giá và thông số xe phân khối lớn chính hãng tại Việt Nam. Đồ án sinh viên, không liên kết với hãng hay đại lý nào."
             )}
           </p>
         </div>
@@ -30,8 +30,8 @@ export default function Footer() {
           <h2 className="text-sm font-semibold text-primary mb-1">{tr("About the data", "Về số liệu")}</h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
             {tr(
-              "Listed prices include VAT and exclude registration fees and promotions. Actual dealer prices may differ; confirm with the distributor before you buy.",
-              "Giá niêm yết đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi. Giá thực tế tại đại lý có thể khác; hãy xác nhận với nhà phân phối trước khi mua."
+              "Prices include VAT, before registration fees and promotions. Check with the dealer before you buy.",
+              "Giá đã gồm VAT, chưa gồm phí lăn bánh và khuyến mãi. Hãy hỏi lại đại lý trước khi mua."
             )}
           </p>
         </div>

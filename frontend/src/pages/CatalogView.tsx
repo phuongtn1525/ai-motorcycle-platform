@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, LayoutGrid, Loader2, Rows3 } from 'lucide-react';
 import { fetchCached } from '@/lib/supabase';
-import { brandLabel, fullName, normalizeRow, priceNote } from '@/lib/motoData';
+import { brandLabel, fullName, normalizeRow } from '@/lib/motoData';
 import { tr } from '@/lib/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
 import FilterBar from '@/components/catalog/FilterBar';
@@ -226,13 +226,6 @@ export default function CatalogView() {
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col gap-6">
       <header>
         <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{tr('Bike catalogue', 'Danh mục xe')}</h1>
-        <p className="text-on-surface-variant mt-2 max-w-3xl">
-          {tr(
-            `Look up ${rows.length} big-bike models (≥200cc) sold through official distributors in Vietnam: specifications, listed prices and segment. Click a model name for its details and price history.`,
-            `Tra cứu ${rows.length} mẫu xe phân khối lớn (≥200cc) đang phân phối chính hãng tại Việt Nam — thông số, giá niêm yết và định vị phân khúc. Bấm tên xe để xem chi tiết và lịch sử giá.`
-          )}{' '}
-          {priceNote()}
-        </p>
       </header>
 
       <FilterBar
@@ -245,7 +238,7 @@ export default function CatalogView() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {view === 'cards' ? <SortSelect sort={sort} onChange={setSort} /> : <span className="text-sm text-on-surface-variant">{tr('Click a column heading to sort.', 'Bấm tiêu đề cột để sắp xếp.')}</span>}
+        {view === 'cards' ? <SortSelect sort={sort} onChange={setSort} /> : <span />}
         <ViewSwitch view={view} onChange={setView} />
       </div>
 
@@ -282,13 +275,7 @@ export default function CatalogView() {
       )}
 
       <section className="mt-8">
-        <h2 className="font-serif text-2xl font-semibold text-primary mb-1">{tr('Charts', 'Biểu đồ')}</h2>
-        <p className="text-sm text-on-surface-variant mb-4">
-          {tr(
-            `Based on the ${sorted.length} bikes shown; the charts follow the filters.`,
-            `Biểu đồ tính trên ${sorted.length} xe đang hiển thị, cập nhật theo bộ lọc.`
-          )}
-        </p>
+        <h2 className="font-serif text-2xl font-semibold text-primary mb-4">{tr('Charts', 'Biểu đồ')}</h2>
         <InsightPanel rows={sorted} />
       </section>
     </div>

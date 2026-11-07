@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fetchAll, fetchCached, supabase } from "@/lib/supabase";
-import { formatDate, formatNumber, formatPct, formatPrice, fullName, median, normalizeRow, priceNote, SEGMENTS, TIERS, VALUE_FLAGS } from "@/lib/motoData";
+import { formatDate, formatNumber, formatPct, formatPrice, fullName, median, normalizeRow, SEGMENTS, TIERS, VALUE_FLAGS } from "@/lib/motoData";
 import { tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
 
@@ -116,13 +116,7 @@ export default function MarketView() {
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col gap-14">
       <div>
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("Market", "Thị trường")}</h1>
-        <p className="text-on-surface-variant max-w-3xl">
-          {tr(
-            "The price picture for big bikes (≥200cc) sold through official distributors in Vietnam, computed directly from listed prices and the tracked price history.",
-            "Bức tranh giá xe phân khối lớn (≥200cc) phân phối chính hãng tại Việt Nam, tính trực tiếp từ dữ liệu giá niêm yết và lịch sử giá đang theo dõi."
-          )}
-        </p>
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary">{tr("Market", "Thị trường")}</h1>
       </div>
 
       {status === "loading" && (
@@ -166,8 +160,8 @@ export default function MarketView() {
           <Section
             title={tr("Prices by segment", "Giá theo phân khúc")}
             subtitle={tr(
-              "Bar = lowest to highest price, dot = median. Sorted by median, highest first.",
-              "Thanh = khoảng giá thấp nhất → cao nhất, chấm = trung vị. Sắp theo trung vị giảm dần."
+              "Bar: lowest to highest price. Dot: median.",
+              "Thanh: giá thấp nhất đến cao nhất. Chấm: trung vị."
             )}
           >
             <div className="border-y border-surface-border">
@@ -207,10 +201,10 @@ export default function MarketView() {
 
           {/* Tiers */}
           <Section
-            title={tr("4 price–performance tiers", "4 tầng giá–hiệu năng")}
+            title={tr("Four price tiers", "Bốn tầng giá")}
             subtitle={tr(
-              "K-Means clustering on price, displacement, power, torque and weight. The Heavyweight tier has a higher median price than the Performance tier but less power: the difference lies in displacement and mass.",
-              "Phân cụm K-Means trên giá, dung tích, công suất, mô-men và khối lượng. Tầng Hạng nặng có giá trung vị cao hơn tầng Hiệu năng nhưng công suất thấp hơn: khác biệt nằm ở dung tích và khối lượng."
+              "Heavyweights cost more than Performance bikes but make less power: the money buys size.",
+              "Xe Hạng nặng đắt hơn xe Hiệu năng nhưng yếu hơn: tiền trả cho kích thước."
             )}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -240,8 +234,8 @@ export default function MarketView() {
           <Section
             title={tr("Spec-based valuation", "Định giá theo thông số")}
             subtitle={tr(
-              "A Random Forest model estimates the price from specifications alone. A listed price more than ±20% away from the estimate is flagged as low or high for its specs; a high price usually pays for brand, design, equipment or rarity — it does not mean a bad bike.",
-              "Mô hình Random Forest ước tính giá chỉ từ thông số kỹ thuật. Giá niêm yết lệch quá ±20% so với ước tính được đánh dấu thấp hoặc cao so với thông số; giá cao thường là phần trả cho thương hiệu, thiết kế, trang bị hay độ hiếm — không có nghĩa là xe dở."
+              "A price more than 20% from what the specifications suggest is marked low or high. A high price often pays for brand, finish or rarity, not for a worse bike.",
+              "Giá lệch quá 20% so với mức thông số gợi ý được đánh dấu thấp hoặc cao. Giá cao thường là tiền trả cho thương hiệu, độ hoàn thiện hay độ hiếm, không phải xe kém hơn."
             )}
           >
             <div className="flex h-3 rounded-sm overflow-hidden">
@@ -287,8 +281,8 @@ export default function MarketView() {
             subtitle={
               span
                 ? tr(
-                    `${changes.length} price changes across ${bikes.length} models over ${span.snapshots} snapshots — listed prices are very stable.`,
-                    `${changes.length} lần đổi giá trên ${bikes.length} mẫu xe trong ${span.snapshots} mốc quan sát — giá niêm yết rất ổn định.`
+                    `${changes.length} changes across ${bikes.length} models since ${formatDate(span.from)}.`,
+                    `${changes.length} lần đổi giá trên ${bikes.length} mẫu xe kể từ ${formatDate(span.from)}.`
                   )
                 : undefined
             }
@@ -317,17 +311,6 @@ export default function MarketView() {
             )}
           </Section>
 
-          <p className="text-xs text-on-surface-variant">
-            {priceNote()} {tr("See each model in the", "Xem từng mẫu xe ở")}{" "}
-            <Link to="/catalog" className="text-accent hover:underline underline-offset-4">
-              {tr("Catalogue", "Danh mục")}
-            </Link>{" "}
-            {tr("or ask the", "hoặc hỏi")}{" "}
-            <Link to="/consultant" className="text-accent hover:underline underline-offset-4">
-              {tr("AI Consultant", "Tư vấn chọn xe")}
-            </Link>
-            .
-          </p>
         </>
       )}
     </div>

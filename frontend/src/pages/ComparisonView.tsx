@@ -13,7 +13,6 @@ import {
   fullName,
   keepTogether,
   normalizeRow,
-  priceNote,
   priceSourceLabel,
   segmentLabel,
   statusMarker,
@@ -178,8 +177,8 @@ const SECTIONS = (ctx: Context): Section[] => [
     note: (bikes) =>
       bikes.some((b) => b.price_value_flag)
         ? tr(
-            `The estimate comes from a Random Forest model on five specifications only (mean error ≈ ${formatMillions(VALUATION_MAE_M)} VND). It ignores brand and equipment: use it to compare, not to price a single bike.`,
-            `Giá ước tính từ mô hình Random Forest chỉ dựa trên năm thông số (sai số trung bình ≈ ${formatMillions(VALUATION_MAE_M)}). Mô hình không tính thương hiệu hay trang bị: dùng để so sánh, không để định giá một chiếc xe.`
+            `Estimated from five specifications alone; it is usually within about ${formatMillions(VALUATION_MAE_M)} VND.`,
+            `Ước tính chỉ từ năm thông số; thường lệch khoảng ${formatMillions(VALUATION_MAE_M)}.`
           )
         : null,
   },
@@ -222,8 +221,8 @@ const SECTIONS = (ctx: Context): Section[] => [
       sameWeightBasis(bikes)
         ? null
         : tr(
-            "The brands measure weight in different ways (with or without fuel, or not stated), so no weight is marked best.",
-            "Các hãng đo khối lượng theo cách khác nhau (có hoặc không có xăng, hoặc không ghi rõ), nên không đánh dấu khối lượng nào là tốt nhất."
+            "Brands weigh their bikes differently, so weights are not ranked.",
+            "Mỗi hãng cân xe theo một cách, nên khối lượng không được xếp hạng."
           ),
   },
   {
@@ -245,8 +244,8 @@ const SECTIONS = (ctx: Context): Section[] => [
     ],
     note: () =>
       tr(
-        "From the equipment register. “Not mentioned” means the register does not say, not that the bike lacks the item; some brands are described in far more detail than others.",
-        "Theo sổ trang bị. “Không nhắc tới” nghĩa là sổ không ghi, không có nghĩa là xe thiếu trang bị đó; mức độ chi tiết rất khác nhau giữa các hãng."
+        "“Not mentioned” means the register is silent, not that the bike lacks it.",
+        "“Không nhắc tới” là sổ không ghi, chưa chắc xe không có."
       ),
   },
   {
@@ -459,15 +458,7 @@ export default function ComparisonView() {
 
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full flex flex-col">
-      <div className="mb-10">
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("Compare", "So sánh")}</h1>
-        <p className="text-on-surface-variant max-w-2xl">
-          {tr(
-            `Put up to ${MAX_BIKES} models side by side: price and its history, the spec-based valuation, specifications and standard equipment, each with its source.`,
-            `Đặt tối đa ${MAX_BIKES} mẫu xe cạnh nhau: giá và lịch sử giá, định giá theo thông số, thông số kỹ thuật và trang bị tiêu chuẩn, kèm nguồn của từng dữ liệu.`
-          )}
-        </p>
-      </div>
+      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-10">{tr("Compare", "So sánh")}</h1>
 
       {status === "loading" && (
         <div className="flex items-center gap-3 text-on-surface-variant py-20 justify-center">
@@ -480,11 +471,6 @@ export default function ComparisonView() {
         </div>
       )}
 
-      {status === "ready" && selected.length >= 1 && (
-        <p className="md:hidden text-xs text-on-surface-variant mb-2">
-          {tr("Scroll sideways to see every bike and to add one; the row labels stay in place.", "Kéo ngang để xem đủ các xe và thêm xe; cột nhãn đứng yên.")}
-        </p>
-      )}
       {status === "ready" && (
         <div className="overflow-x-auto">
           {/* the grid's own minimum width (see gridStyle); keeps the empty state at a readable width too */}
@@ -552,10 +538,7 @@ export default function ComparisonView() {
 
             {selected.length === 0 ? (
               <p className="text-center text-on-surface-variant py-16">
-                {tr(
-                  `Choose “Add a bike” to start comparing among the ${bikes.length} big-bike models tracked.`,
-                  `Chọn “Thêm xe” để bắt đầu so sánh trong ${bikes.length} mẫu xe phân khối lớn đang được theo dõi.`
-                )}
+                {tr("Add a bike to start.", "Thêm một xe để bắt đầu.")}
               </p>
             ) : (
               <>
@@ -633,11 +616,7 @@ export default function ComparisonView() {
       {/* outside the sideways-scrolling box, so the note is never cut off on a phone */}
       {status === "ready" && selected.length > 0 && (
         <p className="text-xs text-on-surface-variant mt-6">
-          {priceNote()}{" "}
-          {tr(
-            "“—” = no official data yet. Values in green are the best in their row (lowest for price, weight and seat height; highest for performance figures).",
-            "“—” = chưa có dữ liệu chính thức. Giá trị màu xanh là tốt nhất trong hàng (thấp nhất với giá, khối lượng, chiều cao yên; cao nhất với thông số hiệu năng)."
-          )}
+          {tr("— no data yet · green: best in the row", "— chưa có dữ liệu · màu xanh: tốt nhất trong hàng")}
         </p>
       )}
     </div>

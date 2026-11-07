@@ -98,14 +98,8 @@ export default function HomeView() {
       <section className="pt-14 md:pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-surface-border">
         <div className="lg:col-span-7 flex flex-col gap-6">
           <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-[1.1] text-primary">
-            {tr("Listed prices of big bikes from official distributors in Vietnam", "Giá niêm yết mô tô phân khối lớn chính hãng tại Việt Nam")}
+            {tr("Every official big‑bike price in Vietnam, in one place", "Giá xe phân khối lớn chính hãng tại Việt Nam, gom về một chỗ")}
           </h1>
-          <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
-            {tr(
-              "Specifications and prices collected from the distributors' websites; the date of the latest update is shown below. Look up and compare models, or see prices by segment.",
-              "Thông số kỹ thuật và giá thu thập từ website các nhà phân phối; ngày cập nhật gần nhất ghi bên dưới. Tra cứu, so sánh từng mẫu hoặc xem giá theo phân khúc."
-            )}
-          </p>
           <form onSubmit={submit} role="search" className="flex max-w-xl">
             <div className="flex-1 flex items-center gap-2 bg-white border border-surface-border border-r-0 rounded-l px-3 h-12 focus-within:border-primary field-focus">
               <Search size={18} className="text-on-surface-variant shrink-0" />
@@ -143,10 +137,6 @@ export default function HomeView() {
         <section className="pt-14">
           <SectionHead
             title={tr("Prices by segment", "Giá theo phân khúc")}
-            note={tr(
-              "Based on models with a listed price. Prices vary far more within a segment than between segments.",
-              "Tính trên các mẫu có giá niêm yết. Khoảng giá trong cùng phân khúc rộng hơn nhiều so với chênh lệch giữa các phân khúc."
-            )}
             link={{ to: "/market", label: tr("Market analysis", "Phân tích thị trường") }}
           />
           {/* five short columns: fits a phone without sideways scroll (the segment name may wrap) */}
@@ -182,10 +172,6 @@ export default function HomeView() {
         <section className="pt-14">
           <SectionHead
             title={tr("Priced low for their specs", "Giá thấp so với thông số")}
-            note={tr(
-              "Models on sale whose listed price is furthest below the price a Random Forest valuation model estimates from their specifications.",
-              "Các mẫu đang bán có giá niêm yết thấp nhất so với mức mô hình định giá (Random Forest) ước tính từ thông số kỹ thuật."
-            )}
             link={{ to: `/compare?bikes=${underpriced.slice(0, 3).map((b) => b.model_key).join(",")}`, label: tr("Compare the top 3", "So sánh 3 mẫu đầu") }}
           />
           <div className="overflow-x-auto border-y border-surface-border">
@@ -218,43 +204,28 @@ export default function HomeView() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-on-surface-variant mt-3">
-            {tr(
-              "The model uses specifications only, so it ignores brand, equipment and finish. Use it to rank bikes, not to price a single bike.",
-              "Mô hình chỉ dùng thông số, nên không tính thương hiệu, trang bị hay độ hoàn thiện. Dùng để xếp hạng, không phải để định giá một chiếc xe."
-            )}
-          </p>
         </section>
       )}
 
       {/* Tools */}
       <section className="pt-14">
-        <SectionHead title={tr("Tools", "Công cụ")} />
+        <SectionHead title={tr("Go further", "Xem thêm")} />
         <div className="grid grid-cols-1 md:grid-cols-3 border-y border-surface-border md:divide-x divide-surface-border">
           {[
             {
               to: "/compare",
               title: tr("Compare", "So sánh"),
-              text: tr(
-                "Put up to 3 models side by side: price and its history, specifications and standard equipment. The best value in each row is highlighted, and the comparison link can be shared.",
-                "Đặt tối đa 3 mẫu cạnh nhau: giá và lịch sử giá, thông số và trang bị tiêu chuẩn. Giá trị tốt nhất ở mỗi dòng được đánh dấu; đường dẫn so sánh có thể gửi cho người khác."
-              ),
+              text: tr("Up to three bikes, side by side.", "Tối đa ba xe, đặt cạnh nhau."),
             },
             {
               to: "/market",
               title: tr("Market", "Thị trường"),
-              text: tr(
-                "Prices by segment, 4 price–performance tiers (K-Means), spec-based valuation and every change in listed prices.",
-                "Giá theo phân khúc, 4 tầng giá–hiệu năng (K-Means), định giá theo thông số và các lần thay đổi giá niêm yết."
-              ),
+              text: tr("What each segment costs, and how prices moved.", "Giá từng phân khúc và những lần đổi giá."),
             },
             {
               to: "/consultant",
               title: tr("AI Consultant", "Tư vấn chọn xe"),
-              text: tr(
-                "Describe your budget, riding and experience. The system filters the catalogue on those criteria and explains each suggestion; prices and specs come from the database.",
-                "Mô tả ngân sách, mục đích và kinh nghiệm. Hệ thống lọc danh mục theo tiêu chí rồi giải thích từng gợi ý; giá và thông số lấy từ cơ sở dữ liệu."
-              ),
+              text: tr("Say what you need, get a short list.", "Kể nhu cầu, nhận vài gợi ý."),
             },
           ].map((t) => (
             <Link key={t.to} to={t.to} className="group py-6 md:px-6 first:md:pl-0 border-t md:border-t-0 border-surface-border first:border-t-0 flex flex-col gap-2">

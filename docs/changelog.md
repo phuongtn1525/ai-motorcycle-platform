@@ -271,3 +271,9 @@ current numbers.
   still 1,053 / 1,090 (power 95.1 %, torque 97.3 %), loaded, notebooks 00 / 01 / 03 re-run (only
   the equipment and cross-check tables changed; tiers and valuation identical). Notebook 00 §2.4
   also corrected: the Speed Twin 1200 page's 97 PS and 73.6 kW do not agree with each other.
+- ✅ **UI copy distilled** (2026-11-08, user request, impeccable distill + clarify): intros under the
+  page titles, the consultant's "How it works" column (the chat now spans the page), click / scroll
+  hints and method names (Random Forest, K-Means, Pearson / Spearman, including a stale ρ 0.94)
+  removed; the notes that change how a figure is read rewritten as one short sentence each; home
+  headline and tool blurbs rewritten in plain words. Legal pages unchanged. site_check: 104 views,
+  0 problems.

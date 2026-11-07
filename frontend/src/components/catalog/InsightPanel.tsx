@@ -125,12 +125,12 @@ export default function InsightPanel({ rows }) {
         caption={
           topSeg.length >= 2
             ? tr(
-                `Highest median: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}); lowest: ${
+                `Highest: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}). Lowest: ${
                   topSeg[topSeg.length - 1].label
-                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}). Prices vary widely within each segment, so this order is descriptive only.`,
-                `Trung vị cao nhất: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}); thấp nhất: ${
+                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}).`,
+                `Cao nhất: ${topSeg[0].label} (${formatMillions(topSeg[0].medianPrice)}). Thấp nhất: ${
                   topSeg[topSeg.length - 1].label
-                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}). Giá trong cùng một phân khúc chênh nhau rất nhiều, nên thứ tự này chỉ mang tính mô tả.`
+                } (${formatMillions(topSeg[topSeg.length - 1].medianPrice)}).`
               )
             : tr('At least 2 segments with prices are needed for a comparison.', 'Cần ít nhất 2 phân khúc có giá để so sánh.')
         }
@@ -188,8 +188,8 @@ export default function InsightPanel({ rows }) {
             r === null
               ? tr('Not enough data for a correlation.', 'Chưa đủ dữ liệu để tính tương quan.')
               : tr(
-                  `Pearson r = ${r >= 0 ? '+' : ''}${formatNumber(r, 2)} over the ${scatter.length} bikes shown. Across the whole dataset, torque is the specification most closely linked to price (Spearman ρ ≈ ${formatNumber(0.94, 2)}). The price axis is logarithmic because some bikes cost up to ${formatMillions(2700)}.`,
-                  `Hệ số tương quan Pearson r = ${r >= 0 ? '+' : ''}${formatNumber(r, 2)} trên ${scatter.length} xe đang xem. Trên toàn bộ dữ liệu, mô-men xoắn là thông số liên hệ chặt nhất với giá (Spearman ρ ≈ ${formatNumber(0.94, 2)}). Trục giá dùng thang log vì một số xe có giá tới ${formatMillions(2700)}.`
+                  'More torque usually means a higher price. The price axis is logarithmic.',
+                  'Mô-men xoắn càng lớn, giá thường càng cao. Trục giá dùng thang logarit.'
                 )
           }
         >

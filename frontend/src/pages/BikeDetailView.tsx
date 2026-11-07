@@ -13,7 +13,6 @@ import {
   formatMillions,
   normalizeRow,
   onRequestLabel,
-  priceNote,
   priceSourceLabel,
   segmentLabel,
   styleOf,
@@ -113,7 +112,7 @@ function Equipment({ bike }: { bike: Bike }) {
       {lines.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-accent hover:underline underline-offset-4 w-fit">
-            {tr(`Full list as written in the register (${lines.length} lines, in Vietnamese)`, `Danh sách đầy đủ trong sổ trang bị (${lines.length} dòng)`)}
+            {tr(`Full list, in Vietnamese (${lines.length} lines)`, `Danh sách đầy đủ (${lines.length} dòng)`)}
           </summary>
           <ul className="mt-3 max-w-3xl border-y border-surface-border">
             {lines.map((l, i) => (
@@ -396,8 +395,8 @@ export default function BikeDetailView() {
             {bike.spec_is_foreign && (
               <p className="text-xs text-on-surface-variant mt-3">
                 {tr(
-                  "Specifications come from foreign-market documents; the price is the listed price in Vietnam.",
-                  "Thông số lấy theo tài liệu thị trường nước ngoài; giá là giá niêm yết tại Việt Nam."
+                  "Specifications from the brand's overseas site; price from Vietnam.",
+                  "Thông số theo trang nước ngoài của hãng; giá niêm yết tại Việt Nam."
                 )}
               </p>
             )}
@@ -440,8 +439,8 @@ export default function BikeDetailView() {
           </dl>
           <p className="text-xs text-on-surface-variant mt-3">
             {tr(
-              `Estimated by a Random Forest model from specifications only (mean error ≈ ${formatMillions(VALUATION_MAE_M)} VND), ignoring brand and equipment — use it for relative comparison, not to price a single bike.`,
-              `Ước tính bằng mô hình Random Forest chỉ từ thông số (sai số trung bình ≈ ${formatMillions(VALUATION_MAE_M)}), không tính thương hiệu hay trang bị — dùng để so sánh tương đối, không phải để định giá một chiếc xe.`
+              `Estimated from five specifications alone; it is usually within about ${formatMillions(VALUATION_MAE_M)} VND.`,
+              `Ước tính chỉ từ năm thông số; thường lệch khoảng ${formatMillions(VALUATION_MAE_M)}.`
             )}
           </p>
         </section>
@@ -484,7 +483,6 @@ export default function BikeDetailView() {
         </section>
       )}
 
-      <p className="text-xs text-on-surface-variant mt-8">{priceNote()}</p>
     </div>
   );
 }

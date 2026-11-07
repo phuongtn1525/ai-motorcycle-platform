@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUp, Check, AlertTriangle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatNumber, formatPrice, fullName, priceNote, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
+import { formatNumber, formatPrice, fullName, segmentLabel, tierLabel, valueFlag } from "@/lib/motoData";
 import { getLang, tr } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/usePageTitle";
 
@@ -44,8 +44,8 @@ const GREETING: Message = {
   role: "assistant",
   get content() {
     return tr(
-      "Tell me your budget, how you will ride (city, touring, long distance…), your riding experience and your height. I will filter the official catalogue on those criteria and explain each suggestion.",
-      "Cho tôi biết ngân sách, mục đích sử dụng (đi phố, đi tour, đường trường…), kinh nghiệm lái và chiều cao của bạn. Tôi sẽ lọc danh mục xe chính hãng theo các tiêu chí đó và giải thích từng gợi ý."
+      "What kind of bike are you after? Your budget, where you will ride and how long you have been riding are enough to start.",
+      "Bạn đang tìm xe thế nào? Chỉ cần ngân sách, chỗ bạn hay đi và bạn đã chạy xe bao lâu là đủ để bắt đầu."
     );
   },
 };
@@ -245,19 +245,11 @@ export default function ConsultantView() {
 
   return (
     <div className="pt-10 px-4 md:px-8 max-w-[1280px] mx-auto w-full">
-      <div className="mb-8">
-        <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-3">{tr("AI Consultant", "Tư vấn chọn xe")}</h1>
-        <p className="text-on-surface-variant max-w-2xl">
-          {tr(
-            "Suggestions come only from the official big-bike catalogue; the prices and specifications shown are taken directly from the database.",
-            "Gợi ý chỉ chọn trong danh mục xe phân khối lớn chính hãng; giá và thông số hiển thị lấy trực tiếp từ cơ sở dữ liệu."
-          )}
-        </p>
-      </div>
+      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-primary mb-6">{tr("AI Consultant", "Tư vấn chọn xe")}</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div>
         {/* Conversation */}
-        <div className="lg:col-span-8 border border-surface-border rounded-md bg-white flex flex-col h-[75dvh] min-h-[480px] max-h-[860px] lg:h-[calc(100dvh-17rem)]">
+        <div className="border border-surface-border rounded-md bg-white flex flex-col h-[75dvh] min-h-[480px] max-h-[860px] lg:h-[calc(100dvh-17rem)]">
           <div ref={scrollRef} className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 md:px-8 py-6 space-y-8">
             {messages.map((msg, idx) =>
               msg.role === "user" ? (
@@ -294,7 +286,6 @@ export default function ConsultantView() {
 
                   {idx === 0 && messages.length === 1 && (
                     <div className="flex flex-col items-start gap-2 pt-2">
-                      <span className="label">{tr("Example questions", "Ví dụ câu hỏi")}</span>
                       {suggestions().map((s) => (
                         <button
                           key={s}
@@ -312,7 +303,7 @@ export default function ConsultantView() {
             )}
             {isTyping && (
               <p className="text-sm text-on-surface-variant">
-                {tr("Filtering the catalogue and writing the answer…", "Đang lọc danh mục và soạn câu trả lời…")}
+                {tr("Looking through the catalogue…", "Đang tìm trong danh mục…")}
               </p>
             )}
           </div>
@@ -335,8 +326,8 @@ export default function ConsultantView() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), handleSend())}
                 placeholder={tr(
-                  "For example: a budget of 300 million, city riding with the odd tour, new to big bikes",
-                  "Ví dụ: ngân sách 300 triệu, đi phố và thỉnh thoảng đi tour, mới chạy xe phân khối lớn"
+                  "e.g. 300 million, mostly city riding, new to big bikes",
+                  "Ví dụ: 300 triệu, chủ yếu đi phố, mới chơi phân khối lớn"
                 )}
                 aria-label={tr("Your needs", "Nhu cầu của bạn")}
                 className="w-full bg-transparent resize-none text-sm py-3 px-3 min-h-[48px] outline-none"
@@ -355,8 +346,8 @@ export default function ConsultantView() {
             {/* what happens to the message, said before it is sent */}
             <p className="mt-2 text-xs text-on-surface-variant leading-relaxed">
               {tr(
-                "Your message is sent to Google's Gemini service to write the answer; Elarus does not store it. Please leave out names, phone numbers and other personal details.",
-                "Tin nhắn được gửi tới dịch vụ Gemini của Google để soạn câu trả lời; Elarus không lưu lại. Vui lòng không ghi tên, số điện thoại hay thông tin cá nhân khác."
+                "Your message goes to Google Gemini and is not stored here, so leave out personal details. Answers are written by AI and can be wrong.",
+                "Tin nhắn được gửi tới Gemini của Google và không được lưu lại, nên đừng ghi thông tin cá nhân. Câu trả lời do AI viết và có thể sai."
               )}{" "}
               <Link to="/privacy" className="text-accent underline underline-offset-2 hover:no-underline">
                 {tr("Privacy", "Quyền riêng tư")}
@@ -365,40 +356,6 @@ export default function ConsultantView() {
           </div>
         </div>
 
-        {/* How it works */}
-        <aside className="lg:col-span-4 text-sm text-on-surface-variant space-y-6">
-          <div>
-            <h2 className="text-sm font-semibold text-primary mb-3">{tr("How it works", "Cách hoạt động")}</h2>
-            <ol className="space-y-3">
-              {tr(
-                [
-                  "A language model (Gemini) reads the question and extracts budget, riding purpose, experience and height.",
-                  "The catalogue is filtered and scored on those criteria with fixed rules, without a model.",
-                  "The model ranks and explains the filtered bikes; any bike outside the list is dropped, and it may name only the equipment the register lists.",
-                ],
-                [
-                  "Mô hình ngôn ngữ (Gemini) đọc câu hỏi và trích ra ngân sách, mục đích, kinh nghiệm, chiều cao.",
-                  "Danh mục xe được lọc và chấm điểm theo các tiêu chí đó bằng quy tắc cố định, không dùng mô hình.",
-                  "Mô hình xếp hạng và giải thích trong số xe đã lọc; xe ngoài danh sách bị loại bỏ, và chỉ được nhắc tới trang bị có trong sổ trang bị.",
-                ]
-              ).map((t: string, i: number) => (
-                <li key={i} className="flex gap-3">
-                  <span className="num text-primary">{i + 1}.</span>
-                  <span className="leading-relaxed">{t}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="border-t border-surface-border pt-6 space-y-2 leading-relaxed">
-            <p>{priceNote()}</p>
-            <p>
-              {tr(
-                "The explanations are written by the model and may be wrong; check the specifications before you decide.",
-                "Phần giải thích do mô hình viết và có thể sai; hãy kiểm tra thông số trước khi quyết định."
-              )}
-            </p>
-          </div>
-        </aside>
       </div>
     </div>
   );
