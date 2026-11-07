@@ -1,11 +1,11 @@
-# Environment
+# Environment and secrets
 .env
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# Data
+# Data (regenerable or private)
 data/raw/
 data/backup/
 data/processed/*.csv
@@ -13,11 +13,21 @@ data/processed/*.csv
 # Notebooks checkpoints
 .ipynb_checkpoints/
 
-# OS
-.DS_Store
-# Private notes
+# Coursework documents kept outside the repository
+project_scope*
+
+# Private notes and local AI-assistant tooling
 CLAUDE.local.md
-.claude/settings.local.json
+.claude/
+
+# Editors, OS and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp.docx
+node_modules/
 
 # Office lock files
 ~$*

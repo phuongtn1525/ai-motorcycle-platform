@@ -1,104 +1,119 @@
-# Elarus — market intelligence & AI recommendations for big bikes in Vietnam
+# Elarus
 
-Capstone project (COMP1682.1). A web platform for motorcycles ≥200cc sold through official
-distributors in Vietnam: browse and compare 212 models with their official listed prices, price
-history and standard equipment, read the market picture (180 models: those on sale and
-discontinued ones that nothing replaces), and ask an AI consultant (English or Vietnamese) for
-recommendations grounded in the data.
+Buying a big motorcycle in Vietnam means visiting a dozen distributor websites, each with its own
+way of listing prices and specifications, and some that only say "Liên hệ" (contact us). Elarus
+puts all of that in one place. It collects the official listed prices and specifications of every
+bike of 200 cc and above sold through the official distributors, follows how those prices move
+over time, and helps a buyer narrow the choice down, either by comparing bikes side by side or by
+describing what they need to an AI consultant.
 
-The data are frozen at the crawl of 30 October 2026. The site runs locally; it is not deployed.
+This is my capstone project for COMP1682.1.
 
-## Architecture
+## What you can do with it
 
-A crawler (separate repository) writes two CSV files; `scripts/pipeline/` cleans and loads them
-into Supabase; the notebooks analyse the data and write back price tiers and valuations; the
-React frontend reads the database views directly; a FastAPI service answers the AI consultant
-with Gemini. The parts, the data flow and the rules between them are described in
-[`docs/architecture.md`](docs/architecture.md); the database schema in [`docs/erd.md`](docs/erd.md).
+- Browse 212 models from 15 brands, filter them by brand, segment or price, and open any of them
+  to see its specifications, standard equipment, price history and the bikes it competes with.
+- Put up to three bikes next to each other. The comparison shows where they differ, how their
+  prices have moved, and whether each one is priced high or low for what its engine and chassis
+  offer.
+- Read the market as a whole: what each segment costs, which bikes sit in which price tier, and
+  which prices changed during the months I followed them.
+- Tell the AI consultant, in Vietnamese or English, what you are looking for ("mới chơi, cao 1m60,
+  đi phố, dưới 200 triệu") and get a short list with the reasons behind each choice.
 
-| Page | What it shows | Data |
-|---|---|---|
-| `/` | headline figures and the bikes priced lowest for their specifications | `v_models_market` |
-| `/catalog` | all models as cards or a sortable table, filters, charts; pick up to 3 bikes to compare | `v_models_analysis` |
-| `/bike/:model_key` | one model: image, specifications, standard equipment, market position, price history, similar bikes | `v_models_analysis`, `price_history` |
-| `/compare` | up to 3 models side by side: price and its history, valuation, specifications, equipment, sources; shareable `?bikes=` URL, `&diff=1` for differing rows only | `v_models_analysis`, `price_history` |
-| `/market` | segment prices, price–performance tiers, spec-based valuation, price changes | `v_models_market`, `price_history` |
-| `/consultant` | AI consultant: chat → ranked recommendations with reasons | FastAPI `/api/recommend` over `v_models_market` |
-| `/privacy`, `/terms`, `/credits` | what is collected, terms of use, data and image sources | — |
+The site is bilingual and reads like a printed price guide rather than a sales page.
 
-Analysis and ML live in `notebooks/`: `00_data_preparation` (cleaning steps and checks),
-`01_market_intel` (EDA with four research questions → `market_insights.md`, the consultant's
-background knowledge), `02_ml_modeling` (K-Means price tiers), `03_price_regression` (Random
-Forest valuation chosen from eight candidates under grouped out-of-fold scoring; Section 6 tests
-standard equipment).
+## How it works
 
-## Results at a glance
+A crawler, kept in a separate repository, reads the distributors' pages and writes two files: one
+row per model, and every price it has seen with the date. The scripts here clean those files and
+load them into a Supabase database. Four notebooks then analyse the data: how I prepared it, what
+the market looks like, how the bikes group into price tiers, and how far each price sits from what
+its specifications would suggest. The tiers and valuations go back into the database, where the
+React website reads them.
 
-| Part | Result | Where |
-|---|---|---|
-| Dataset | 222 models from 15 brands, every value with its source page; 3,991 price observations on 28 dates (11 Jun – 30 Oct 2026) | notebook 00 |
-| Spec cross-check | 1,090 crawled values against the author's register: 96.6 % agree | notebook 00 §2.4 |
-| Market analysis | touring is the only segment priced apart (Kruskal–Wallis ε² 0.21); torque tracks price most closely (ρ 0.93); 7 of 145 tracked models changed price, all up | notebook 01 |
-| Price tiers | K-Means, k = 4: entry 57 / mainstream 68 / performance 34 / heavyweight 19 | notebook 02 |
-| Valuation | Random Forest on log price, chosen from 8 candidates (median baseline 288 M VND, linear 139 M); out-of-fold MAE 95–104 M VND over 5 fold splits, with models sharing a specification sheet kept in one fold; flags from the mean of the 5: 29 high / 130 in line / 19 low for their specs | notebook 03 |
-| AI consultant | 12 scenarios, Claude with the equipment guard (8 Nov 2026): 34/35 rule checks, 0 invented bikes, 272/280 numbers match the database, 148/148 equipment mentions backed by the register. Gemini, the website's model, 8 Nov, before the guard: 11/12 answered (one dropped connection, now retried), 187/188 numbers, 88/91 equipment mentions (the three misses led to the guard) | `docs/rag_eval_report*.md` |
-| What each part adds | same scenarios and needs: retrieval alone passes 22/24 pick checks, the full pipeline 23/24; Claude without the database names 3 bikes not sold here, states a price for 4 of 33 picks, gets 84 % of its numbers and 83 % of its equipment claims right | `docs/rag_ablation.md` |
-| Retrieval weights | halving or raising any weight by half keeps 85–97 % of the 15 candidates; the top 3 stay candidates in 99–100 % of 504 profiles | `docs/retrieval_sensitivity.md` |
-| Website | 13 pages × 4 widths × 2 languages: 0 layout overflow, 0 script errors, 0 broken images | `docs/site_check.md` |
+The AI consultant does not let the language model roam freely. A plain Python step first picks
+the fifteen bikes that best fit the buyer's budget, purpose and experience. The model (Gemini on
+the website) only chooses among those and explains its choice, and every price and number shown on
+a recommendation comes from the database rather than from the model's text. A sentence that claims
+equipment my register does not list for that bike is removed before the answer is shown.
 
-## Setup
+More detail: [docs/architecture.md](docs/architecture.md) for how the parts fit together, and
+[docs/erd.md](docs/erd.md) for the database.
 
-1. Python venv at the repo root: `python -m venv venv` then
-   `venv/Scripts/python -m pip install -r requirements.txt`
-2. Root `.env` (see `.env.example`): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
-   `SUPABASE_SECRET_KEY` (scripts only), `GEMINI_API_KEY` (backend only). `ANTHROPIC_API_KEY` is
-   only needed to run the evaluation on Claude (see Tests); the website always uses Gemini.
-3. `frontend/.env.local` (see `frontend/.env.example`): `VITE_SUPABASE_URL`,
-   `VITE_SUPABASE_PUBLISHABLE_KEY`. **Never put an LLM key or a secret key here**: anything in the
-   frontend bundle is public.
-4. `cd frontend && npm install`
+## What I found
 
-## Run (and demo)
+- Specifications explain most of a bike's price. Torque follows price more closely than anything
+  else, and only touring bikes stand apart as a segment; the other six segments overlap.
+- Prices barely moved between June and October 2026. Seven of the 145 bikes I could follow changed
+  price, and every change was an increase.
+- A model built from five specifications predicts a price to within about 96 million VND on
+  average, roughly a fifth of the median price. That is good enough to say which bikes cost more or
+  less than their hardware suggests, but not to price a single bike.
+- In my tests the consultant never recommended a bike that is not in the database, and 97 to 99 %
+  of the numbers it wrote matched the database. Comparing it with the same model working without
+  the database showed what the data add: without them the model suggested bikes not sold here and
+  gave a price for only 4 of 33 picks.
+
+The notebooks in [notebooks/](notebooks/) tell the full story, and the evaluation reports are in
+[docs/](docs/).
+
+## Limits worth knowing
+
+The data are frozen at my crawl of 30 October 2026. Specifications are kept exactly as the
+Vietnamese pages publish them, even where a manufacturer prints a different figure; I checked the
+doubtful ones by hand and listed them in [docs/spec_verification.md](docs/spec_verification.md).
+Standard equipment comes from my own register, which describes some brands in far more detail than
+others, so an item it does not mention is shown as "not mentioned", never as missing. The site runs
+on my machine and is not deployed.
+
+## Running it locally
+
+You need Python 3, Node.js, a Supabase project with the schema in `sql/`, and a Gemini API key.
+
+1. Create the Python environment at the repository root and install the packages:
+   `python -m venv venv`, then `venv/Scripts/python -m pip install -r requirements.txt`.
+2. Copy `.env.example` to `.env` and fill in the Supabase URL and keys and the Gemini key. An
+   Anthropic key is only needed for the evaluation runs on Claude.
+3. Copy `frontend/.env.example` to `frontend/.env.local` with the Supabase URL and the
+   publishable key. Nothing else goes there: everything in the frontend ends up in the browser.
+4. Install the frontend: `cd frontend && npm install`.
+
+Then start the two parts:
 
 ```bash
-# 1. RAG backend (repo root)
+# the AI consultant's backend, from the repository root
 venv/Scripts/python -m uvicorn backend.main:app --port 8000
-# 2. Frontend (frontend/) -> http://localhost:3000
+# the website, from frontend/  ->  http://localhost:3000
 npm run dev
 ```
 
-Before a demo: open `http://127.0.0.1:8000/api/health` (should report 180 bikes), and keep the
-day's Gemini quota for the live questions (about 20 requests per model per day on the free tier;
-each question uses 2). Do not run the evaluation on Gemini that day.
+The browsing pages only need the database; the backend is for the consultant. On the free Gemini
+tier each model allows about 20 requests a day and every question uses two, so I avoid running the
+evaluation on a day I want to show the consultant live.
 
-## Tests
+## Checking that it still works
 
 ```bash
-# offline unit tests: retrieval, anti-hallucination guardrails (invented bikes, unsupported equipment), model fallback, eval grader (no API calls)
+# offline tests of the retrieval and the safeguards, no API calls
 venv/Scripts/python -m unittest discover -s backend/tests -t .
-# end-to-end evaluation, 12 Vietnamese scenarios -> docs/rag_eval_report.md (~24 Gemini requests)
+# the consultant on 12 fixed scenarios, on Gemini or on Claude
 venv/Scripts/python -m backend.eval_rag
-# the same on Claude, spending no Gemini quota (about USD 1) -> docs/rag_eval_report_anthropic.md
 LLM_PROVIDER=anthropic venv/Scripts/python -m backend.eval_rag
-# what retrieval and the language model each add: retrieval only / full pipeline / LLM without the database (Claude, ~USD 2) -> docs/rag_ablation.md
+# what retrieval and the language model each contribute (Claude)
 LLM_PROVIDER=anthropic venv/Scripts/python -m backend.ablation_rag
-# how much the consultant's candidates depend on the hand-set retrieval weights (no API call) -> docs/retrieval_sensitivity.md
+# how much the candidates depend on the retrieval weights, no API calls
 venv/Scripts/python -m backend.sensitivity_retrieval
-# whole site in a real browser (dev server and backend running) -> docs/site_check.md
+# every page at four widths and in both languages, with the site running
 venv/Scripts/python scripts/checks/site_check.py
-# phone and tablet screenshots -> docs/mobile_check/
-venv/Scripts/python scripts/checks/mobile_check.py
-# frontend types and build (frontend/)
+# the frontend's types and production build, from frontend/
 npx tsc --noEmit && npx vite build
 ```
 
-Gemini free tier: ~20 requests/day per model per project; when a model is out of quota or
-overloaded the backend falls back through `GEMINI_FALLBACK_MODELS` (gemini-3.5-flash →
-gemini-flash-latest → gemini-3-flash-preview → gemini-3.5-flash-lite).
+Each command writes its report to `docs/`.
 
-## Data rules
+## A few rules the data follow
 
-Prices are official listed prices (VAT included, before registration fees and promotions).
-"On request" (`Liên hệ`) is an answer, not a missing value. Unparseable values stay null —
-nothing is estimated or invented. Equipment the register does not mention is "not stated",
-never "absent". See `CLAUDE.md` for the full project context and decisions.
+A price is the official listed price, VAT included, before registration fees and promotions.
+"Liên hệ" is kept as an answer, not treated as a missing price. A value that cannot be read
+reliably stays empty: nothing in the dataset is estimated or filled in by guesswork.
