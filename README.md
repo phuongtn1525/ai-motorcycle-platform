@@ -38,6 +38,10 @@ the website) only chooses among those and explains its choice, and every price a
 a recommendation comes from the database rather than from the model's text. A sentence that claims
 equipment my register does not list for that bike is removed before the answer is shown.
 
+One question goes outside the database: what servicing a bike costs. The consultant then searches the
+web for that one bike, using its catalogue name rather than the buyer's words, and shows the answer
+with its sources, marked as not checked by me.
+
 More detail: [docs/architecture.md](docs/architecture.md) for how the parts fit together, and
 [docs/erd.md](docs/erd.md) for the database.
 

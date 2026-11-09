@@ -36,6 +36,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   recommendations?: Recommendation[];
+  sources?: { title: string; url: string }[];
   isError?: boolean;
 }
 
@@ -225,7 +226,7 @@ export default function ConsultantView() {
       const content = [data.reply, data.follow_up_question].filter(Boolean).join("\n\n");
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: content || tr("Sorry, I could not find a suitable answer.", "Xin lỗi, tôi chưa tìm được câu trả lời phù hợp."), recommendations: data.recommendations },
+        { role: "assistant", content: content || tr("Sorry, I could not find a suitable answer.", "Xin lỗi, tôi chưa tìm được câu trả lời phù hợp."), recommendations: data.recommendations, sources: data.sources },
       ]);
     } catch (error) {
       console.error("Consultant API error:", error);
@@ -264,6 +265,19 @@ export default function ConsultantView() {
                   <div className={cn("text-sm leading-relaxed whitespace-pre-wrap max-w-3xl", msg.isError ? "text-danger-zone" : "text-primary")}>
                     {msg.content}
                   </div>
+
+                  {msg.sources && msg.sources.length > 0 && (
+                    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-on-surface-variant">
+                      <li>{tr("Sources", "Nguồn")}:</li>
+                      {msg.sources.map((s) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
+                            {s.title} <ExternalLink size={11} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   {msg.recommendations && msg.recommendations.length > 0 && (
                     <div className="border-y border-surface-border">

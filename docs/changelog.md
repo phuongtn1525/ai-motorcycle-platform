@@ -276,3 +276,8 @@ holds the current numbers.
   removed; the notes that change how a figure is read rewritten as one short sentence each; home
   headline and tool blurbs rewritten in plain words. Legal pages unchanged. site_check: 104 views,
   0 problems.
+- ✅ **Servicing-cost lookup** (2026-11-09, user request): a question about what servicing a bike
+  costs triggers one Gemini call with Google Search, limited to exactly one catalogue bike, given
+  its database name and never the user's text. Answers carry their web sources and are marked as
+  unchecked; with no source the text is not shown. `/privacy` and `/terms` updated. The offline
+  tests no longer depend on `.env` (36 tests).

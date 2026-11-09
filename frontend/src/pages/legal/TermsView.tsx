@@ -80,8 +80,8 @@ export default function TermsView() {
       body: (
         <p>
           {tr(
-            "The consultant's suggestions are written by a language model. The bikes it suggests and the figures on its cards come from the database, but its explanations can be wrong, and it may mention equipment that the database does not record. Treat them as a starting point, not as professional advice; the decision to buy is yours.",
-            'Gợi ý của trợ lý AI do một mô hình ngôn ngữ viết. Các xe được gợi ý và số liệu trên thẻ lấy từ cơ sở dữ liệu, nhưng phần giải thích có thể sai và có thể nhắc tới trang bị không có trong dữ liệu. Hãy xem đó là điểm khởi đầu, không phải lời khuyên chuyên môn; quyết định mua là của bạn.'
+            "The consultant's suggestions are written by a language model. The bikes it suggests and the figures on its cards come from the database, but its explanations can be wrong, and it may mention equipment that the database does not record. Servicing costs come from web pages found by Google Search, not from the database, and may be out of date or wrong. Treat all of this as a starting point, not as professional advice; the decision to buy is yours.",
+            'Gợi ý của trợ lý AI do một mô hình ngôn ngữ viết. Các xe được gợi ý và số liệu trên thẻ lấy từ cơ sở dữ liệu, nhưng phần giải thích có thể sai và có thể nhắc tới trang bị không có trong dữ liệu. Chi phí bảo dưỡng lấy từ các trang web do Google Search tìm được, không lấy từ cơ sở dữ liệu, nên có thể đã cũ hoặc sai. Hãy xem tất cả những điều này là điểm khởi đầu, không phải lời khuyên chuyên môn; quyết định mua là của bạn.'
           )}
         </p>
       ),
