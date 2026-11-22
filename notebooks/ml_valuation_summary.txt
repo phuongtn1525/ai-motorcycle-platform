@@ -2,8 +2,8 @@ ELARUS — SPEC-BASED PRICE VALUATION (Random Forest, log price, out-of-fold)
 
 Trained on 178 of 212 models with five specifications and a price; 34 models have no valuation.
 
-Model choice: 8 candidates, 5-fold GROUPED cross-validation (the 24 models with an identical
-  specification sheet share a fold), 5 fold splits. Mean out-of-fold MAE (M VND) and R²:
+Model choice: 8 candidates, 5-fold GROUPED cross-validation (each set of models with an identical
+  specification sheet stays in one fold; 24 models in all), 5 fold splits. Mean out-of-fold MAE (M VND) and R²:
   Median price (baseline)        MAE  287.9  R² -0.065
   Linear regression              MAE  139.1  R²  0.713
   Linear regression, log price   MAE  125.1  R²  0.601
