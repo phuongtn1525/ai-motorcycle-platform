@@ -315,3 +315,12 @@ holds the current numbers.
   The consultant marks the 21 as discontinued (a 0.05 score penalty in retrieval). Backups
   `data/backup/2026-11-22_ducati_status/` (incl. DB dump) and the scraper's
   `data/backup_20261122_ducati_status/`.
+- ✅ **Consultant evaluation on Gemini re-run** (2026-11-22, after the Ducati status change and the
+  `market_insights.md` rewording; with the equipment guard and the dropped-connection retry):
+  12/12 scenarios answered, 35/35 checks, 0 hallucinated picks, 198/198 numbers grounded, 109/109
+  equipment claims backed by the register; the guard removed one sentence (RSV4 Base "no Öhlins",
+  not stated in the register); median latency 10.7 s, every answer ranked by gemini-2.5-flash.
+  touring_equipment passes for the first time (BMW R 18 B, R 1300 GS Adventure, R 1300 GS, Honda
+  Gold Wing). A first attempt went to Claude because `LLM_PROVIDER=anthropic` was still set in
+  `.env` (Claude credit exhausted, 0/35, report restored from git); the line is commented out, so
+  the website is on Gemini again as decided on 2026-11-02.
