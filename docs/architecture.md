@@ -85,6 +85,8 @@ name only the equipment the register lists for each candidate (a sentence that c
 tracked item is removed before the answer leaves the server), and every number shown on a
 recommendation card is read from the database row, not from the model's text.
 
+Asked what servicing a bike costs, the consultant makes one Google Search for that catalogue bike. The search receives the bike's name from the database, never the user's words; the answer is shown with its web sources, marked as unchecked, and never reaches the ranking step or the database.
+
 ## Inside the frontend
 
 | Layer | Folder | Role |

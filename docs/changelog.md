@@ -276,3 +276,51 @@ holds the current numbers.
   removed; the notes that change how a figure is read rewritten as one short sentence each; home
   headline and tool blurbs rewritten in plain words. Legal pages unchanged. site_check: 104 views,
   0 problems.
+- ✅ **Servicing-cost lookup** (2026-11-09, user request): a question about what servicing a bike
+  costs triggers one Gemini call with Google Search, limited to exactly one catalogue bike, given
+  its database name and never the user's text. Answers carry their web sources and are marked as
+  unchecked; with no source the text is not shown. `/privacy` and `/terms` updated. The offline
+  tests no longer depend on `.env` (36 tests).
+- ✅ **Notebook audit before the report** (2026-11-22). Re-executing the four notebooks on a copy
+  reproduced every output, generated file and figure byte for byte; RQ1, RQ3 (specifications;
+  the notebook numbers brands RQ2), RQ4 and the equipment-by-brand test were recomputed with
+  separate code and agree. A claim-by-claim reading of the prose against the outputs (~520
+  claims) found no wrong headline figure and these corrections, now applied:
+  notebook 00: the 32 on-request Ducati rows are 25 new-site models and 7 old-site rows; Royal
+  Enfield uses a PDF for some models only; the Section 4 heading now precedes Table 4.1.
+  Notebook 01: "engine size goes with" (not "sets") the price class; seat-height and tank flags
+  cite Table 2.1; the ε² = 0.08 of the first run is dated; "mainly because" for the Naked shift;
+  Section 2 (not 1) for the expensive models; the 208 Nm fence is that of the 153 priced models;
+  the price-per-cc order is called descriptive. Notebook 02: at k = 3 flagship stays intact and
+  premium merges with 54 of the 68 mid bikes (the earlier text said premium and flagship merge;
+  now shown in the note to Table 3.1); the Gaussian mixture's top tiers are shown in the note to
+  Table 3.4; k = 3 is more stable than k = 4, so stability only rules out k ≥ 5 (key finding 5,
+  limitation 2); at k = 5 two clusters are dissolved (Jaccard 0.45) and k = 6 recovers a median
+  ARI of 0.917. Notebook 03: 13 of the 178 priced models (15 in all) carry a figure the maker
+  publishes differently; key finding 7 gives the Wilcoxon p = 0.076; limitation 4 names tuning;
+  the summary describes the grouped folds correctly. `market_insights.md` (consultant input) no
+  longer ranks the six non-touring segments, keeps Naked among the lowest price per cc and says
+  "consistent with" for the entry profile. Tiers, valuation, flags, SQL and figures unchanged.
+- ✅ **Ducati status from the site's model menu** (2026-11-22, user decision: a Ducati model not on
+  the current Vietnamese site is discontinued). All 29 model pages the scraper reads are still
+  published (Monster, Monster+ and New DesertX answer HTTP 500), but the site's model menu ("XE ĐẠP")
+  lists only the 2026 range: Diavel V4, Panigale V2 S / V4 / V4 S, Multistrada V2 S / V4 S,
+  Streetfighter V2 S / V4 S and the four Scramblers. `DUCATI_MENU` in the scraper's
+  `build_canonical.py` marks the other 21 discontinued; canonical rebuilt without re-crawling
+  (21 cells of `model_status` changed, nothing else; validate PASS; price history unchanged),
+  exported, prepared, loaded. `prepare_for_db.py` now accepts a discontinued successor when the old
+  row is discontinued too, and refuses chains. Market set still 180: 151 on sale + 29 discontinued
+  without a successor (was 172 + 8). The 21 are all priced on request, so no test, tier, flag,
+  figure or `market_insights.md` changed; notebooks 00 and 01 re-run and their counts updated.
+  The consultant marks the 21 as discontinued (a 0.05 score penalty in retrieval). Backups
+  `data/backup/2026-11-22_ducati_status/` (incl. DB dump) and the scraper's
+  `data/backup_20261122_ducati_status/`.
+- ✅ **Consultant evaluation on Gemini re-run** (2026-11-22, after the Ducati status change and the
+  `market_insights.md` rewording; with the equipment guard and the dropped-connection retry):
+  12/12 scenarios answered, 35/35 checks, 0 hallucinated picks, 198/198 numbers grounded, 109/109
+  equipment claims backed by the register; the guard removed one sentence (RSV4 Base "no Öhlins",
+  not stated in the register); median latency 10.7 s, every answer ranked by gemini-2.5-flash.
+  touring_equipment passes for the first time (BMW R 18 B, R 1300 GS Adventure, R 1300 GS, Honda
+  Gold Wing). A first attempt went to Claude because `LLM_PROVIDER=anthropic` was still set in
+  `.env` (Claude credit exhausted, 0/35, report restored from git); the line is commented out, so
+  the website is on Gemini again as decided on 2026-11-02.

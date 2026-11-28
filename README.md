@@ -38,6 +38,10 @@ the website) only chooses among those and explains its choice, and every price a
 a recommendation comes from the database rather than from the model's text. A sentence that claims
 equipment my register does not list for that bike is removed before the answer is shown.
 
+One question goes outside the database: what servicing a bike costs. The consultant then searches the
+web for that one bike, using its catalogue name rather than the buyer's words, and shows the answer
+with its sources, marked as not checked by me.
+
 More detail: [docs/architecture.md](docs/architecture.md) for how the parts fit together, and
 [docs/erd.md](docs/erd.md) for the database.
 
@@ -50,7 +54,7 @@ More detail: [docs/architecture.md](docs/architecture.md) for how the parts fit 
 - A model built from five specifications predicts a price to within about 96 million VND on
   average, roughly a fifth of the median price. That is good enough to say which bikes cost more or
   less than their hardware suggests, but not to price a single bike.
-- In my tests the consultant never recommended a bike that is not in the database, and 97 to 99 %
+- In my tests the consultant never recommended a bike that is not in the database, and 97 to 100 %
   of the numbers it wrote matched the database. Comparing it with the same model working without
   the database showed what the data add: without them the model suggested bikes not sold here and
   gave a price for only 4 of 33 picks.

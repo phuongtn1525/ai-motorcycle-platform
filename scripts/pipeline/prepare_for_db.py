@@ -448,7 +448,11 @@ def main() -> int:
         assert status[old] == "discontinued" or new is not None, f"SUPERSEDED_BY: {old} is on sale with no successor"
         if new is not None:
             assert new in keys, f"SUPERSEDED_BY: unknown successor {new}"
-            assert status[new] != "discontinued", f"SUPERSEDED_BY: successor {new} is discontinued"
+            # a successor may itself be off sale (Ducati's 2026 range, 2026-11-22) only when the
+            # old model is too; it then stands for the line in the market set, so no chains
+            if status[new] == "discontinued":
+                assert status[old] == "discontinued", f"SUPERSEDED_BY: {old} is on sale, successor {new} is not"
+            assert new not in SUPERSEDED_BY, f"SUPERSEDED_BY: successor {new} is itself superseded"
     df["is_superseded"] = df["model_key"].isin(SUPERSEDED_BY.keys())
     df["superseded_by"] = df["model_key"].map(SUPERSEDED_BY)
     still_listed = int((df["is_superseded"] & (df["model_status"] == "continued")).sum())

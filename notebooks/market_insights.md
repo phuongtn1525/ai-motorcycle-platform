@@ -11,8 +11,7 @@ Brackets are 95% confidence intervals. All statements describe associations in o
 ## 1. Price by segment
 Segment is associated with listed price, with a moderate effect: Kruskal–Wallis H = 32.6, p < 0.001,
 ε² = 0.21, and 6 of 21 pairwise comparisons remain significant after Holm correction. Every significant pair involves Touring: it is priced above each of the other segments, which cannot be told apart from one another. Touring has the highest median
-(1,340 M VND [1,139, 1,390]) and Sport touring the lowest
-(359 M VND [300, 535]); the two intervals do not overlap.
+(1,340 M VND [1,139, 1,390]); the medians of the other 6 segments lie between 359 and 655 M VND and are not ranked against one another.
 Variation within a segment is still large: Sport ranges from 132 to 1,875 M VND
 (ratio 14:1). Apart from touring bikes, a segment name does not indicate a price
 level; the budget must be known before a price range is given.
@@ -28,7 +27,7 @@ size and torque are a better guide to the price class than peak horsepower.
 
 ## 3. Price per cc by segment
 Median price per cc ranges from 0.454 M VND/cc (Cruiser) to 0.717 M VND/cc
-(Touring); Kruskal–Wallis p < 0.001, ε² = 0.17. The confidence intervals of neighbouring segments overlap, so only the broad pattern is reliable: Cruiser, Sport touring, Retro have the lowest cost per cc, which matters to a
+(Touring); Kruskal–Wallis p < 0.001, ε² = 0.17. The confidence intervals of neighbouring segments overlap, so only the broad pattern is reliable: Cruiser, Sport touring, Retro, Naked have the lowest median cost per cc (a descriptive order), which matters to a
 buyer who wants the largest engine for the budget.
 
 ## 4. Brand profiles after adjusting for segment
@@ -41,7 +40,7 @@ Values are mean within-segment z-scores (0 = segment level) for the 6 brands wit
   -0.45 [-0.66, -0.24].
 - Kawasaki has the lowest combined profile (power -0.52 [-0.99, -0.01], torque -0.60 [-1.07, -0.09],
   weight -0.29 [-0.92, +0.36, interval includes 0]) and the lowest median price (231 M VND).
-  Its range is suited to riders moving up to a first big bike.
+  I read its range as consistent with riders moving up to a first big bike.
 
 ## 5. Listed prices were stable over the period
 7 of 145 tracked models (4.8% [2.4%, 9.6%]) changed price

@@ -89,6 +89,12 @@ export default function PrivacyView() {
               {tr('Gemini API terms', 'Điều khoản Gemini API')}
             </a>
           </p>
+          <p>
+            {tr(
+              'If you ask what servicing a bike costs, Gemini also runs a Google Search for that bike. The search uses the name of the bike from our catalogue, not the words of your message.',
+              'Nếu bạn hỏi chi phí bảo dưỡng một mẫu xe, Gemini sẽ tìm thêm trên Google Search về mẫu xe đó. Lượt tìm kiếm dùng tên xe trong danh mục của chúng tôi, không dùng nội dung tin nhắn của bạn.'
+            )}
+          </p>
         </>
       ),
     },

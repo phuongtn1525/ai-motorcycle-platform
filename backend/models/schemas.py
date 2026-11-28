@@ -9,7 +9,7 @@ Segment = Literal["sport", "naked", "adventure", "sport_touring", "touring", "cr
 Purpose = Literal["city_commute", "touring", "offroad", "track", "cruising", "leisure", "passenger"]
 Experience = Literal["beginner", "intermediate", "experienced"]
 Priority = Literal["power", "comfort", "light_weight", "low_seat", "value", "long_range", "prestige"]
-Intent = Literal["recommend", "compare", "question", "chitchat"]
+Intent = Literal["recommend", "compare", "question", "chitchat", "maintenance"]
 
 
 # ---------------------------------------------------------------- API in/out
@@ -61,6 +61,12 @@ class Recommendation(BaseModel):
     retrieval_score: float
 
 
+class WebSource(BaseModel):
+    """A page behind a servicing-cost answer, as reported by Google Search."""
+    title: str
+    url: str
+
+
 class RecommendResponse(BaseModel):
     reply: str
     recommendations: list[Recommendation]
@@ -71,6 +77,8 @@ class RecommendResponse(BaseModel):
     model: str
     # sentences removed because they claim equipment the register does not list for the bike
     removed_claims: list[str] = []
+    # only for a servicing-cost answer: the web pages it was written from
+    sources: list[WebSource] = []
 
 
 # ---------------------------------------------------------------- Gemini schemas
